@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-cue-sections",
+    "name": "Export: Cue Sections",
+    "version": "0.9.5",
+    "author": "BADWOR7H",
+    "description": "Export each cue marker section as its own file, from Export Audio's Time Range box. Pick the sections; each ends at the next cue marker or where you set it, in seconds or bars.",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "cue markers",
+      "sections",
+      "batch",
+      "jingles"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {},
+  "hooks": [],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

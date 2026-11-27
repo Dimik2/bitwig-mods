@@ -4,16 +4,17 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 
 | Mod | What it does | Version | Built for |
 | --- | --- | --- | --- |
+| [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.9.5 | Bitwig 6.1.7, macOS |
 | [Fields: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.2.0 | Bitwig 6.1.7, macOS |
 
 ## Installing
 
 1. Install Patchbay and run Bitwig through it once.
 2. Download the mod's ZIP from [Releases](https://github.com/Dimik2/bitwig-mods/releases).
-3. Quit Bitwig, then unzip the mod into the `mods` folder of your newest BML install. On macOS, this Terminal command does it (change the ZIP path if yours differs):
+3. Quit Bitwig, then unzip the mod into the `mods` folder of your newest BML install. On macOS, this Terminal command does it. Set `MOD` and `V` to the mod's folder name and version from the table, and change the ZIP path if yours differs:
 
    ```
-   M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/commit-typed-values" && unzip -q -o ~/Downloads/commit-typed-values-0.2.0.zip -d "$M" && grep '"version"' "$M/commit-typed-values/mod.json"
+   MOD=export-cue-sections; V=0.9.5; M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/$MOD" && unzip -q -o ~/Downloads/$MOD-$V.zip -d "$M" && grep '"version"' "$M/$MOD/mod.json"
    ```
 
 4. Start Bitwig through Patchbay.
