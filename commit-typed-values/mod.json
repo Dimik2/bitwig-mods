@@ -1,0 +1,30 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "commit-typed-values",
+    "name": "Fields: Click Away Keeps Typed Value",
+    "area": "Fields",
+    "version": "0.2.0",
+    "author": "BADWOR7H",
+    "description": "Clicking away from a field you're typing into keeps the value, like Enter. Escape still cancels.",
+    "documentation": "readme",
+    "tags": [
+      "editing",
+      "fields"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {},
+  "hooks": [],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
