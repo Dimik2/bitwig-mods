@@ -8,6 +8,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.10.7 | Bitwig 6.1.7, macOS |
 | [Export: Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.0.0 | Bitwig 6.1.7, macOS |
 | [Fields: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.2.0 | Bitwig 6.1.7, macOS |
+| [Notes: Consolidate](consolidate-notes/) | Consolidate on selected notes in the Editor's Tracks view: their range becomes one clip on each of their tracks. Right-click menu, or Cmd+J. | 0.2.0 | Bitwig 6.1.7, macOS |
 
 ## Installing
 
@@ -29,4 +30,4 @@ Mods hook into Bitwig's internal code, which changes with every Bitwig release a
 
 Each mod folder has `src/`, `mod.json` and `build.json` in the layout of [shaboogen-dev/Mods](https://github.com/shaboogen-dev/Mods), and builds with the Patchbay mod kit as described in [Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk).
 
-ElevenLabs Integration and Export: Snapshots are the exceptions: they use Patchbay frameworks, so they build with their own `build.sh` (see the comments at its top) from `mod.source.json`.
+ElevenLabs Integration, Export: Snapshots and Notes: Consolidate are the exceptions: they use Patchbay frameworks, so they build with their own `build.sh` (see the comments at its top) from `mod.source.json`.
