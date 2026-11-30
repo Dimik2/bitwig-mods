@@ -1,0 +1,5 @@
+mout/
+dist/
+kit/
+*.class
+.DS_Store
