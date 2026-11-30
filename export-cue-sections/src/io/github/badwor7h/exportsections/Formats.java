@@ -13,7 +13,7 @@ import java.util.function.BooleanSupplier;
  * aligned in a box measured from its widest text), spaced with Bitwig's thin space.
  *
  * Bitwig sizes the field from the widest texts, so the first part is measured for the project's
- * largest whole number only: the field is no wider than its digits need, and ↺ sits right at them.
+ * largest whole number only: the field is no wider than its digits need.
  */
 final class Formats {
     private Formats() {
@@ -37,7 +37,7 @@ final class Formats {
         @Override public String beI(double v, boolean a, boolean b) { return beI(v); }
         @Override public double beI(String text, double fallback) {
             try {
-                double d = Double.parseDouble(text.toLowerCase(Locale.ROOT).replace("s", "").replace(",", ".").replace(" ", "").replace(" ", "").trim());
+                double d = Double.parseDouble(text.toLowerCase(Locale.ROOT).replace("s", "").replace(",", ".").replace(" ", "").replace("\u2006", "").trim());
                 return Double.isFinite(d) ? d : fallback;
             } catch (Throwable t) {
                 return fallback;
@@ -116,5 +116,5 @@ final class Formats {
      * Bitwig's own From / To fields return this (U+2006, a sixth of an em): the field puts it around
      * every '.', ':' and ',' it draws, which spaces the dots as in Bitwig's positions.
      */
-    static final char THIN = ' ';
+    static final char THIN = '\u2006';
 }

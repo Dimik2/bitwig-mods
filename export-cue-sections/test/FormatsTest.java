@@ -18,7 +18,7 @@ public class FormatsTest {
         eq(java.util.Arrays.toString(Sections.splitSeconds(15.25)), "[15, 2, 5, 0]"); eq(java.util.Arrays.toString(Sections.splitSeconds(2.7669)), "[2, 7, 6, 7]");
         // Positions as Bitwig shows them (from 1.1.1.00), with its thin spaces around the dots
         near(Sections.parseBars("1.1.1.00", 0, m44, -1, 1), 0.0); near(Sections.parseBars("4.3.2.50", 0, m44, -1, 1), 14.375);
-        near(Sections.parseBars("4 . 3 . 2 . 50", 0, m44, -1, 1), 14.375);
+        near(Sections.parseBars("4\u2006.\u20063\u2006.\u20062\u2006.\u200650", 0, m44, -1, 1), 14.375);
         System.out.println("FORMATS_TEST_OK");
     }
 }

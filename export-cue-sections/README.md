@@ -22,9 +22,9 @@ Above the list, two switches for every cue at once:
 Then two lines per cue marker, in Bitwig's From / To columns:
 
 - **Line 1:** the cue icon in the cue's colour, then the name (white; shortens with "..." to fit). Click either to skip the section: it greys out; click again to bring it back. **Shift-click** keeps only that section; Shift-click it again to bring all back.
-- **Line 2:** **From** (read-only) · **↺ To**, where the section ends.
+- **Line 2:** **From** (read-only) · **To**, where the section ends.
   - Dimmed To: the next cue marker (the last one: the end of the arrangement). Drag or type it to set your own; it turns bright.
-  - **↺** (on your own To): back to the next cue marker. Sections may overlap.
+  - **Right-click** your own To: back to the next cue marker. Sections may overlap.
 - A cue with no length (the next cue marker sits at the same place, usually an accidental duplicate, or it's at the arrangement's end) shows greyed: it exports nothing until you set its To.
 - Bars follow the project's time signature from the cue (a beat is the signature's beat: an eighth in 6/8).
 - The list grows until the dialog has no more room, then scrolls. The line at the bottom says how many sections will be exported.
@@ -39,6 +39,8 @@ Each ticked section is exported with everything else you chose in the dialog: tr
 Typing a length and clicking elsewhere keeps the value when **Fields: Click Away Keeps Typed Value** is installed; otherwise press Enter, as in Bitwig.
 
 Needs nothing else: no framework.
+
+With **Export: Snapshots** (1.0.0+) installed, an export snapshot also keeps the Cue Sections choices: on / off, both switches, the skipped sections and your own ends.
 
 ## How it works
 

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-snapshots",
+    "name": "Export: Snapshots",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Snapshots of the whole Export Audio window (formats, options, range, tracks, Cue Sections) saved with the project. A Snapshots\u2026 menu left of Cancel / OK puts one back or saves a new one, as the browser's Snapshots menu.",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "snapshots",
+      "presets",
+      "tracks",
+      "stems"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ]
+}

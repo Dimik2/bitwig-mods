@@ -27,7 +27,7 @@ import java.util.List;
  */
 public final class ExportSections {
     static final Bml.Mod MOD = Bml.mod("export-cue-sections");
-    static final String VERSION = "0.9.5";
+    static final String VERSION = "0.10.7";
 
     private static final ThreadLocal<Request> REQUEST = new ThreadLocal<>();
 
@@ -35,6 +35,29 @@ public final class ExportSections {
     static volatile SectionPanel panel;
 
     private ExportSections() {
+    }
+
+    /**
+     * Lets Export: Presets read and restore the Cue Sections state of the open Export window.
+     * Mods load in separate class loaders, so the bridge is plain JDK types in the system properties.
+     */
+    static final String STATE_GET = "io.github.badwor7h.export-cue-sections.state.get";
+    static final String STATE_SET = "io.github.badwor7h.export-cue-sections.state.set";
+
+    static {
+        try {
+            java.util.Properties p = System.getProperties();
+            p.put(STATE_GET, (java.util.function.Supplier<java.util.Map<String, String>>) () -> {
+                SectionPanel sp = panel;
+                return sp == null ? null : sp.state();
+            });
+            p.put(STATE_SET, (java.util.function.Consumer<java.util.Map<String, String>>) m -> {
+                SectionPanel sp = panel;
+                if (sp != null) sp.apply(m);
+            });
+        } catch (Throwable t) {
+            MOD.log("could not register the state bridge", t);
+        }
     }
 
     static void log(String s) {

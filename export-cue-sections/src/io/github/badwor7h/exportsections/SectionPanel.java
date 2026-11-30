@@ -27,16 +27,15 @@ import java.util.stream.Stream;
  *   [ Arrangement ] [ Loop Region ] [ Cue Sections ]
  *   [ Length | Position ]  [ Seconds | Bars ]
  *   ⚑ Intro
- *        0.000           ↺  12.000
+ *        0.000              12.000
  *
  * To shows the next cue marker (or the arrangement's end), dimmed; dragging or typing it makes the
- * row custom, and ↺ sets it back. Skips, custom ends (kept in seconds) and both switches are
+ * row custom, and a right-click sets it back. Skips, custom ends (kept in seconds) and both switches are
  * remembered by cue name.
  */
 final class SectionPanel {
     private static final String KEY_ON = "enabled";
     private static final String KEY_OLD_MODE = "end_mode"; // 0.4/0.5: one End by choice for all rows
-    private static final long RESET_WIDTH = 21L; // the ↺ button's slot, kept on every row
     private static final String HOVER_STYLE = "Hover Icon button"; // Bitwig's frameless, lit-on-hover button
     private static final long NAME_MIN_WIDTH = 40L;
     private static final long SCROLL_MIN = 100L; // about two cues, in layout units
@@ -44,6 +43,8 @@ final class SectionPanel {
     private static final String LENGTH_TIP = "Length: \"From\" is 0 at each cue marker, \"To\" is how long the section is.";
     private static final String SECONDS_TIP = "Seconds: show \"From\" and \"To\" in seconds.";
     private static final String BARS_TIP = "Bars: show \"From\" and \"To\" as bars.beats.sixteenths.ticks.";
+    private static final String TO_TIP = "Where the section ends. Dimmed: at the next cue marker.\nDrag or type to set your own.\nRight-click to reset to Next Cue Marker";
+    private static final String FROM_TIP = "Where the section starts: at its cue marker.\nRead-only.";
     private static final String POSITION_TIP = "Position: \"From\" and \"To\" are where the section starts and ends in the project.";
 
     /** One section row. */
@@ -62,7 +63,6 @@ final class SectionPanel {
         final Num fromSec = new Num(0.0, 1.0e7, 0.0);  // read-only
         final Num fromBars = new Num(0.0, 1.0e7, 0.0);
         dPc fromSecField, fromBarsField, toSecField, toBarsField;
-        dwF reset;
         dBz icon;
         ekS colour;
         dBz nameLabel;
@@ -325,6 +325,7 @@ final class SectionPanel {
         context = column;
         column.IvP(bitwigButtons);
         dXL list = dXL.unz(3);
+        dwF top = null; // the switches' row
         if (!rows.isEmpty()) {
             // Two switches side by side, each half the width: how to count, and in which unit.
             bitwig.obf.dDc counts = bitwig.obf.dDc.beI(counting, new Object[] {FROM_CUE, FROM_START});
@@ -333,11 +334,10 @@ final class SectionPanel {
             bitwig.obf.dDc unitSwitch = bitwig.obf.dDc.beI(units, new Object[] {UNIT_SECONDS, UNIT_BARS});
             tooltip(unitSwitch, SECONDS_TIP + "\n" + BARS_TIP);
             segmentTips(unitSwitch, new String[] {SECONDS_TIP, BARS_TIP});
-            dXL switches = dXL.BBg(0);
+            dXL switches = dXL.BBg(2); // as Bitwig's Arrangement / Loop Region row: gap 2 ...
             switches.beI(counts, 1.0f);
-            switches.sCA(4L);
             switches.beI(unitSwitch, 1.0f);
-            list.IvP(switches);
+            top = doV.sCA(switches, 3);  // ... and padding 3, so both rows line up edge to edge
             units.onChange = () -> { refresh(); save(); };
             counting.onChange = () -> {
                 save();
@@ -350,23 +350,41 @@ final class SectionPanel {
             count = quiet(column, "");
             list.IvP(count);
         }
-        doV box = doV.beI(list, 5, 5, 3, 3); // Bitwig's From / To padding
+        // Bitwig's From / To padding; the black comes from the tile around it.
+        doV box = doV.beI(list, 5, 5, 3, 3);
+        dXL block = dXL.unz(0);
+        if (top != null) block.IvP(top);
+        block.IvP(box);
+        // Black, with Bitwig's own tile frame rounding only the bottom corners: it continues
+        // Bitwig's From / To + buttons tile above it as one tile.
+        doV tile = doV.sCA(block, 0);
         try {
-            box.unz((ekS) column.mum().jao()); // the same black
+            tile.unz((ekS) column.mum().jao()); // the same black as Bitwig's button row
+            tile.beI(column.EO().PJ3().beI(bottomCorners())); // Bitwig's tile frame (it uses .BBg(): all corners)
         } catch (Throwable t) {
-            ExportSections.log("could not colour the section list", t);
+            ExportSections.log("could not style the section tile", t);
         }
-        cueBlock = box;
-        column.IvP(box);
+        cueBlock = tile;
+        column.IvP(tile);
         on.onChange = () -> { save(); refresh(); };
         refresh();
         ExportSections.log("panel " + ExportSections.VERSION + " added: " + rows.size() + " sections, on=" + enabled());
     }
 
+    /** Bitwig's corner set {BOTTOM_LEFT, BOTTOM_RIGHT} (its corner enum, dKz, is an enum only at run time). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static java.util.EnumSet bottomCorners() {
+        Class c = bitwig.obf.dKz.class;
+        return java.util.EnumSet.of(Enum.valueOf(c, "BOTTOM_LEFT"), Enum.valueOf(c, "BOTTOM_RIGHT"));
+    }
+
     private dwF buildList(dwF ctx) {
         dXL list = dXL.unz(3);
         if (rows.isEmpty()) {
-            list.IvP(quiet(ctx, "No cue markers in this project"));
+            dXL line = dXL.BBg(0); // stretches, so the tile is as wide as Bitwig's above it
+            line.IvP(quiet(ctx, "No cue markers in this project"));
+            line.ocs();
+            list.IvP(line);
             return list;
         }
         Sections.Meter meter = meter();
@@ -417,36 +435,22 @@ final class SectionPanel {
             top.ocs();
             block.IvP(top);
 
-            // Line 2, in Bitwig's two From / To columns: From (the cue, read-only) · ↺ To
+            // Line 2, in Bitwig's two From / To columns: From (the cue, read-only) · To (right-click resets)
             r.fromSecField = field(r.fromSec, sec, sec, false);
             r.fromBarsField = field(r.fromBars, bars, bars, false);
             r.toSecField = field(r.toSec, sec, sec, true);
             r.toBarsField = field(r.toBars, bars, bars, true);
             dXL from = dXL.BBg(0);
-            from.ocs();
+            from.ocs(); // digits on the right of each column, as Bitwig's From / To
             from.IvP(r.fromSecField);
             from.IvP(r.fromBarsField);
             dXL to = dXL.BBg(0);
             to.ocs();
-            // ↺ as Bitwig's frameless "Hover Icon button", right at the To digits.
-            dBz reset = dBz.wLf("↺");
-            try {
-                reset.mEL(HOVER_STYLE);
-                reset.a_(bitwig.obf.NKg.beI());
-                reset.sCA(() -> { ExportSections.log("click: reset " + r.name); r.custom = false; fill(r); save(); refresh(); });
-            } catch (Throwable t) {
-                ExportSections.log("could not set up ↺", t);
-            }
-            tooltip(reset, "Back to the next cue marker");
-            r.reset = reset;
-            dXL resetSlot = dXL.BBg(0); // keeps its width when ↺ is hidden, so To never shifts
-            try { resetSlot.a_(new cjx(RESET_WIDTH)); } catch (Throwable t) { }
-            resetSlot.ocs();
-            resetSlot.IvP(reset);
-            to.IvP(resetSlot);
-            to.sCA(6L); // a little air between ↺ and the To digits
             to.IvP(r.toSecField);
             to.IvP(r.toBarsField);
+            for (dPc f : new dPc[] {r.toSecField, r.toBarsField}) {
+                ((LengthField) f).onRightClick = () -> reset(r);
+            }
             dXL bottom = dXL.BBg(0);
             bottom.beI(from, 1.0f); // two equal columns, as Bitwig's From / To
             bottom.beI(to, 1.0f);
@@ -456,13 +460,14 @@ final class SectionPanel {
             fill(r);
             r.tick.onChange = () -> { if (!bulk) { refresh(); save(); } }; // repaint first, write settings after
             // Dragging or typing To makes the row custom. It's the same field either way, so a drag
-            // that starts on the dimmed next-cue value keeps going (only the dimming and ↺ change).
+            // that starts on the dimmed next-cue value keeps going (only the dimming changes).
             r.toSec.onEdit = () -> edited(r, lengthFromSeconds(r, r.toSec.get()));
             r.toBars.onEdit = () -> edited(r, lengthFromBeats(r, r.toBars.get()));
-            tooltipTo(r, r.toSecField);
-            tooltipTo(r, r.toBarsField);
-            tooltipFrom(r.fromSecField);
-            tooltipFrom(r.fromBarsField);
+            // Fixed texts: Bitwig keeps the first text a tooltip shows, so it can't follow the row.
+            tooltip(r.toSecField, TO_TIP);
+            tooltip(r.toBarsField, TO_TIP);
+            tooltip(r.fromSecField, FROM_TIP);
+            tooltip(r.fromBarsField, FROM_TIP);
         }
         // As tall as the whole list; it gives way (and scrolls) only once the dialog has no more room.
         // dUf: the arrow-style scroll view (covers less of the values than the Tracks box's bar).
@@ -474,6 +479,15 @@ final class SectionPanel {
             ExportSections.log("could not add a scroll view", t);
             return list;
         }
+    }
+
+    /** Right-click on a custom To: back to the next cue marker. */
+    private void reset(Row r) {
+        if (!r.custom) return;
+        r.custom = false;
+        fill(r);
+        save();
+        refresh();
     }
 
     /** To was dragged or typed: the row is custom from now on (same field, so a drag keeps going). */
@@ -591,7 +605,6 @@ final class SectionPanel {
                 show(r.fromBarsField, b);
                 show(r.toSecField, !b);
                 show(r.toBarsField, b);
-                if (r.reset != null) r.reset.t_(r.custom);
                 boolean ticked = r.tick.getBoolValue();
                 paint(r, ticked); // name stays enabled: a disabled button can't be clicked back
                 skipLook(r, ticked);
@@ -623,26 +636,6 @@ final class SectionPanel {
         }
     }
 
-    private String toTip(Row r) {
-        boolean pos = fromStart();
-        if (r.custom) {
-            return (pos ? "Your own end point in the project." : "Your own length.")
-                + "\nDrag or type; ↺ goes back to the next cue marker.";
-        }
-        return (pos ? "Where the next cue marker sits in the project." : "Length to the next cue marker.")
-            + "\nDrag or type to set your own.";
-    }
-
-    private void tooltipFrom(dwF widget) {
-        try {
-            dwF.Gef(widget.FHC(), () -> fromStart()
-                ? "Where this cue marker sits in the project.\nRead-only."
-                : "0: Length counts from this cue marker.\nRead-only.", false);
-        } catch (Throwable t) {
-            ExportSections.log("could not set a tooltip", t);
-        }
-    }
-
     /** The switch's own segments catch the pointer, so each gets its own explanation. */
     private static void segmentTips(dwF sw, String[] tips) {
         java.util.List<dwF> segs = new java.util.ArrayList<>();
@@ -657,15 +650,6 @@ final class SectionPanel {
         if (w instanceof bitwig.obf.dBY seg) { out.add(seg); return; }
         if (w instanceof bitwig.obf.dxu group) {
             try { for (Object c : group.jm_()) collect(c, out); } catch (Throwable ignored) { }
-        }
-    }
-
-    /** To's tooltip follows the row: next cue while not custom, custom end once set. */
-    private void tooltipTo(Row r, dwF widget) {
-        try {
-            dwF.Gef(widget.FHC(), () -> toTip(r), false);
-        } catch (Throwable t) {
-            ExportSections.log("could not set a tooltip", t);
         }
     }
 
@@ -684,7 +668,7 @@ final class SectionPanel {
         long none = rows.stream().filter(SectionPanel::empty).count();
         try {
             count.dvk(out + " of " + rows.size() + " sections will be exported"
-                + (none > 0 ? " · " + none + " without length" : ""));
+                + (none > 0 ? " \u00B7 " + none + " without length" : ""));
         } catch (Throwable t) {
             ExportSections.log("could not show the section count", t);
         }
@@ -702,6 +686,51 @@ final class SectionPanel {
 
     private static void show(dPc field, boolean visible) {
         if (field != null) field.t_(visible);
+    }
+
+    // ---------- state for other mods (Export: Presets) ----------
+
+    /** Everything the panel shows, as the keys it saves its settings under. */
+    java.util.Map<String, String> state() {
+        java.util.Map<String, String> m = new java.util.LinkedHashMap<>();
+        m.put(KEY_ON, Boolean.toString(enabled()));
+        m.put(KEY_COUNT, String.valueOf(counting.getValue()));
+        m.put(KEY_UNIT, String.valueOf(units.getValue()));
+        m.put("cues_in_panel", Integer.toString(rows.size())); // for the log; apply ignores it
+        for (Row r : rows) {
+            m.put("tick:" + r.fileName, Boolean.toString(r.tick.getBoolValue()));
+            m.put("custom:" + r.fileName, Boolean.toString(r.custom));
+            m.put("len:" + r.fileName, Double.toString(r.customSeconds));
+        }
+        return m;
+    }
+
+    /** Puts a saved state back. Cues the state doesn't know keep their current values. */
+    void apply(java.util.Map<String, String> m) {
+        if (m == null) return;
+        bulk = true;
+        try {
+            String c = m.get(KEY_COUNT);
+            if (FROM_CUE.equals(c) || FROM_START.equals(c)) counting.setValue(c);
+            String u = m.get(KEY_UNIT);
+            if (UNIT_SECONDS.equals(u) || UNIT_BARS.equals(u)) units.setValue(u);
+            for (Row r : rows) {
+                String t = m.get("tick:" + r.fileName);
+                if (t != null) r.tick.setBoolValue(Boolean.parseBoolean(t));
+                String cu = m.get("custom:" + r.fileName);
+                if (cu != null) r.custom = Boolean.parseBoolean(cu);
+                String l = m.get("len:" + r.fileName);
+                if (l != null) r.customSeconds = parse(l, r.customSeconds);
+                fill(r);
+            }
+            String on = m.get(KEY_ON);
+            if (on != null) this.on.force(Boolean.parseBoolean(on));
+        } finally {
+            bulk = false;
+        }
+        refresh();
+        save();
+        ExportSections.log("state applied: " + m.size() + " values");
     }
 
     private void save() {
@@ -732,7 +761,7 @@ final class SectionPanel {
     }
 
     private dPc field(Num num, bitwig.obf.dPX format, bitwig.obf.dPg parts, boolean editable) {
-        dPc field = new LengthField(); // natural width: ↺ sits right at the digits' left
+        dPc field = new LengthField();
         try {
             field.beI(context.jl_().ppC().LYs()); // the From / To fields' style: blue digits on black
         } catch (Throwable t) {
@@ -743,6 +772,11 @@ final class SectionPanel {
         field.MgQ(format.jD_());
         if (!editable) {
             num.readOnly = true; // Bitwig still lets a disabled field be typed into: the value refuses it
+            try {
+                field.zzi(false); // and no typing box at all (Bitwig's own switch)
+            } catch (Throwable t) {
+                ExportSections.log("could not turn typing off", t);
+            }
             try {
                 field.Jej().setBoolValue(false); // read-only, dimmed as Bitwig dims a disabled field
             } catch (Throwable t) {

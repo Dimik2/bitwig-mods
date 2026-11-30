@@ -136,7 +136,7 @@ final class Sections {
     /** As above; base 1 reads a position as Bitwig shows it (1.1.1.00 is the project start). */
     static double parseBars(String text, double start, Meter m, double fallback, int base) {
         try {
-            String[] parts = text.trim().split("[.,:\\s ]+");
+            String[] parts = text.trim().split("[.,:\\s\u2006]+");
             if (parts.length == 0 || parts[0].isEmpty()) return fallback;
             double bars = Math.max(0, Double.parseDouble(parts[0]) - base);
             double beats = parts.length > 1 ? Math.max(0, Double.parseDouble(parts[1]) - base) : 0;

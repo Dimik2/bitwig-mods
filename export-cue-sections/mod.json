@@ -3,7 +3,7 @@
   "mod": {
     "id": "export-cue-sections",
     "name": "Export: Cue Sections",
-    "version": "0.9.5",
+    "version": "0.10.7",
     "author": "BADWOR7H",
     "description": "Export each cue marker section as its own file, from Export Audio's Time Range box. Pick the sections; each ends at the next cue marker or where you set it, in seconds or bars.",
     "area": "Export",

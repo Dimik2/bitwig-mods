@@ -5,7 +5,8 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | Mod | What it does | Version | Built for |
 | --- | --- | --- | --- |
 | [ElevenLabs Integration](elevenlabs-integration/) | ElevenLabs inside Bitwig: Voice Changer on audio clips, Text to Speech and Sound Effects on the timeline, each added on a new track below. | 1.0.0 | Bitwig 6.1.7, macOS |
-| [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.9.5 | Bitwig 6.1.7, macOS |
+| [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.10.7 | Bitwig 6.1.7, macOS |
+| [Export: Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.0.0 | Bitwig 6.1.7, macOS |
 | [Fields: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.2.0 | Bitwig 6.1.7, macOS |
 
 ## Installing
@@ -15,7 +16,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 3. Quit Bitwig, then unzip the mod into the `mods` folder of your newest BML install. On macOS, this Terminal command does it. Set `MOD` and `V` to the mod's folder name and version from the table, and change the ZIP path if yours differs:
 
    ```
-   MOD=export-cue-sections; V=0.9.5; M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/$MOD" && unzip -q -o ~/Downloads/$MOD-$V.zip -d "$M" && grep '"version"' "$M/$MOD/mod.json"
+   MOD=export-cue-sections; V=0.10.7; M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/$MOD" && unzip -q -o ~/Downloads/$MOD-$V.zip -d "$M" && grep '"version"' "$M/$MOD/mod.json"
    ```
 
 4. Start Bitwig through Patchbay.
@@ -28,4 +29,4 @@ Mods hook into Bitwig's internal code, which changes with every Bitwig release a
 
 Each mod folder has `src/`, `mod.json` and `build.json` in the layout of [shaboogen-dev/Mods](https://github.com/shaboogen-dev/Mods), and builds with the Patchbay mod kit as described in [Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk).
 
-ElevenLabs Integration is the exception: it registers with several frameworks and ships icons, so it builds with its own `build.sh` (see the comments at its top) from `mod.source.json`.
+ElevenLabs Integration and Export: Snapshots are the exceptions: they use Patchbay frameworks, so they build with their own `build.sh` (see the comments at its top) from `mod.source.json`.
