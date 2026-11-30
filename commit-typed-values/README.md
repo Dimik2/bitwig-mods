@@ -6,7 +6,12 @@ When you type into a Bitwig field (an Inspector value, the tempo, a length in Ex
 - Escape: throws it away (unchanged).
 - Clicking anywhere else, including another field or another app: keeps the value (new).
 
-Built for Bitwig Studio 6.1.7 on macOS.
+## Bitwig versions and platforms
+
+From 0.3.0 the mod is written against Bitwig 6.1.4's names, so Patchbay translates it to every Bitwig version and platform it supports (6.0 to 6.1.7 on Windows, macOS and Linux).
+
+- Tested: 0.2.0 on macOS, Bitwig 6.1.7.
+- 0.3.0 on other versions and platforms isn't tested yet. If Patchbay greys it out or refuses it, please open an issue with your Bitwig version, your platform and Patchbay's message.
 
 ## How it works
 
