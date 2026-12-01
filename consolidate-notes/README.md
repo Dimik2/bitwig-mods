@@ -1,4 +1,4 @@
-# Notes: Consolidate
+# Piano Roll: Consolidate Notes
 
 Bitwig's Consolidate, for selected notes. Select notes in the Editor's Tracks view, right-click one and choose **Consolidate**: everything from the first selected note's start to the last one's end becomes one clip on each of their tracks, exactly as Bitwig's own Consolidate does on a time selection there. One Undo step.
 

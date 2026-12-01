@@ -1,0 +1,187 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "elevenlabs-integration",
+    "name": "Arranger: ElevenLabs Integration",
+    "version": "1.1.1",
+    "author": "BADWOR7H",
+    "description": "ElevenLabs in Bitwig. Voice Changer… in an arranger audio clip's right-click menu sends what the clip plays to ElevenLabs' Voice Changer and adds the result on a new track below. Text to Speech… and Sound Effects… on the arranger's time selection speak your text or generate a sound from a prompt and add it from that point. All run in the background and keep the originals. The API key and which parts show go in Settings > Mods.",
+    "area": "Audio Clip",
+    "documentation": "readme",
+    "tags": [
+      "elevenlabs",
+      "voice changer",
+      "speech to speech",
+      "vocals",
+      "voice-over"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.elevenlabs.KeyHooks"
+  },
+  "targets": {
+    "cJw.BBg": {
+      "kind": "method",
+      "owner": "cJw",
+      "name": "BBg",
+      "descriptor": "(Ljava/lang/String;LdwF;)LdwF;"
+    },
+    "cJw.Gef": {
+      "kind": "method",
+      "owner": "cJw",
+      "name": "Gef",
+      "descriptor": "(LdwF;LdwF;)LdwF;"
+    },
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "dYZ.BBg": {
+      "kind": "field",
+      "owner": "dYZ",
+      "name": "BBg",
+      "descriptor": "Lcom/bitwig/base/geom/mLC;"
+    },
+    "com.bitwig.flt.document.core.master.CmH.qtY": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/CmH",
+      "name": "qtY",
+      "descriptor": "()LDbp;"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv.init": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv.beI": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "beI",
+      "descriptor": "(LdXL;)V"
+    },
+    "edN.init": {
+      "kind": "method",
+      "owner": "edN",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "edN.beI": {
+      "kind": "method",
+      "owner": "edN",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/uXa;)V"
+    },
+    "eeu.init": {
+      "kind": "method",
+      "owner": "eeu",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "settings-row-label",
+      "target": "cJw.BBg",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rowLabel",
+        "descriptor": "(Ljava/lang/String;)V",
+        "args": [
+          "arg0"
+        ]
+      }
+    },
+    {
+      "id": "settings-row-widget",
+      "target": "cJw.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cJw.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "rowJoin",
+        "descriptor": "(LdwF;LdwF;)LdwF;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.flt.document.core.master.CmH.qtY",
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init",
+    "dYZ.BBg",
+    "dvv.beI",
+    "dvv.init",
+    "edN.beI",
+    "edN.init",
+    "eeu.init"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.7.0-dev.2"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "voice_icon": {
+      "kind": "file",
+      "path": "icons/voice.svg"
+    },
+    "tts_icon": {
+      "kind": "file",
+      "path": "icons/tts.svg"
+    },
+    "sfx_icon": {
+      "kind": "file",
+      "path": "icons/sfx.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "notification-rows",
+      "consumer": "notifications-framework",
+      "descriptor": "notification-rows.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}

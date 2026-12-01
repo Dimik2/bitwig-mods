@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "snap-grid-controls",
-    "name": "Editor: Snap & Grid Controls",
-    "version": "1.0.0",
+    "name": "Interface: Snap & Grid Controls",
+    "version": "1.0.1",
     "author": "BADWOR7H",
     "description": "Bitwig 5's snap and grid controls back in the editors: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), and the scroll bar's grid label clickable for the adaptive grid and draggable for the grid size (Alt/Option: triplet, quintole, septole). Each part can be switched off in Settings > Mods.",
     "area": "Editor",

@@ -2,9 +2,9 @@
   "manifest_version": 2,
   "mod": {
     "id": "commit-typed-values",
-    "name": "Fields: Click Away Keeps Typed Value",
+    "name": "Interface: Click Away Keeps Typed Value",
     "area": "Fields",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "author": "BADWOR7H",
     "description": "Clicking away from a field you're typing into keeps the value, like Enter. Escape still cancels.",
     "documentation": "readme",
@@ -18,8 +18,63 @@
     "platform": "macos",
     "architecture": "universal"
   },
-  "targets": {},
-  "hooks": [],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.commitonclickaway.CommitOnClickAway"
+  },
+  "targets": {
+    "dLC.ztx": {
+      "kind": "method",
+      "owner": "dLC",
+      "name": "ztx",
+      "descriptor": "()V"
+    },
+    "dnf.eLY": {
+      "kind": "method",
+      "owner": "dnf",
+      "name": "eLY",
+      "descriptor": "()LdrX;"
+    },
+    "dLd.ELS": {
+      "kind": "method",
+      "owner": "dLd",
+      "name": "ELS",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "number-popup-click-away",
+      "target": "dLC.ztx",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dnf.eLY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "numberPopupClickAway",
+        "descriptor": "(Ldnf;)LdrX;",
+        "args": []
+      }
+    },
+    {
+      "id": "text-popup-click-away",
+      "target": "dLd.ELS",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dnf.eLY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "textPopupClickAway",
+        "descriptor": "(Ldnf;)LdrX;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [],
   "resources": {
     "readme": {
       "kind": "file",

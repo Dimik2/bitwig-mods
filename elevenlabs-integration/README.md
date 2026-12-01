@@ -1,4 +1,4 @@
-# ElevenLabs Integration
+# Arranger: ElevenLabs Integration
 
 ElevenLabs inside Bitwig Studio, in three parts. Each one can be turned on or off in **Settings > Mods > ElevenLabs Integration**.
 

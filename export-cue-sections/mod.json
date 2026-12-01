@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "export-cue-sections",
-    "name": "Export: Cue Sections",
-    "version": "0.10.7",
+    "name": "Project: Export Cue Sections",
+    "version": "0.10.8",
     "author": "BADWOR7H",
     "description": "Export each cue marker section as its own file, from Export Audio's Time Range box. Pick the sections; each ends at the next cue marker or where you set it, in seconds or bars.",
     "area": "Export",
@@ -21,8 +21,243 @@
     "platform": "macos",
     "architecture": "universal"
   },
-  "targets": {},
-  "hooks": [],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.exportsections.ExportSections"
+  },
+  "targets": {
+    "cKJ.Gef": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/bMt;)V"
+    },
+    "dXL.IvP": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "dBz.sCA": {
+      "kind": "method",
+      "owner": "dBz",
+      "name": "sCA",
+      "descriptor": "(Ljava/lang/Runnable;)V"
+    },
+    "com.bitwig.flt.document.core.master.CmH.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/CmH",
+      "name": "Gef",
+      "descriptor": "(Ljava/util/List;[Ljava/lang/String;ZZLzN;ZLXuP;ZLcEF;ZLT2r;DDLvT;Lyvd;ZZI)V"
+    },
+    "lKW.Gef": {
+      "kind": "method",
+      "owner": "lKW",
+      "name": "Gef",
+      "descriptor": "(Lrll;)V"
+    },
+    "com.bitwig.base.geom.ijY.sCA": {
+      "kind": "field",
+      "owner": "com/bitwig/base/geom/ijY",
+      "name": "sCA",
+      "descriptor": "J"
+    },
+    "lKW.beI": {
+      "kind": "field",
+      "owner": "lKW",
+      "name": "beI",
+      "descriptor": "Ljava/io/File;"
+    },
+    "Arq.wGt": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "wGt",
+      "descriptor": "()Z"
+    },
+    "dPc.init": {
+      "kind": "method",
+      "owner": "dPc",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dPn.fpX": {
+      "kind": "method",
+      "owner": "dPn",
+      "name": "fpX",
+      "descriptor": "()LdAl;"
+    },
+    "dXL.mL_": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "mL_",
+      "descriptor": "()Lcom/bitwig/base/geom/ijY;"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvR.beI": {
+      "kind": "method",
+      "owner": "dvR",
+      "name": "beI",
+      "descriptor": "(Lehb;)V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(Ldtt;)V"
+    },
+    "dwF.beI-2": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    },
+    "lKW.beI-2": {
+      "kind": "method",
+      "owner": "lKW",
+      "name": "beI",
+      "descriptor": "(ZLjava/lang/String;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "dialog-start",
+      "target": "cKJ.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dialogStart",
+        "descriptor": "(LcKJ;Lcom/bitwig/flt/document/core/iface/bMt;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "cue-sections-button",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "addButton",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "from-to-block",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "noteFromTo",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "section-list",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "addList",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "arrangement-button",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dBz.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "arrangementButton",
+        "descriptor": "(LdBz;Ljava/lang/Runnable;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "loop-region-button",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dBz.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "loopRegionButton",
+        "descriptor": "(LdBz;Ljava/lang/Runnable;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "note-export-request",
+      "target": "com.bitwig.flt.document.core.master.CmH.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteRequest",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;Ljava/util/List;[Ljava/lang/String;ZDD)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3",
+          "arg12",
+          "arg14"
+        ]
+      }
+    },
+    {
+      "id": "start-export",
+      "target": "com.bitwig.flt.document.core.master.CmH.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "lKW.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "startExport",
+        "descriptor": "(LlKW;Lrll;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "Arq.wGt",
+    "com.bitwig.base.geom.ijY.sCA",
+    "dPc.init",
+    "dPn.fpX",
+    "dXL.mL_",
+    "dtt.init",
+    "dvR.beI",
+    "dwF.beI",
+    "dwF.beI-2",
+    "lKW.beI",
+    "lKW.beI-2"
+  ],
   "resources": {
     "readme": {
       "kind": "file",

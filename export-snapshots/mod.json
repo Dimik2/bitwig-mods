@@ -1,0 +1,108 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-snapshots",
+    "name": "Project: Export Snapshots",
+    "version": "1.0.1",
+    "author": "BADWOR7H",
+    "description": "Snapshots of the whole Export Audio window (formats, options, range, tracks, Cue Sections) saved with the project. A Snapshots… menu left of Cancel / OK puts one back or saves a new one, as the browser's Snapshots menu.",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "snapshots",
+      "presets",
+      "tracks",
+      "stems"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.exportsnapshots.ExportSnapshots"
+  },
+  "targets": {
+    "dvv.sCA": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "sCA",
+      "descriptor": "(LdXL;)V"
+    },
+    "cKJ.iMb": {
+      "kind": "field",
+      "owner": "cKJ",
+      "name": "iMb",
+      "descriptor": "Leow;"
+    },
+    "cKJ.ymo": {
+      "kind": "field",
+      "owner": "cKJ",
+      "name": "ymo",
+      "descriptor": "LlsH;"
+    },
+    "eoq.Gef": {
+      "kind": "field",
+      "owner": "eoq",
+      "name": "Gef",
+      "descriptor": "Leoq;"
+    },
+    "dvv.init": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv.VNw": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "VNw",
+      "descriptor": "(Ljava/lang/String;)LdBz;"
+    },
+    "dvv.beI": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "beI",
+      "descriptor": "(LdXL;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "dialog-bottom-row",
+      "target": "dvv.sCA",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "bottomRow",
+        "descriptor": "(Ldvv;LdXL;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "cKJ.iMb",
+    "cKJ.ymo",
+    "dvv.VNw",
+    "dvv.beI",
+    "dvv.init",
+    "eoq.Gef"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ]
+}

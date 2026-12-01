@@ -18,7 +18,7 @@ import java.util.List;
  */
 public final class ClosePluginWindows {
     static final String ID = "close-plugin-windows";
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.0.1";
     static final Bml.Mod MOD = Bml.mod(ID);
 
     /** Every project's window list, held weakly so closed projects go. */

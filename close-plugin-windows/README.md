@@ -1,4 +1,4 @@
-# Device Windows: Close / Reopen All
+# Devices: Close / Reopen All Windows
 
 For Bitwig Studio 6.1.7 (macOS).
 

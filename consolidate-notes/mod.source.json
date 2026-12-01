@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "consolidate-notes",
-    "name": "Notes: Consolidate",
-    "version": "0.2.0",
+    "name": "Piano Roll: Consolidate Notes",
+    "version": "0.2.1",
     "author": "BADWOR7H",
     "description": "Consolidate on selected notes in the Editor's Tracks view: the range from the first selected note's start to the last one's end becomes one clip on each of their tracks, as Bitwig's Consolidate does on a time selection. In the notes' right-click menu, and as an action you can give Cmd+J in Settings > Shortcuts.",
     "area": "Piano Roll",

@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "close-plugin-windows",
-    "name": "Device Windows: Close / Reopen All",
-    "version": "1.0.0",
+    "name": "Devices: Close / Reopen All Windows",
+    "version": "1.0.1",
     "author": "BADWOR7H",
     "description": "One shortcut closes every open plug-in window and Bitwig device window (Grid, EQ+ and the like) of the project in front. Pressed again while none is open, it reopens the ones it closed. Give it a key in Settings > Shortcuts (Window Management).",
     "area": "Device",

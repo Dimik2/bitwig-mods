@@ -23,7 +23,7 @@ import java.util.Map;
  */
 public final class ExportSnapshots {
     static final Bml.Mod MOD = Bml.mod("export-snapshots");
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.0.1";
 
     private ExportSnapshots() {
     }

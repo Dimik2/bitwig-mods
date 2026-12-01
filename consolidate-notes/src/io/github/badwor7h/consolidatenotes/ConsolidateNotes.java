@@ -23,7 +23,7 @@ import java.util.Map;
  */
 final class ConsolidateNotes {
     static final String ID = "consolidate-notes";
-    static final String VERSION = "0.2.0";
+    static final String VERSION = "0.2.1";
     static final Bml.Mod MOD = Bml.mod(ID);
 
     private ConsolidateNotes() {

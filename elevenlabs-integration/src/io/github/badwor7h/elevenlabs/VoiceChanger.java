@@ -24,7 +24,7 @@ import java.util.stream.Stream;
  */
 public final class VoiceChanger {
     static final String ID = "elevenlabs-integration";
-    static final String VERSION = "1.1.0";
+    static final String VERSION = "1.1.1";
     static final String TITLE = "ElevenLabs Voice Changer";
     static final Bml.Mod MOD = Bml.mod(ID);
     static final Settings STORE = MOD.settings();

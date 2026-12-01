@@ -1,0 +1,225 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "snap-grid-controls",
+    "name": "Interface: Snap & Grid Controls",
+    "version": "1.0.1",
+    "author": "BADWOR7H",
+    "description": "Bitwig 5's snap and grid controls back in the editors: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), and the scroll bar's grid label clickable for the adaptive grid and draggable for the grid size (Alt/Option: triplet, quintole, septole). Each part can be switched off in Settings > Mods.",
+    "area": "Editor",
+    "documentation": "readme",
+    "tags": [
+      "editor",
+      "arranger",
+      "snap",
+      "grid",
+      "triplets"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.snapgrid.Hooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.lYN.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lYN",
+      "name": "beI",
+      "descriptor": "(LdXL;Lbkw;)V"
+    },
+    "dou.MgQ": {
+      "kind": "method",
+      "owner": "dou",
+      "name": "MgQ",
+      "descriptor": "(Ljava/lang/String;D)Lcom/bitwig/graphics/haN;"
+    },
+    "com.bitwig.graphics.ZtI.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/graphics/ZtI",
+      "name": "beI",
+      "descriptor": "(Ljava/io/InputStream;Ljava/lang/String;D)Lcom/bitwig/graphics/haN;"
+    },
+    "com.bitwig.flt.widget.core.timeline.nVF.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/nVF",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/uXa;DD)V"
+    },
+    "com.bitwig.graphics.ijY.MgQ": {
+      "kind": "method",
+      "owner": "com/bitwig/graphics/ijY",
+      "name": "MgQ",
+      "descriptor": "(DDDDD)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.nVF.beI-2": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/nVF",
+      "name": "beI",
+      "descriptor": "(DDI)Ldtt;"
+    },
+    "dtt.beI": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "beI",
+      "descriptor": "(DDLeqx;Leqw;ILdsD;)V"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dtt.BBg": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "BBg",
+      "descriptor": "()V"
+    },
+    "dtt.unz": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "unz",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "snap-modes",
+      "target": "com.bitwig.flt.widget.core.timeline.lYN.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "snapModes",
+        "descriptor": "(Ljava/lang/Object;LdXL;Lbkw;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "snap-icon-path",
+      "target": "dou.MgQ",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "iconLoading",
+        "descriptor": "(Ljava/lang/String;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "snap-icon",
+      "target": "dou.MgQ",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.graphics.ZtI.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "iconLoad",
+        "descriptor": "(Lcom/bitwig/graphics/ZtI;Ljava/io/InputStream;Ljava/lang/String;D)Lcom/bitwig/graphics/haN;",
+        "args": []
+      }
+    },
+    {
+      "id": "grid-label-paint",
+      "target": "com.bitwig.flt.widget.core.timeline.nVF.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "gridLabelPaint",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/nVF;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "grid-label-box",
+      "target": "com.bitwig.flt.widget.core.timeline.nVF.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.graphics.ijY.MgQ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "gridLabelBox",
+        "descriptor": "(Lcom/bitwig/graphics/ijY;DDDDD)V",
+        "args": []
+      }
+    },
+    {
+      "id": "grid-press",
+      "target": "com.bitwig.flt.widget.core.timeline.nVF.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "gridPress",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/nVF;D)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "grid-drag",
+      "target": "com.bitwig.flt.widget.core.timeline.nVF.beI-2",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "gridDrag",
+        "descriptor": "(Ldtt;)Ldtt;",
+        "args": []
+      }
+    },
+    {
+      "id": "grid-info-bar",
+      "target": "dtt.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "gridInfoBar",
+        "descriptor": "(Ldtt;Leqx;Leqw;ILdsD;)V",
+        "args": [
+          "this",
+          "arg5",
+          "arg6",
+          "arg7",
+          "arg8"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "dtt.BBg",
+    "dtt.init",
+    "dtt.unz"
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

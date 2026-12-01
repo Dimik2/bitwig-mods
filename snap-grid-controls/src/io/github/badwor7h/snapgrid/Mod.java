@@ -5,7 +5,7 @@ import bml.api.Bml;
 /** The mod's handle in Patchbay: its settings and its log (Bitwig's log, prefixed with the mod ID). */
 final class Mod {
    static final Bml.Mod MOD = Bml.mod("snap-grid-controls");
-   static final String VERSION = "1.0.0";
+   static final String VERSION = "1.0.1";
 
    // Settings > Mods > Snap & Grid Controls
    static final String SHOW_MODES = "show_snap_modes";

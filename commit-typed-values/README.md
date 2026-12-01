@@ -1,4 +1,4 @@
-# Fields: Click Away Keeps Typed Value
+# Interface: Click Away Keeps Typed Value
 
 When you type into a Bitwig field (an Inspector value, the tempo, a length in Export Audio) and then click somewhere else, Bitwig throws away what you typed. With this mod the click keeps it, the same as pressing Enter.
 

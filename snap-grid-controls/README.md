@@ -1,4 +1,4 @@
-# Editor: Snap & Grid Controls
+# Interface: Snap & Grid Controls
 
 Bitwig 6 moved the snap modes and the beat grid into the editor's Settings menu. This mod brings Bitwig 5's one-click controls back, in Bitwig's own look.
 

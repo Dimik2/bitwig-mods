@@ -1,0 +1,93 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "close-plugin-windows",
+    "name": "Devices: Close / Reopen All Windows",
+    "version": "1.0.1",
+    "author": "BADWOR7H",
+    "description": "One shortcut closes every open plug-in window and Bitwig device window (Grid, EQ+ and the like) of the project in front. Pressed again while none is open, it reopens the ones it closed. Give it a key in Settings > Shortcuts (Window Management).",
+    "area": "Device",
+    "documentation": "readme",
+    "tags": [
+      "plug-in",
+      "window",
+      "device",
+      "shortcut"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.closepluginwindows.ClosePluginWindows"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.device.BsG.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/BsG",
+      "name": "<init>",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.BsG.Gef": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/document/core/master/device/BsG",
+      "name": "Gef",
+      "descriptor": "Lcom/bitwig/flt/document/core/master/CmH;"
+    },
+    "com.bitwig.flt.document.core.master.device.BsG.sCA": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/document/core/master/device/BsG",
+      "name": "sCA",
+      "descriptor": "Ljava/util/List;"
+    },
+    "com.bitwig.flt.document.core.master.device.BsG.unz": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/document/core/master/device/BsG",
+      "name": "unz",
+      "descriptor": "Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "note-device-window-list",
+      "target": "com.bitwig.flt.document.core.master.device.BsG.init",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "noteManager",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/BsG;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.flt.document.core.master.device.BsG.Gef",
+    "com.bitwig.flt.document.core.master.device.BsG.sCA",
+    "com.bitwig.flt.document.core.master.device.BsG.unz"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}

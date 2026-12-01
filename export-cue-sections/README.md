@@ -1,4 +1,4 @@
-# Export: Cue Sections
+# Project: Export Cue Sections
 
 Export each cue marker section of the arrangement as its own file, from Bitwig's Export Audio dialog: like Cubase's cycle markers or Reaper's regions.
 

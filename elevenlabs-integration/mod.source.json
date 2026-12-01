@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "elevenlabs-integration",
-    "name": "ElevenLabs Integration",
-    "version": "1.1.0",
+    "name": "Arranger: ElevenLabs Integration",
+    "version": "1.1.1",
     "author": "BADWOR7H",
     "description": "ElevenLabs in Bitwig. Voice Changer… in an arranger audio clip's right-click menu sends what the clip plays to ElevenLabs' Voice Changer and adds the result on a new track below. Text to Speech… and Sound Effects… on the arranger's time selection speak your text or generate a sound from a prompt and add it from that point. All run in the background and keep the originals. The API key and which parts show go in Settings > Mods.",
     "area": "Audio Clip",
