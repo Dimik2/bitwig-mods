@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "snap-grid-controls",
+    "name": "Editor: Snap & Grid Controls",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Bitwig 5's snap and grid controls back in the editors: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), and the scroll bar's grid label clickable for the adaptive grid and draggable for the grid size (Alt/Option: triplet, quintole, septole). Each part can be switched off in Settings > Mods.",
+    "area": "Editor",
+    "documentation": "readme",
+    "tags": [
+      "editor",
+      "arranger",
+      "snap",
+      "grid",
+      "triplets"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {},
+  "hooks": [],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
