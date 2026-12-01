@@ -8,7 +8,6 @@ import bitwig.obf.een; // a text model
 import bitwig.obf.eeu; // Bitwig's multi-line text field
 import com.bitwig.base.geom.DoublePoint;
 import com.bitwig.base.geom.uXa;
-import com.bitwig.graphics.FontExtents;
 import com.bitwig.graphics.ijY;
 
 import java.util.function.Supplier;
@@ -16,14 +15,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Bitwig's multi-line text field (eeu) whose editor tints every [audio tag] in the text.
+ * Bitwig's multi-line text field (eeu) whose editor shows every [audio tag] in ElevenLabs' tag
+ * colour (#B645C5), as Export: Filename Patterns colours its tags.
  *
- * <p>How Bitwig's editor (edN) paints, from its code: {@code beI(ijY)} draws the background, then
- * {@code Gef(ijY, uXa)} (the selection, only while there is one), then {@code beI(ijY, uXa)} (the
- * text), then the cursor. Our editor overrides {@code beI(ijY, uXa)}: a soft rounded box behind each
- * tag first, then Bitwig's text over it. Positions come
- * from the editor itself: {@code scr(i)} is character i's left edge and its line's top, and a line
- * is as tall as the font's ascent plus descent.
+ * <p>edN paints a line's text in one colour: ymo(line) if set, else its style's. Our editor makes
+ * ymo() transparent and, after super, draws the text itself in runs (plain / tag colour) at the
+ * editor's own character positions (scr(i): x and line top; baseline = top + ascent). Selected
+ * text is left to Bitwig.
  *
  * <p>eeu makes its editor in {@code MgQ(een)}; we return ours, built as {@code edN.beI(een)} builds
  * one (new, {@code Gef(model)}, {@code H_()}).
@@ -65,136 +63,59 @@ final class TagField extends eeu {
             Gef(m);
         }
 
-        /** Room around the text, in pixels, so a box around the first tag isn't cut at the edge. */
-        static final int PAD_X = 6, PAD_Y = 4;
+        /** ElevenLabs' colour for audio tags on its web page. */
+        static final SZB TAG_COLOUR = new SZB(0xB6 / 255f, 0x45 / 255f, 0xC5 / 255f, 1f);
+        private static final SZB CLEAR = new SZB(0f, 0f, 0f, 0f);
 
-        /** The text's left inset (eeC.EQo(); everything places text from it): a few pixels more. */
+        /** Bitwig's own unselected text is hidden; paintText draws it all (no fringe from drawing twice). */
         @Override
-        public int EQo() {
-            return super.EQo() + PAD_X;
+        public SZB ymo(int line) {
+            return CLEAR;
         }
 
-        /** A line's top (edN.byf(line) = line × line height): a few pixels lower. */
-        @Override
-        public long byf(int line) {
-            return super.byf(line) + PAD_Y;
-        }
-
-        /**
-         * Before the text is drawn. (0.11.9 drew in Gef(ijY, uXa), the selection step, which Bitwig
-         * only runs while text is selected: the boxes showed only then.)
-         */
         @Override
         public void beI(ijY g, uXa clip) {
+            super.beI(g, clip);
             try {
-                tint(g);
+                paintText(g);
             } catch (Throwable t) {
                 if (!logged) {
                     logged = true;
-                    VoiceChanger.log("tag tint failed", t);
+                    VoiceChanger.log("tag colour failed", t);
                 }
             }
-            super.beI(g, clip); // the text, over the boxes
         }
 
-        private void tint(ijY g) {
+        /** Every unselected character, in runs of one colour per line, with edN's font and baseline. */
+        private void paintText(ijY g) {
             String s = text.get();
-            if (s == null || s.indexOf('[') < 0) return;
-            FontExtents fe = g.PJ3();
-            double lineH = fe.beI() + fe.Gef(); // ascent + descent
-            if (!logged) {
-                logged = true;
-                DoublePoint p0 = scr(0);
-                VoiceChanger.log(String.format("tag tint: font %.1f/%.1f/%.1f/%.1f/%.1f, char0 at %.1f,%.1f, width %d px",
-                    fe.beI(), fe.Gef(), fe.sCA(), fe.MgQ(), fe.BBg(), p0.beI(), p0.Gef(), rtK()));
-            }
-            java.util.List<double[]> boxes = new java.util.ArrayList<>(); // x0, x1, line top
+            if (s == null || s.isEmpty()) return;
+            g.beI(EDy());
+            double ascent = g.PJ3().beI();
+            SZB plain; // edN.pKg() is private: the same, from the editor's style
+            try { plain = yAy().XUO().beI(this); } catch (Throwable t) { plain = null; }
+            if (plain == null) plain = new SZB(0.85f, 0.85f, 0.85f, 1f);
+            boolean[] tag = new boolean[s.length()];
             Matcher m = TAG.matcher(s);
-            while (m.find()) {
-                // One box per line the tag sits on (a long tag can wrap)
-                int from = m.start();
-                DoublePoint a = scr(from);
-                for (int i = from + 1; i <= m.end(); i++) {
-                    DoublePoint b = scr(i);
-                    boolean lineEnds = Math.abs(b.Gef() - a.Gef()) > 0.5;
-                    if (lineEnds || i == m.end()) {
-                        DoublePoint end = lineEnds ? scr(i - 1) : b;
-                        // Bigger than the word and the line, so it reads as a tag, not a selection
-                        // Past the word only where a space (or the text's edge) gives room, so it
-                        // never covers a letter that touches the tag
-                        double left = roomBefore(s, from) ? reach(s, from, false) : 0;
-                        double right = roomAfter(s, lineEnds ? i - 1 : i) ? reach(s, lineEnds ? i - 1 : i, true) : 0;
-                        double x0 = a.beI() - left, x1 = (lineEnds ? end.beI() + charWidth(s, i - 1) : end.beI()) + right;
-                        if (x1 > x0) boxes.add(new double[] {x0, x1, a.Gef()});
-                        a = b;
-                    }
+            while (m.find()) for (int i = m.start(); i < m.end(); i++) tag[i] = true;
+            int selA = -1, selB = -1; // Bitwig draws the selected characters itself
+            try { int x = iPK(), y = E2Q(); selA = Math.min(x, y); selB = Math.max(x, y); } catch (Throwable ignored) { }
+            boolean[] skip = new boolean[s.length()];
+            for (int i = Math.max(0, selA); i < Math.min(selB, s.length()); i++) skip[i] = true;
+            int start = 0;
+            DoublePoint a = scr(0);
+            for (int i = 1; i <= s.length(); i++) {
+                boolean end = i == s.length();
+                DoublePoint b = end ? null : scr(i);
+                boolean newLine = !end && (s.charAt(i - 1) == '\n' || Math.abs(b.Gef() - a.Gef()) > 0.5);
+                boolean newRun = !end && (tag[i] != tag[start] || skip[i] != skip[start]);
+                if (end || newLine || newRun) {
+                    String run = s.substring(start, i).replace("\n", "");
+                    if (!run.isEmpty() && !skip[start]) g.beI(a.beI(), a.Gef() + ascent, run, tag[start] ? TAG_COLOUR : plain);
+                    start = i;
+                    a = b;
                 }
             }
-            // Up and down past the line by BOX_Y, but when a box on the line above or below overlaps
-            // this one across, both stop half way through the gap between the lines less a pixel
-            // (0.11.17 and before: boxes on stacked lines overlapped)
-            for (double[] bx : boxes) {
-                double up = BOX_Y, down = BOX_Y;
-                for (double[] o : boxes) {
-                    if (o == bx || o[1] <= bx[0] || o[0] >= bx[1]) continue; // not over or under it
-                    double pitch = o[2] - bx[2];
-                    if (Math.abs(pitch) < 0.5) continue; // the same line
-                    double half = Math.max(0, (Math.abs(pitch) - lineH) / 2 - 0.5);
-                    if (pitch < 0) up = Math.min(up, half); else down = Math.min(down, half);
-                }
-                box(g, bx[0], bx[2] - up, bx[1] - bx[0], lineH + up + down);
-            }
         }
-
-        /**
-         * How far a box may reach past its bracket: BOX_X, but when another tag follows (or comes
-         * before) across the spaces, at most half the gap less a pixel, so two boxes never overlap.
-         */
-        private double reach(String s, int edge, boolean after) {
-            try {
-                int j = edge;
-                if (after) {
-                    while (j < s.length() && s.charAt(j) == ' ') j++;
-                    if (j >= s.length() || s.charAt(j) != '[') return BOX_X;
-                    DoublePoint a = scr(edge), b = scr(j);
-                    if (Math.abs(a.Gef() - b.Gef()) > 0.5) return BOX_X; // the next tag is on another line
-                    return Math.max(0, Math.min(BOX_X, (b.beI() - a.beI()) / 2 - 1));
-                } else {
-                    while (j > 0 && s.charAt(j - 1) == ' ') j--;
-                    if (j <= 0 || s.charAt(j - 1) != ']') return BOX_X;
-                    DoublePoint a = scr(j), b = scr(edge);
-                    if (Math.abs(a.Gef() - b.Gef()) > 0.5) return BOX_X;
-                    return Math.max(0, Math.min(BOX_X, (b.beI() - a.beI()) / 2 - 1));
-                }
-            } catch (Throwable t) {
-                return BOX_X;
-            }
-        }
-
-        private static boolean roomBefore(String s, int i) {
-            return i <= 0 || Character.isWhitespace(s.charAt(i - 1));
-        }
-
-        private static boolean roomAfter(String s, int i) {
-            return i >= s.length() || Character.isWhitespace(s.charAt(i));
-        }
-
-        private double charWidth(String s, int i) {
-            DoublePoint p = scr(i), q = scr(Math.min(s.length(), i + 1));
-            return Math.abs(q.Gef() - p.Gef()) < 0.5 ? q.beI() - p.beI() : 6;
-        }
-
-        /** A soft rounded box, as Bitwig fills one: colour, path, fill (cLB's order). */
-        private static void box(ijY g, double x, double y, double w, double h) {
-            g.sCA(TINT);
-            g.sCA(x, y, w, h, 5.0);
-            g.scr();
-        }
-
-        /** Brighter orange, more opaque (0.11.10 was 0.94/0.50/0.20 at 28%). */
-        private static final SZB TINT = new SZB(1.0f, 0.56f, 0.18f, 0.45f);
-
-        /** How far the box reaches past the word and the line, in pixels. */
-        static final double BOX_X = 4, BOX_Y = 3;
     }
 }

@@ -805,6 +805,31 @@ final class VoiceDialog extends dvv {
     }
 
     /** Fills the rows with the current list (My Voices: searched and sorted here; Explore: as ElevenLabs sent it). */
+    /**
+     * How well a voice's name matches the search, scored as Bitwig's own browser does (its search-word
+     * relevance code): names and searches are split into words (punctuation only separates them);
+     * each search word counts where it first starts a name word, worth 10 less its distance from its
+     * place in the search (at least 1), plus 1 when it comes after the previous word in the name.
+     * So "storyteller deep" puts "Storyteller - Deep & Calm" (21) above "Kael - Deep Storyteller" (18).
+     */
+    static int nameMatch(String name, String query) {
+        String[] n = words(name).split(" "), q = words(query).split(" ");
+        int score = 0, previous = Integer.MAX_VALUE;
+        for (int i = 0; i < q.length; i++) {
+            int at = -1;
+            for (int j = 0; j < n.length && at < 0; j++) if (!q[i].isEmpty() && n[j].startsWith(q[i])) at = j;
+            if (at < 0) continue;
+            score += Math.max(1, 10 - Math.abs(at - i));
+            if (at > previous) score++;
+            previous = at;
+        }
+        return score;
+    }
+
+    private static String words(String s) {
+        return s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").strip();
+    }
+
     private void view() {
         List<ElevenLabs.Voice> list = new ArrayList<>();
         int sc = explore ? exploreSortColumn : sortColumn;
@@ -838,6 +863,11 @@ final class VoiceDialog extends dvv {
             }
             by = by.thenComparing(ElevenLabs.Voice::name, String.CASE_INSENSITIVE_ORDER);
             list.sort(by);
+        }
+        else if (!query.isBlank()) {
+            // No column sort: names that match the search best first. ElevenLabs ranks Explore by
+            // trend, not by the name, so a voice named exactly as typed sat 26th (1.0.6)
+            list.sort(java.util.Comparator.comparingInt((ElevenLabs.Voice v) -> -nameMatch(v.name(), query))); // stable: ties keep ElevenLabs' order
         }
         while (slots.size() < list.size()) {
             try {
@@ -1825,6 +1855,17 @@ final class VoiceDialog extends dvv {
         });
     }
 
+    /** Kept by Cancel (null: Cancel keeps nothing). */
+    Consumer<Choices> onRemember;
+
+    private Choices currentChoices() {
+        ElevenLabs.Settings s = new ElevenLabs.Settings(Math.round(stability.get()) / 100.0, Math.round(similarity.get()) / 100.0,
+            Math.round(style.get()) / 100.0, boost.getBoolValue());
+        String text = tts == null ? "" : String.valueOf(ttsText.getValue()).strip();
+        return new Choices(chosen, modelIndex(), noise.getBoolValue(), s, text, tts == null ? 1 : Math.round(speed.get()) / 100.0,
+            tts == null ? 0 : Math.round(clone.get()) / 100.0, tts == null ? null : chosenEffects());
+    }
+
     @Override
     public void ke_() {
         Choices c = null;
@@ -1841,8 +1882,7 @@ final class VoiceDialog extends dvv {
                 Ui.toast(String.format("%s takes up to %,d characters; this text has %,d", model.getValue(), maxChars(), text.length()));
                 return;
             }
-            if (chosen != null) c = new Choices(chosen, mi, noise.getBoolValue(), s, text, tts == null ? 1 : Math.round(speed.get()) / 100.0,
-                tts == null ? 0 : Math.round(clone.get()) / 100.0, tts == null ? null : chosenEffects());
+            if (chosen != null) c = currentChoices();
         } catch (Throwable t) {
             VoiceChanger.log("reading the dialog failed", t);
         }
@@ -1888,6 +1928,9 @@ final class VoiceDialog extends dvv {
 
     @Override
     public void BCC() { // Cancel
+        // Cancel keeps the choices too (model, voice, settings, text), as a closed window should
+        // open as it was left; only OK makes speech (1.0.3)
+        try { if (onRemember != null && chosen != null) onRemember.accept(currentChoices()); } catch (Throwable t) { VoiceChanger.log("choices not kept", t); }
         closed = true;
         rememberSize();
         stopPreview();

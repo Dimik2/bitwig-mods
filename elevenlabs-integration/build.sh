@@ -20,4 +20,4 @@ python3 tools/merge_manifest.py mod.source.json mhooks.json dist/$ID/mod.json
 (cd mout && jar cf ../dist/$ID/helper.jar .)
 cp README.md actions.properties preferences.properties notification-rows.properties dist/$ID/ && cp icons/*.svg dist/$ID/icons/
 (cd dist && zip -q -r $ID-$V.zip $ID && md5sum $ID-$V.zip)
-zip -q -r dist/$ID-source-$V.zip src test icons README.md mod.source.json actions.properties preferences.properties notification-rows.properties build.sh tools .gitignore
+zip -q -r dist/$ID-source-$V.zip src test icons README.md mod.source.json actions.properties preferences.properties notification-rows.properties build.sh tools .gitignore CHANGELOG.md

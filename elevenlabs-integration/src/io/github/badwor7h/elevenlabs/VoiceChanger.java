@@ -24,11 +24,10 @@ import java.util.stream.Stream;
  */
 public final class VoiceChanger {
     static final String ID = "elevenlabs-integration";
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.1.0";
     static final String TITLE = "ElevenLabs Voice Changer";
     static final Bml.Mod MOD = Bml.mod(ID);
     static final Settings STORE = MOD.settings();
-    static { carryOverSettings(); } // before any part reads a setting
 
     static final String[] FORMATS = {"pcm_48000", "pcm_44100", "mp3_44100_192", "mp3_44100_128"};
 
@@ -42,24 +41,6 @@ public final class VoiceChanger {
 
     static void log(String s, Throwable t) {
         MOD.log(s, t);
-    }
-
-    /**
-     * Until 1.0.0 the mod's ID was elevenlabs-voice-changer: its API key and part ticks are copied
-     * over once, so an update doesn't ask for the key again.
-     */
-    static void carryOverSettings() {
-        try {
-            if (STORE.getBoolean("carried_over", false)) return;
-            bml.api.Settings old = Bml.mod("elevenlabs-voice-changer").settings();
-            if (STORE.get("api_key", "").isEmpty()) STORE.put("api_key", old.get("api_key", ""));
-            for (String k : new String[] {"enable_voice_changer", "enable_text_to_speech", "enable_sound_effects"})
-                STORE.putBoolean(k, old.getBoolean(k, true));
-            STORE.putBoolean("carried_over", true);
-            STORE.flush();
-        } catch (Throwable t) {
-            log("settings from elevenlabs-voice-changer not carried over", t);
-        }
     }
 
     static String key() {

@@ -116,29 +116,35 @@ final class TextToSpeech {
             }
             VoiceDialog d = new VoiceDialog(voices, STORE.get("tts_voice_id", STORE.get("voice_id", "")), mi, false, last, Double.NaN, "",
                 STORE.getBoolean("show_default_voices", false), project, c -> {
-                    STORE.put("tts_voice_id", c.voice().id());
-                    STORE.put("tts_model_id", models.get(c.model()).id());
-                    STORE.put("tts_text", c.text());
-                    STORE.putInt("tts_stability", (int) Math.round(c.settings().stability() * 100));
-                    STORE.putInt("tts_similarity", (int) Math.round(c.settings().similarity() * 100));
-                    STORE.putInt("tts_style", (int) Math.round(c.settings().style() * 100));
-                    STORE.putBoolean("tts_speaker_boost", c.settings().speakerBoost());
-                    STORE.putInt("tts_speed", (int) Math.round(c.speed() * 100));
-                    STORE.putInt("tts_clone", (int) Math.round(c.cloneStrength() * 100));
-                    ElevenLabs.Effects fx = c.effects() == null ? ElevenLabs.Effects.NONE : c.effects();
-                    STORE.put("tts_fx_filter", fx.filter() == null ? "" : fx.filter());
-                    STORE.put("tts_fx_environment", fx.environment() == null ? "" : fx.environment());
-                    STORE.put("tts_fx_noise", fx.noise() == null ? "" : fx.noise());
-                    STORE.putInt("tts_fx_distance", (int) Math.round(fx.distance() * 100));
-                    STORE.flush();
+                    keep(models, c);
                     speak(track, start, models.get(c.model()), c);
                 }, setup);
+            d.onRemember = c -> keep(models, c);
             d.open(widget);
             log("tts dialog opened");
         } catch (Throwable t) {
             log("the text to speech window failed", t);
             Ui.error(TITLE, "The window couldn't open: " + t);
         }
+    }
+
+    /** The window's choices, for the next opening (OK, and Cancel too). */
+    private static void keep(List<ElevenLabs.TtsModel> models, VoiceDialog.Choices c) {
+        STORE.put("tts_voice_id", c.voice().id());
+        STORE.put("tts_model_id", models.get(c.model()).id());
+        STORE.put("tts_text", c.text());
+        STORE.putInt("tts_stability", (int) Math.round(c.settings().stability() * 100));
+        STORE.putInt("tts_similarity", (int) Math.round(c.settings().similarity() * 100));
+        STORE.putInt("tts_style", (int) Math.round(c.settings().style() * 100));
+        STORE.putBoolean("tts_speaker_boost", c.settings().speakerBoost());
+        STORE.putInt("tts_speed", (int) Math.round(c.speed() * 100));
+        STORE.putInt("tts_clone", (int) Math.round(c.cloneStrength() * 100));
+        ElevenLabs.Effects fx = c.effects() == null ? ElevenLabs.Effects.NONE : c.effects();
+        STORE.put("tts_fx_filter", fx.filter() == null ? "" : fx.filter());
+        STORE.put("tts_fx_environment", fx.environment() == null ? "" : fx.environment());
+        STORE.put("tts_fx_noise", fx.noise() == null ? "" : fx.noise());
+        STORE.putInt("tts_fx_distance", (int) Math.round(fx.distance() * 100));
+        STORE.flush();
     }
 
     private static ElevenLabs.Effects storedEffects() {

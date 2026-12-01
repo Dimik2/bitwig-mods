@@ -5,7 +5,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | Mod | What it does | Version | Built for |
 | --- | --- | --- | --- |
 | [Editor: Snap & Grid Controls](snap-grid-controls/) | Bitwig 5's snap and grid controls back: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), and the scroll bar's grid label clickable (adaptive) and draggable (grid size; Alt/Option: triplet, quintole, septole). | 1.0.0 | Bitwig 6.1.7, macOS |
-| [ElevenLabs Integration](elevenlabs-integration/) | ElevenLabs inside Bitwig: Voice Changer on audio clips, Text to Speech and Sound Effects on the timeline, each added on a new track below. | 1.0.0 | Bitwig 6.1.7, macOS |
+| [ElevenLabs Integration](elevenlabs-integration/) | ElevenLabs inside Bitwig: Voice Changer on audio clips, Text to Speech and Sound Effects on the timeline, each added on a new track below. | 1.1.0 | Bitwig 6.1.7, macOS |
 | [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.10.7 | Bitwig 6.1.7, macOS |
 | [Export: Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.0.0 | Bitwig 6.1.7, macOS |
 | [Fields: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.3.0 | Bitwig 6.0–6.1.7, Windows, macOS, Linux (tested on macOS 6.1.7) |
