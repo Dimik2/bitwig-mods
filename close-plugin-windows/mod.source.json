@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "close-plugin-windows",
+    "name": "Device Windows: Close / Reopen All",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "One shortcut closes every open plug-in window and Bitwig device window (Grid, EQ+ and the like) of the project in front. Pressed again while none is open, it reopens the ones it closed. Give it a key in Settings > Shortcuts (Window Management).",
+    "area": "Device",
+    "documentation": "readme",
+    "tags": ["plug-in", "window", "device", "shortcut"]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    { "id": "action-menu-composition-framework", "min_version": "0.8.0-dev.1" }
+  ],
+  "resources": {
+    "readme": { "kind": "file", "path": "README.md", "media_type": "text/markdown" }
+  },
+  "registrations": [
+    { "id": "actions", "consumer": "action-menu-composition-framework", "descriptor": "actions.properties", "jar": "helper.jar" }
+  ]
+}

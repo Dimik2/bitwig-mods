@@ -4,6 +4,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 
 | Mod | What it does | Version | Built for |
 | --- | --- | --- | --- |
+| [Device Windows: Close / Reopen All](close-plugin-windows/) | One shortcut closes every open plug-in window and Bitwig device window of the project in front; pressed again, it reopens them. | 1.0.0 | Bitwig 6.1.7, macOS |
 | [Editor: Snap & Grid Controls](snap-grid-controls/) | Bitwig 5's snap and grid controls back: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), and the scroll bar's grid label clickable (adaptive) and draggable (grid size; Alt/Option: triplet, quintole, septole). | 1.0.0 | Bitwig 6.1.7, macOS |
 | [ElevenLabs Integration](elevenlabs-integration/) | ElevenLabs inside Bitwig: Voice Changer on audio clips, Text to Speech and Sound Effects on the timeline, each added on a new track below. | 1.1.0 | Bitwig 6.1.7, macOS |
 | [Export: Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.10.7 | Bitwig 6.1.7, macOS |
@@ -33,6 +34,6 @@ Mods hook into Bitwig's internal code, which changes with every Bitwig release a
 
 Each mod folder has `src/`, `mod.json` and `build.json` in the layout of [shaboogen-dev/Mods](https://github.com/shaboogen-dev/Mods), and builds with the Patchbay mod kit as described in [Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk).
 
-Editor: Snap & Grid Controls, ElevenLabs Integration, Export: Snapshots and Notes: Consolidate are the exceptions: they use Patchbay frameworks, so they build with their own `build.sh` (see the comments at its top) from `mod.source.json`.
+Device Windows: Close / Reopen All, Editor: Snap & Grid Controls, ElevenLabs Integration, Export: Snapshots and Notes: Consolidate are the exceptions: they use Patchbay frameworks, so they build with their own `build.sh` (see the comments at its top) from `mod.source.json`.
 
 Fields: Click Away Keeps Typed Value uses Bitwig 6.1.4's names, so building it needs Bitwig 6.1.4's `bitwig.jar`.
