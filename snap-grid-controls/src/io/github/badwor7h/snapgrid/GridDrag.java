@@ -78,9 +78,16 @@ final class GridDrag extends dtt {
       if (bar == null || x == null || !Mod.on(Mod.DRAG_GRID)) {
          return bitwigs;
       }
+      return onLabel(bar, x) ? new GridDrag(bar) : bitwigs;
+   }
+
+   /** Whether x is over the grid label's column of this scroll bar (and the label is in use). */
+   static boolean onLabel(nVF bar, double x) {
+      if (!Mod.on(Mod.DRAG_GRID)) {
+         return false;
+      }
       double[] b = BOXES.get(bar);
-      boolean onLabel = b != null && x >= b[0] - 2 && x <= b[0] + b[2] + 2;
-      return onLabel ? new GridDrag(bar) : bitwigs;
+      return b != null && x >= b[0] - 2 && x <= b[0] + b[2] + 2;
    }
 
    // ---- info bar ----

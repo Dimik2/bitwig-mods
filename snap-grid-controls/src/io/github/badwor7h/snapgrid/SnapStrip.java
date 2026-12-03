@@ -19,6 +19,7 @@ import java.util.List;
  *   Grid         = Snap to Beat Grid               (toggle_absolute_grid_snapping, snap_absolute.svg)
  *   Grid Offset  = Snap Relative to Original Event (toggle_relative_grid_snapping, snap_relative.svg)
  *   Events       = Snap to Other Events            (toggle_object_snapping, snap_to_objects.svg)
+ *   Adaptive     = Adaptive beat grid              (toggle_adaptive_grid, snap_adaptive.svg; setting, off by default)
  *
  * Order: Follow Playback above Snap (as in Bitwig's Settings menu), the modes right under Snap, then
  * whatever else the editor has (the audio editors add Auto-Fades). The buttons are found by what they
@@ -36,11 +37,14 @@ final class SnapStrip {
          return;
       }
       List<dBC> modes = new ArrayList<>();
+      Kt2 snap = settings.mR_().fV_();
       if (Mod.on(Mod.SHOW_MODES)) {
-         Kt2 snap = settings.mR_().fV_();
          modes.add(mode(VKQ.byf, snap.Anf()));   // Grid
          modes.add(mode(VKQ.Bqk, snap.Bqk()));   // Grid Offset
          modes.add(mode(VKQ.Anf, snap.BBg()));   // Events
+      }
+      if (Mod.on(Mod.SHOW_ADAPTIVE, false)) {
+         modes.add(mode(VKQ.sCA, snap.PJ3()));   // Adaptive Grid (off by default: the grid label's click does it too)
       }
       arrange(column, modes);
       // Subclasses may add more buttons after this (e.g. Auto-Fades): arrange again once they're done.

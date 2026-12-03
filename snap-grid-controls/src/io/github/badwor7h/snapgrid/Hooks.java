@@ -76,4 +76,22 @@ public final class Hooks {
    public static void gridInfoBar(@This dtt handler, @Arg(2) eqx button, @Arg(3) eqw mods, @Arg(4) int clicks, @Arg(5) dsD bar) {
       GridDrag.infoBarStart(handler, button, mods, clicks, bar);
    }
+
+   /**
+    * Any scroll bar looks for the child under the pointer (its zoom-area handle) before asking itself for
+    * a handler. Over the grid label there is none for us: the label stays clickable under the handle.
+    */
+   @Hook(target = dUI.class, method = "Gef(Leqx;DDLeqw;I)Ldtt;", at = At.REPLACE_CALL,
+      callOwner = dUI.class, call = "wGt(DD)LdwF;", occurrence = 1, id = "grid-label-over-handle")
+   public static dwF childAt(dUI bar, double x, double y) {
+      dwF child = bar.wGt(x, y);
+      try {
+         if (child != null && bar instanceof nVF grid && Mod.on(Mod.LABEL_OVER_ZOOM) && GridDrag.onLabel(grid, x)) {
+            return null;
+         }
+      } catch (Throwable t) {
+         Mod.log("grid label over the zoom handle", t);
+      }
+      return child;
+   }
 }
