@@ -4,6 +4,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 
 | Mod | What it does | Version | Built for |
 | --- | --- | --- | --- |
+| [Arranger: Convert Loop to Time Selection](loop-to-time-selection/) | The reverse of Loop Time Selection: right-click the loop region (or press a key you assign) and the loop's range becomes the time selection. | 0.1.0 | Bitwig 6.1.7, macOS |
 | [Arranger: ElevenLabs Integration](elevenlabs-integration/) | ElevenLabs inside Bitwig: Voice Changer on audio clips, Text to Speech and Sound Effects on the timeline, each added on a new track below. | 1.1.1 | Bitwig 6.1.7, macOS |
 | [Devices: Close / Reopen All Windows](close-plugin-windows/) | One shortcut closes every open plug-in window and Bitwig device window of the project in front; pressed again, it reopens them. | 1.0.1 | Bitwig 6.1.7, macOS |
 | [Interface: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.3.1 | Bitwig 6.0–6.1.7, Windows, macOS, Linux (tested on macOS 6.1.7) |

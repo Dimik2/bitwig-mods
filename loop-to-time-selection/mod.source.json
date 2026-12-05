@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "loop-to-time-selection",
+    "name": "Arranger: Convert Loop to Time Selection",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "The reverse of Bitwig's Loop Time Selection: right-click the loop region and choose Convert Loop to Time Selection, and the loop's range becomes the time selection. Also an action you can give a key in Settings > Shortcuts.",
+    "area": "Arranger",
+    "documentation": "readme",
+    "tags": ["loop", "time selection", "arranger"]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    { "id": "action-menu-composition-framework", "min_version": "0.8.0-dev.1" }
+  ],
+  "resources": {
+    "readme": { "kind": "file", "path": "README.md", "media_type": "text/markdown" },
+    "time_selection_icon": { "kind": "bitwig", "path": "icons/action/convert_to_time_selection.svg" }
+  },
+  "registrations": [
+    { "id": "actions", "consumer": "action-menu-composition-framework", "descriptor": "actions.properties", "jar": "helper.jar" }
+  ]
+}
