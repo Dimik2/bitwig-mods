@@ -3,8 +3,13 @@ package io.github.badwor7h.exportsections;
 import bitwig.obf.cKJ; // the Export Audio dialog
 import bitwig.obf.dXL; // a column or row of widgets
 import bitwig.obf.dwF; // a widget
-import bitwig.obf.lKW; // the Export Audio task
+import bitwig.obf.T2r;
+import bitwig.obf.XuP;
+import bitwig.obf.cEF;
 import bitwig.obf.rll; // the render settings the task runs with
+import bitwig.obf.vT;
+import bitwig.obf.yvd;
+import bitwig.obf.zN;
 import bml.api.Arg;
 import bml.api.At;
 import bml.api.Bml;
@@ -12,6 +17,7 @@ import bml.api.Hook;
 import bml.api.This;
 import com.bitwig.flt.document.core.iface.bMt; // a project, as the dialog sees it
 import com.bitwig.flt.document.core.master.CmH; // the project document
+import com.bitwig.flt.document.core.master.Gcs; // the render settings' output part
 
 import java.util.List;
 
@@ -23,11 +29,11 @@ import java.util.List;
  * 4. dialog build, the button row added to the black Time Range column: add the section list under it;
  * 4b. Arrangement / Loop Region: their actions also turn Cue Sections off;
  * 5. document export (entry): note what is exported (tracks, files, range);
- * 6. document export, the call that starts the task: with Cue Sections on, run one pass per ticked section.
+ * 6. document export, its first check: with Cue Sections on, run one pass per ticked section instead.
  */
 public final class ExportSections {
     static final Bml.Mod MOD = Bml.mod("export-cue-sections");
-    static final String VERSION = "0.10.8";
+    static final String VERSION = "0.11.2";
 
     private static final ThreadLocal<Request> REQUEST = new ThreadLocal<>();
 
@@ -43,10 +49,13 @@ public final class ExportSections {
      */
     static final String STATE_GET = "io.github.badwor7h.export-cue-sections.state.get";
     static final String STATE_SET = "io.github.badwor7h.export-cue-sections.state.set";
+    /** Tells Export: Filename Patterns that [Cue] / [Cue #] placeholders are filled (0.11.0+). */
+    static final String CUE_TOKENS = "io.github.badwor7h.export-cue-sections.cue-tokens";
 
     static {
         try {
             java.util.Properties p = System.getProperties();
+            p.put(CUE_TOKENS, Sections.CUE_TOKEN + "," + Sections.CUE_NO_TOKEN);
             p.put(STATE_GET, (java.util.function.Supplier<java.util.Map<String, String>>) () -> {
                 SectionPanel sp = panel;
                 return sp == null ? null : sp.state();
@@ -154,40 +163,88 @@ public final class ExportSections {
     private static final String EXPORT =
         "Gef(Ljava/util/List;[Ljava/lang/String;ZZLzN;ZLXuP;ZLcEF;ZLT2r;DDLvT;Lyvd;ZZI)V";
 
+    /**
+     * Document export (entry): note everything the export was asked for. The settings arguments are
+     * needed to build the render settings for the section passes ourselves (see exportGate).
+     */
     @Hook(id = "note-export-request", target = CmH.class, method = EXPORT, at = At.ENTRY)
     public static void noteRequest(@This CmH document, @Arg(0) List tracks, @Arg(1) String[] paths,
-                                   @Arg(2) boolean wave, @Arg(11) double from, @Arg(12) double to) {
+                                   @Arg(2) boolean wave, @Arg(3) boolean a3, @Arg(4) zN a4, @Arg(5) boolean a5,
+                                   @Arg(6) XuP a6, @Arg(7) boolean a7, @Arg(8) cEF a8, @Arg(9) boolean a9,
+                                   @Arg(10) T2r a10, @Arg(11) double from, @Arg(12) double to, @Arg(13) vT a13,
+                                   @Arg(14) yvd a14, @Arg(15) boolean a15, @Arg(16) boolean a16, @Arg(17) int a17) {
         try {
-            REQUEST.set(new Request(document, tracks, paths, wave, from, to));
+            REQUEST.set(new Request(document, tracks, paths, wave, from, to,
+                new Options(a3, a4, a5, a6, a7, a8, a9, a10, a13, a14, a15, a16, a17)));
         } catch (Throwable t) {
             REQUEST.remove();
         }
     }
 
-    @Hook(id = "start-export", target = CmH.class, method = EXPORT,
-          at = At.REPLACE_CALL, callOwner = lKW.class, call = "Gef(Lrll;)V", occurrence = 1)
-    public static void startExport(lKW task, rll settings) {
+    /**
+     * Document export, its first check ("can the project export now?"). With Cue Sections on, the
+     * section passes start here and the check answers no, so Bitwig's single export doesn't run.
+     * <p>
+     * Before 0.11.2 the mod replaced the call that starts Bitwig's export task. Another mod that
+     * replaces that same call (Export: Stems with Bus Effects) then stopped Bitwig from launching:
+     * Patchbay can't chain two replacements of a void call. This check is a call no other known mod
+     * replaces, and with Cue Sections off it answers exactly as Bitwig would.
+     */
+    @Hook(id = "export-gate", target = CmH.class, method = EXPORT,
+          at = At.REPLACE_CALL, callOwner = CmH.class, call = "U3g()Z", occurrence = 1)
+    public static boolean exportGate(CmH document) {
+        boolean bitwigSays = document.U3g(); // Bitwig's own check
         Request request = REQUEST.get();
         REQUEST.remove();
         SectionPanel p = panel;
-        if (p != null && p.enabled() && request != null) {
-            SectionQueue queue;
-            try {
-                log("export " + VERSION + ": tracks=" + (request.tracks() == null ? -1 : request.tracks().size())
-                    + " paths=" + java.util.Arrays.toString(request.paths()) + " wave=" + request.wave()
-                    + " from=" + request.from() + " to=" + request.to());
-                queue = SectionQueue.plan(request, p);
-            } catch (Throwable t) {
-                log("could not plan the section export; exporting as Bitwig does", t);
-                task.Gef(settings);
-                return;
-            }
-            if (queue != null) queue.start(settings); // null: refused with a message (nothing ticked)
-            return;
+        if (!bitwigSays || p == null || !p.enabled() || request == null || request.document() != document) {
+            return bitwigSays; // Bitwig's own export (or none)
         }
-        task.Gef(settings); // Bitwig's own export
+        SectionQueue queue;
+        rll settings;
+        try {
+            log("export " + VERSION + ": tracks=" + (request.tracks() == null ? -1 : request.tracks().size())
+                + " paths=" + java.util.Arrays.toString(request.paths()) + " wave=" + request.wave()
+                + " from=" + request.from() + " to=" + request.to());
+            settings = settings(request);
+            queue = SectionQueue.plan(request, p);
+        } catch (Throwable t) {
+            log("could not plan the section export; exporting as Bitwig does", t);
+            return true;
+        }
+        if (queue != null) queue.start(settings); // null: refused with a message (nothing ticked)
+        return false; // Bitwig's single export doesn't run
     }
 
-    record Request(CmH document, List tracks, String[] paths, boolean wave, double from, double to) {
+    /** The render settings, built as Bitwig's document export builds them before it starts its task. */
+    private static rll settings(Request r) {
+        Options o = r.options();
+        rll s = rll.Bqk();
+        Gcs g = s.kwH();
+        g.beI(o.a15());
+        g.beI(o.a14());
+        g.unz(o.a15());
+        g.JTf(r.wave());
+        g.beI(o.a17());
+        g.gNZ(o.a3());
+        g.beI(o.a4());
+        g.SQL(o.a5());
+        g.beI(o.a6());
+        g.dvk(o.a7());
+        g.beI(o.a8());
+        g.scr(o.a9());
+        g.beI(o.a10());
+        s.Gef(o.a13());
+        s.sCA(o.a16());
+        return s;
+    }
+
+    /** The export's other settings, in the order of Bitwig's document export arguments 3 to 17. */
+    record Options(boolean a3, zN a4, boolean a5, XuP a6, boolean a7, cEF a8, boolean a9, T2r a10,
+                   vT a13, yvd a14, boolean a15, boolean a16, int a17) {
+    }
+
+    record Request(CmH document, List tracks, String[] paths, boolean wave, double from, double to,
+                   Options options) {
     }
 }

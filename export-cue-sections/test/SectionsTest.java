@@ -7,6 +7,8 @@ public class SectionsTest {
         eq(Sections.withSection("/Users/d/Exports/Jingle", "15s"), "/Users/d/Exports/Jingle - 15s");
         eq(Sections.withSection("/Users/d/a.b/Jingle", "15s"), "/Users/d/a.b/Jingle - 15s");
         eq(Sections.withSection("/Users/d/Drums.FLAC", "Intro"), "/Users/d/Drums - Intro.FLAC");
+        eq(Sections.withSection("/Users/d/__cueno__ __cue__ - Mix.wav", "Intro", "03"), "/Users/d/03 Intro - Mix.wav");
+        eq(Sections.withSection("/Users/d/Mix.wav", "Intro", "03"), "/Users/d/Mix - Intro.wav");
         eq(Sections.safe("Mix/Alt: v2?"), "Mix_Alt_ v2_");
         eq(Sections.safe("  "), "Section");
         eq(Sections.uniqueNames(List.of("A", "a", "B", "A")), List.of("A", "a 2", "B", "A 3"));

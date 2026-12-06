@@ -10,7 +10,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | [Interface: Click Away Keeps Typed Value](commit-typed-values/) | Clicking away from a field you're typing into keeps the value, like Enter. | 0.3.1 | Bitwig 6.0–6.1.7, Windows, macOS, Linux (tested on macOS 6.1.7) |
 | [Interface: Snap & Grid Controls](snap-grid-controls/) | Bitwig 5's snap and grid controls back: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), an optional Adaptive Grid button, and the scroll bar's grid label clickable (adaptive) and draggable (grid size; Alt/Option: triplet, quintole, septole), also under the zoom area. | 1.0.2 | Bitwig 6.1.7, macOS |
 | [Piano Roll: Consolidate Notes](consolidate-notes/) | Consolidate on selected notes in the Editor's Tracks view: their range becomes one clip on each of their tracks. Right-click menu, or Cmd+J. | 0.2.1 | Bitwig 6.1.7, macOS |
-| [Project: Export Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.10.8 | Bitwig 6.1.7, macOS |
+| [Project: Export Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.11.2 | Bitwig 6.1.7, macOS |
 | [Project: Export Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.0.1 | Bitwig 6.1.7, macOS |
 
 ## Installing
@@ -26,7 +26,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
    Or, on macOS, unzip it into the `mods` folder of your newest BML install with this Terminal command. Set `MOD` and `V` to the mod's folder name and version from the table, and change the ZIP path if yours differs:
 
    ```
-   MOD=export-cue-sections; V=0.10.8; M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/$MOD" && unzip -q -o ~/Downloads/$MOD-$V.zip -d "$M" && grep '"version"' "$M/$MOD/mod.json"
+   MOD=export-cue-sections; V=0.11.2; M="$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos | sort -V | tail -1)/mods"; echo "installing into: $M"; rm -rf "$M/$MOD" && unzip -q -o ~/Downloads/$MOD-$V.zip -d "$M" && grep '"version"' "$M/$MOD/mod.json"
    ```
 
 4. Start Bitwig through Patchbay.

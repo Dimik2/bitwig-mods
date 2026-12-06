@@ -355,12 +355,12 @@ final class SectionPanel {
         dXL block = dXL.unz(0);
         if (top != null) block.IvP(top);
         block.IvP(box);
-        // Black, with Bitwig's own tile frame rounding only the bottom corners: it continues
+        // Black, with Bitwig's own tile frame, square at the top: it continues
         // Bitwig's From / To + buttons tile above it as one tile.
         doV tile = doV.sCA(block, 0);
         try {
             tile.unz((ekS) column.mum().jao()); // the same black as Bitwig's button row
-            tile.beI(column.EO().PJ3().beI(bottomCorners())); // Bitwig's tile frame (it uses .BBg(): all corners)
+            tile.beI(column.EO().PJ3().beI(joinedTop())); // Bitwig's tile frame: rounded except the top, which joins Bitwig's tile
         } catch (Throwable t) {
             ExportSections.log("could not style the section tile", t);
         }
@@ -371,11 +371,14 @@ final class SectionPanel {
         ExportSections.log("panel " + ExportSections.VERSION + " added: " + rows.size() + " sections, on=" + enabled());
     }
 
-    /** Bitwig's corner set {BOTTOM_LEFT, BOTTOM_RIGHT} (its corner enum, dKz, is an enum only at run time). */
+    /**
+     * The corners Bitwig's tile frame keeps square: the ones that join something (here the tile above).
+     * Its corner enum, dKz, is an enum only at run time.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static java.util.EnumSet bottomCorners() {
+    private static java.util.EnumSet joinedTop() {
         Class c = bitwig.obf.dKz.class;
-        return java.util.EnumSet.of(Enum.valueOf(c, "BOTTOM_LEFT"), Enum.valueOf(c, "BOTTOM_RIGHT"));
+        return java.util.EnumSet.of(Enum.valueOf(c, "TOP_LEFT"), Enum.valueOf(c, "TOP_RIGHT"));
     }
 
     private dwF buildList(dwF ctx) {

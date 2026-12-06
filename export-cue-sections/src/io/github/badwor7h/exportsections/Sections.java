@@ -41,6 +41,29 @@ final class Sections {
 
     private static final String[] EXTENSIONS = {".wav", ".aif", ".aiff", ".flac", ".mp3", ".ogg", ".opus"};
 
+    /**
+     * Placeholders Export: Filename Patterns writes for its [Cue] and [Cue #] tags. When the file name
+     * holds one, the cue's name (number) goes there instead of " - <cue>" at the end.
+     */
+    static final String CUE_TOKEN = "__cue__", CUE_NO_TOKEN = "__cueno__";
+
+    /** As withSection(path, section), with the cue's number for [Cue #]. */
+    static String withSection(String path, String section, String number) {
+        if (path == null) return null;
+        int slash = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+        String dir = path.substring(0, slash + 1), file = path.substring(slash + 1);
+        if (file.contains(CUE_TOKEN) || file.contains(CUE_NO_TOKEN)) {
+            return dir + file.replace(CUE_NO_TOKEN, number == null ? "" : number).replace(CUE_TOKEN, section);
+        }
+        return withSection(path, section);
+    }
+
+    static String[] withSection(String[] paths, String section, String number) {
+        String[] out = new String[paths.length];
+        for (int i = 0; i < paths.length; i++) out[i] = withSection(paths[i], section, number);
+        return out;
+    }
+
     /** "<dir>/<file> - <cue>[.ext]": the cue's name goes before a known extension, or at the end. */
     static String withSection(String path, String section) {
         if (path == null) return null;

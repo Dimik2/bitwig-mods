@@ -50,7 +50,9 @@ final class SectionQueue {
         }
         eg tempo = panel.tempo();
         List<Sections.Pass> passes = new ArrayList<>();
+        int cueNumber = 0;
         for (SectionPanel.Row r : panel.rows) {
+            cueNumber++; // every cue counts, ticked or not, so a cue keeps its number
             if (!r.tick.getBoolValue()) continue;
             if (r.custom && tempo == null) ExportSections.log("no tempo map: custom lengths assume 120 BPM");
             double to = panel.end(r);
@@ -58,7 +60,7 @@ final class SectionQueue {
                 ExportSections.log("section '" + r.name + "' has no length (" + r.start + ".." + to + "); skipped");
                 continue;
             }
-            String[] paths = Sections.withSection(request.paths(), r.fileName);
+            String[] paths = Sections.withSection(request.paths(), r.fileName, String.format("%02d", cueNumber));
             passes.add(new Sections.Pass(r.name, r.start, to, paths));
             ExportSections.log("pass '" + r.name + "': " + r.start + ".." + to + " beats -> " + Arrays.toString(paths));
         }

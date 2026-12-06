@@ -34,14 +34,16 @@ Skips, your own ends (kept in seconds) and both switches are remembered.
 
 ## Export
 
-Each ticked section is exported with everything else you chose in the dialog: tracks, formats, sample rate, dither, real-time, pre-fader. Files are named `<file name> - <cue name>` in the folder you chose. The sections are exported one after another; the progress window says "Exporting 15s (2 of 4)". Cancel stops the rest. The folder opens once, after the last section.
+Each ticked section is exported with everything else you chose in the dialog: tracks, formats, sample rate, dither, real-time, pre-fader. Files are named `<file name> - <cue name>` in the folder you chose. With Export: Filename Patterns, the `[Cue]` and `[Cue #]` tags put the cue's name and number anywhere in the name instead. The sections are exported one after another; the progress window says "Exporting 15s (2 of 4)". Cancel stops the rest. The folder opens once, after the last section.
 
-Typing a length and clicking elsewhere keeps the value when **Fields: Click Away Keeps Typed Value** is installed; otherwise press Enter, as in Bitwig.
+Typing a length and clicking elsewhere keeps the value when **Interface: Click Away Keeps Typed Value** is installed; otherwise press Enter, as in Bitwig.
 
 Needs nothing else: no framework.
 
-With **Export: Snapshots** (1.0.0+) installed, an export snapshot also keeps the Cue Sections choices: on / off, both switches, the skipped sections and your own ends.
+With **Project: Export Snapshots** (1.0.0+) installed, an export snapshot also keeps the Cue Sections choices: on / off, both switches, the skipped sections and your own ends.
+
+Works next to **Export: Stems with Bus Effects** (and its Superpowers version). While Cue Sections is on, the sections are exported as Bitwig exports them, without that mod's group, return and master effects; with Cue Sections off, that mod's option works as usual.
 
 ## How it works
 
-Hooks into the Export Audio dialog's construction to add the button, switches and list, and into the export call to run one Bitwig export pass per ticked section with that section's range and file names. The log gets `[export-cue-sections] …` lines.
+Hooks into the Export Audio dialog's construction to add the button, switches and list, and into the start of the export to run one Bitwig export pass per ticked section instead of the single export with that section's range and file names. The log gets `[export-cue-sections] …` lines.

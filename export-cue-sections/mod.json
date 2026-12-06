@@ -3,7 +3,7 @@
   "mod": {
     "id": "export-cue-sections",
     "name": "Project: Export Cue Sections",
-    "version": "0.10.8",
+    "version": "0.11.2",
     "author": "BADWOR7H",
     "description": "Export each cue marker section as its own file, from Export Audio's Time Range box. Pick the sections; each ends at the next cue marker or where you set it, in seconds or bars.",
     "area": "Export",
@@ -50,11 +50,11 @@
       "name": "Gef",
       "descriptor": "(Ljava/util/List;[Ljava/lang/String;ZZLzN;ZLXuP;ZLcEF;ZLT2r;DDLvT;Lyvd;ZZI)V"
     },
-    "lKW.Gef": {
+    "com.bitwig.flt.document.core.master.CmH.U3g": {
       "kind": "method",
-      "owner": "lKW",
-      "name": "Gef",
-      "descriptor": "(Lrll;)V"
+      "owner": "com/bitwig/flt/document/core/master/CmH",
+      "name": "U3g",
+      "descriptor": "()Z"
     },
     "com.bitwig.base.geom.ijY.sCA": {
       "kind": "field",
@@ -218,29 +218,42 @@
       "transform": "INSERT_AT_ENTRY",
       "bridge": {
         "method": "noteRequest",
-        "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;Ljava/util/List;[Ljava/lang/String;ZDD)V",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;Ljava/util/List;[Ljava/lang/String;ZZLzN;ZLXuP;ZLcEF;ZLT2r;DDLvT;Lyvd;ZZI)V",
         "args": [
           "this",
           "arg1",
           "arg2",
           "arg3",
+          "arg4",
+          "arg5",
+          "arg6",
+          "arg7",
+          "arg8",
+          "arg9",
+          "arg10",
+          "arg11",
           "arg12",
-          "arg14"
+          "arg14",
+          "arg16",
+          "arg17",
+          "arg18",
+          "arg19",
+          "arg20"
         ]
       }
     },
     {
-      "id": "start-export",
+      "id": "export-gate",
       "target": "com.bitwig.flt.document.core.master.CmH.Gef",
       "transform": "REPLACE_INVOKE",
       "match": {
         "opcode": "INVOKEVIRTUAL",
-        "target": "lKW.Gef",
+        "target": "com.bitwig.flt.document.core.master.CmH.U3g",
         "occurrence": 1
       },
       "bridge": {
-        "method": "startExport",
-        "descriptor": "(LlKW;Lrll;)V",
+        "method": "exportGate",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;)Z",
         "args": []
       }
     }
