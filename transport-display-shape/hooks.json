@@ -81,6 +81,58 @@
     "descriptor": "(LdwF;IIII)LdoV;",
     "args": []
    }
+  },
+  {
+   "id": "gap-left",
+   "transform": "REPLACE_INVOKE",
+   "helper_class": "io.github.badwor7h.transportdisplay.TransportDisplayShape",
+   "target": {
+    "kind": "method",
+    "owner": "aDi",
+    "name": "Gef",
+    "descriptor": "(LaCZ;LaDs;Z)V"
+   },
+   "match": {
+    "opcode": "INVOKESTATIC",
+    "target": {
+     "kind": "method",
+     "owner": "doV",
+     "name": "beI",
+     "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "gapLeft",
+    "descriptor": "(LdwF;IIII)LdoV;",
+    "args": []
+   }
+  },
+  {
+   "id": "gap-right",
+   "transform": "REPLACE_INVOKE",
+   "helper_class": "io.github.badwor7h.transportdisplay.TransportDisplayShape",
+   "target": {
+    "kind": "method",
+    "owner": "aDi",
+    "name": "Gef",
+    "descriptor": "(LaCZ;LaDs;Z)V"
+   },
+   "match": {
+    "opcode": "INVOKESTATIC",
+    "target": {
+     "kind": "method",
+     "owner": "doV",
+     "name": "beI",
+     "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "gapRight",
+    "descriptor": "(LdwF;IIII)LdoV;",
+    "args": []
+   }
   }
  ],
  "access": []

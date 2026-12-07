@@ -3,9 +3,9 @@
   "mod": {
     "id": "transport-display-shape",
     "name": "Interface: Transport Display Shape",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "BADWOR7H",
-    "description": "Gives the black transport display in Bitwig's top bar the same height, position and corner rounding as the toolbar buttons beside it. Shape only, so themes still colour it.",
+    "description": "Gives the black transport display in Bitwig's top bar the same height, position, corner rounding and spacing as the toolbar buttons beside it. Shape only, so themes still colour it.",
     "area": "Interface",
     "documentation": "readme",
     "tags": [
@@ -42,6 +42,12 @@
       "owner": "doV",
       "name": "beI",
       "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "aDi.Gef": {
+      "kind": "method",
+      "owner": "aDi",
+      "name": "Gef",
+      "descriptor": "(LaCZ;LaDs;Z)V"
     }
   },
   "hooks": [
@@ -86,6 +92,36 @@
       },
       "bridge": {
         "method": "displayHeight",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "gap-left",
+      "target": "aDi.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "gapLeft",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "gap-right",
+      "target": "aDi.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "gapRight",
         "descriptor": "(LdwF;IIII)LdoV;",
         "args": []
       }

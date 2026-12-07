@@ -3,9 +3,9 @@
   "mod": {
     "id": "transport-display-shape",
     "name": "Interface: Transport Display Shape",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "BADWOR7H",
-    "description": "Gives the black transport display in Bitwig's top bar the same height, position and corner rounding as the toolbar buttons beside it. Shape only, so themes still colour it.",
+    "description": "Gives the black transport display in Bitwig's top bar the same height, position, corner rounding and spacing as the toolbar buttons beside it. Shape only, so themes still colour it.",
     "area": "Interface",
     "documentation": "readme",
     "tags": [

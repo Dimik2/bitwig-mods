@@ -1,6 +1,6 @@
 # Interface: Transport Display Shape
 
-The black transport display in Bitwig's top bar (tempo, position, key) is taller than the buttons beside it, sits higher than them and has much rounder corners. This mod gives it the buttons' height and position, and the corner rounding Bitwig uses for its other displays, so the whole bar lines up.
+The black transport display in Bitwig's top bar (tempo, position, key) is taller than the buttons beside it, sits higher than them, has much rounder corners and more space on its sides than there is between button groups. This mod gives it the buttons' height and position, the corner rounding Bitwig uses for its other displays, and the same spacing as between button groups, so the whole bar lines up.
 
 ![Before (top) and after (bottom)](before-after.png)
 
@@ -9,6 +9,7 @@ The black transport display in Bitwig's top bar (tempo, position, key) is taller
 
 ## Changelog
 
+- **0.1.1**: the space on both sides of the display is now the same as between button groups.
 - **0.1.0**: first release.
 
 ## Release
