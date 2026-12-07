@@ -29,6 +29,8 @@ final class State {
     static final int FORMAT = 1;
     static final String CUE_GET = "io.github.badwor7h.export-cue-sections.state.get";
     static final String CUE_SET = "io.github.badwor7h.export-cue-sections.state.set";
+    static final String FX_GET = "io.github.badwor7h.export-stem-fx.state.get";
+    static final String FX_SET = "io.github.badwor7h.export-stem-fx.state.set";
 
     private State() {
     }
@@ -139,6 +141,13 @@ final class State {
             }
         } catch (Throwable t) {
             ExportSnapshots.log("cue sections", t);
+        }
+        try {
+            if (System.getProperties().get(FX_GET) instanceof Supplier<?> sup && sup.get() instanceof Map<?, ?> map) {
+                s.put("stem_fx", new LinkedHashMap<>(map)); // Export Stems with Bus FX: its icons, by track name
+            }
+        } catch (Throwable t) {
+            ExportSnapshots.log("stem fx", t);
         }
         ExportSnapshots.log("captured: " + s);
         return s;
@@ -277,6 +286,19 @@ final class State {
                 ExportSnapshots.log("cue sections", t);
                 problems.add("Cue Sections not set");
             }
+        }
+        if (System.getProperties().get(FX_SET) instanceof Consumer<?> set) {
+            // a snapshot without icons turns them all off
+            Map<String, String> m = new LinkedHashMap<>();
+            if (s.get("stem_fx") instanceof Map<?, ?> fx) for (Map.Entry<?, ?> e : fx.entrySet()) m.put(String.valueOf(e.getKey()), String.valueOf(e.getValue()));
+            try {
+                ((Consumer<Map<String, String>>) set).accept(m);
+            } catch (Throwable t) {
+                ExportSnapshots.log("stem fx", t);
+                problems.add("Bus FX icons not set");
+            }
+        } else if (s.get("stem_fx") instanceof Map<?, ?> fx && !fx.isEmpty()) {
+            problems.add("Export Stems with Bus FX not loaded");
         }
         String line = "Opened snapshot “" + stateName + "”" + (problems.isEmpty() ? "" : " · " + String.join(" · ", problems));
         ExportSnapshots.log(line);

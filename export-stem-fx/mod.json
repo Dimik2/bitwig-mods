@@ -1,0 +1,245 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-stem-fx",
+    "name": "Project: Export Stems with Bus FX",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Adds Dry, Group FX, Return FX and Master FX versions of chosen tracks to Export Audio, next to the regular stems, switched on per track by icons in the track list. Works with Export Cue Sections, Export Filename Patterns and Export Snapshots.",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "stems",
+      "group",
+      "return",
+      "master",
+      "effects"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.exportstemfx.ExportStemFx"
+  },
+  "targets": {
+    "cKJ.Gef": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/bMt;)V"
+    },
+    "cKJ.beI": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/uVN;)Leow;"
+    },
+    "eow.MgQ": {
+      "kind": "method",
+      "owner": "eow",
+      "name": "MgQ",
+      "descriptor": "(LenO;)V"
+    },
+    "lKW.init": {
+      "kind": "method",
+      "owner": "lKW",
+      "name": "<init>",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;Ljava/util/List;[Ljava/lang/String;ZDD)V"
+    },
+    "lKW.beI": {
+      "kind": "method",
+      "owner": "lKW",
+      "name": "beI",
+      "descriptor": "(Lrll;)V"
+    },
+    "lKW.beI-2": {
+      "kind": "method",
+      "owner": "lKW",
+      "name": "beI",
+      "descriptor": "(ZLjava/lang/String;)V"
+    },
+    "Arq.iMb": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "iMb",
+      "descriptor": "()V"
+    },
+    "fmW.Gef": {
+      "kind": "field",
+      "owner": "fmW",
+      "name": "Gef",
+      "descriptor": "Z"
+    },
+    "fmW.sCA": {
+      "kind": "field",
+      "owner": "fmW",
+      "name": "sCA",
+      "descriptor": "Ljava/lang/String;"
+    },
+    "lKW.beI-3": {
+      "kind": "field",
+      "owner": "lKW",
+      "name": "beI",
+      "descriptor": "Ljava/io/File;"
+    },
+    "dBz.init": {
+      "kind": "method",
+      "owner": "dBz",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dXL.init": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(LdLh;)V"
+    },
+    "dwF.beI-2": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(LdLj;)V"
+    },
+    "enO.Gef": {
+      "kind": "method",
+      "owner": "enO",
+      "name": "Gef",
+      "descriptor": "(Ljava/lang/Object;)LdwF;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "dialog-start",
+      "target": "cKJ.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dialogStart",
+        "descriptor": "(LcKJ;Lcom/bitwig/flt/document/core/iface/bMt;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "track-list-column",
+      "target": "cKJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eow.MgQ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "addColumn",
+        "descriptor": "(Leow;LenO;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "task-paths",
+      "target": "lKW.init",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "taskPaths",
+        "descriptor": "([Ljava/lang/String;)V",
+        "args": [
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "task-start",
+      "target": "lKW.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "taskStart",
+        "descriptor": "(LlKW;Lrll;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "task-end",
+      "target": "lKW.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "taskEnd",
+        "descriptor": "(LlKW;Z)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "task-cancel",
+      "target": "Arq.iMb",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "taskCancel",
+        "descriptor": "(LArq;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "dBz.init",
+    "dXL.init",
+    "dwF.beI",
+    "dwF.beI-2",
+    "enO.Gef",
+    "fmW.Gef",
+    "fmW.sCA",
+    "lKW.beI-2",
+    "lKW.beI-3"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "fx_dry": {
+      "kind": "file",
+      "path": "icons/dry.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_group": {
+      "kind": "file",
+      "path": "icons/group.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_return": {
+      "kind": "file",
+      "path": "icons/return.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_master": {
+      "kind": "file",
+      "path": "icons/master.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "requires": [
+    {
+      "id": "panel-management-framework",
+      "min_version": "0.3.0-dev.8"
+    }
+  ]
+}

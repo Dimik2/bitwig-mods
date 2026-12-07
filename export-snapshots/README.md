@@ -1,6 +1,6 @@
 # Project: Export Snapshots
 
-Save the whole Export Audio window as a **snapshot** of the project, and put it back with one click: the formats you export, their settings, the sample rate, the options, From / To, the ticked tracks, the folder the export dialog opens in, and (with Export: Cue Sections 0.10.5 or newer) the Cue Sections choices.
+Save the whole Export Audio window as a **snapshot** of the project, and put it back with one click: the formats you export, their settings, the sample rate, the options, From / To, the ticked tracks, the folder the export dialog opens in, the Cue Sections choices (with Export: Cue Sections 0.10.5 or newer), and which Bus FX icons are on (with Project: Export Stems with Bus FX; a snapshot saved without them turns them off).
 
 Built for Bitwig Studio 6.1.7 on macOS. Needs the Notifications framework.
 

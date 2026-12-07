@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-filename-patterns",
+    "name": "Project: Export Filename Patterns",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Name exported files your way. A Filename… button left of Cancel / OK in Export Audio sets patterns of tags such as [Project Name] - [Track Name] - [BPM]: one for tracks, one for the master exported alone, each with a live example. Works with Export Cue Sections ([Cue Name]) and Export Stems with Bus FX ([Stem Version]).",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "file names",
+      "naming",
+      "stems",
+      "tracks"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ]
+}

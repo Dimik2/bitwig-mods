@@ -3,7 +3,7 @@
   "mod": {
     "id": "export-snapshots",
     "name": "Project: Export Snapshots",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "BADWOR7H",
     "description": "Snapshots of the whole Export Audio window (formats, options, range, tracks, Cue Sections) saved with the project. A Snapshots… menu left of Cancel / OK puts one back or saves a new one, as the browser's Snapshots menu.",
     "area": "Export",

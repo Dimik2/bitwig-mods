@@ -11,7 +11,9 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | [Interface: Snap & Grid Controls](snap-grid-controls/) | Bitwig 5's snap and grid controls back: one-click Grid, Grid Offset and Events buttons under Snap (with Bitwig 5's Snap icon), an optional Adaptive Grid button, and the scroll bar's grid label clickable (adaptive) and draggable (grid size; Alt/Option: triplet, quintole, septole), also under the zoom area. | 1.0.2 | Bitwig 6.1.7, macOS |
 | [Piano Roll: Consolidate Notes](consolidate-notes/) | Consolidate on selected notes in the Editor's Tracks view: their range becomes one clip on each of their tracks. Right-click menu, or Cmd+J. | 0.2.1 | Bitwig 6.1.7, macOS |
 | [Project: Export Cue Sections](export-cue-sections/) | Export each cue marker section as its own file, from Export Audio's Time Range box. | 0.11.2 | Bitwig 6.1.7, macOS |
-| [Project: Export Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.0.1 | Bitwig 6.1.7, macOS |
+| [Project: Export Filename Patterns](export-filename-patterns/) | Name exported files your way: a Filename… button in Export Audio sets tag patterns such as `[Project Name] - [Track Name] - [BPM]`, one for tracks and one for the master, with a live example. | 1.0.0 | Bitwig 6.1.7, macOS |
+| [Project: Export Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections, Bus FX icons) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.1.0 | Bitwig 6.1.7, macOS |
+| [Project: Export Stems with Bus FX](export-stem-fx/) | Adds Dry, Group FX, Return FX and Master FX versions of chosen tracks to Export Audio, next to the regular stems, switched on per track by icons in the track list. | 1.0.0 | Bitwig 6.1.7, macOS |
 
 ## Installing
 

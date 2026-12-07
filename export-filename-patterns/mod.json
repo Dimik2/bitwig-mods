@@ -1,0 +1,251 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-filename-patterns",
+    "name": "Project: Export Filename Patterns",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Name exported files your way. A Filename… button left of Cancel / OK in Export Audio sets patterns of tags such as [Project Name] - [Track Name] - [BPM]: one for tracks, one for the master exported alone, each with a live example. Works with Export Cue Sections ([Cue Name]) and Export Stems with Bus FX ([Stem Version]).",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "file names",
+      "naming",
+      "stems",
+      "tracks"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.exportfilenames.FilenamePatterns"
+  },
+  "targets": {
+    "dvv.sCA": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "sCA",
+      "descriptor": "(LdXL;)V"
+    },
+    "cKJ.beI": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "beI",
+      "descriptor": "(I)V"
+    },
+    "com.bitwig.windowing_system.Jpp.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/windowing_system/Jpp",
+      "name": "beI",
+      "descriptor": "(Ljava/io/File;)V"
+    },
+    "cKJ.beI-2": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "beI",
+      "descriptor": "(Ljava/io/File;Ljava/util/List;Ljava/util/List;)V"
+    },
+    "cKJ.beI-3": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "beI",
+      "descriptor": "(Ljava/io/File;LYCD;Z)Ljava/lang/String;"
+    },
+    "Uw.Gef": {
+      "kind": "field",
+      "owner": "Uw",
+      "name": "Gef",
+      "descriptor": "B"
+    },
+    "Uw.sCA": {
+      "kind": "field",
+      "owner": "Uw",
+      "name": "sCA",
+      "descriptor": "LfGn;"
+    },
+    "cKJ.Heb": {
+      "kind": "field",
+      "owner": "cKJ",
+      "name": "Heb",
+      "descriptor": "LbgK;"
+    },
+    "cKJ.wGt": {
+      "kind": "field",
+      "owner": "cKJ",
+      "name": "wGt",
+      "descriptor": "LbgK;"
+    },
+    "cKJ.ymo": {
+      "kind": "field",
+      "owner": "cKJ",
+      "name": "ymo",
+      "descriptor": "LlsH;"
+    },
+    "mdf.MgQ": {
+      "kind": "field",
+      "owner": "mdf",
+      "name": "MgQ",
+      "descriptor": "Ljava/lang/String;"
+    },
+    "mdf.sCA": {
+      "kind": "field",
+      "owner": "mdf",
+      "name": "sCA",
+      "descriptor": "Ljava/lang/String;"
+    },
+    "cKJ.UnB": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "UnB",
+      "descriptor": "()Lcom/bitwig/flt/prefs/NyT;"
+    },
+    "cKJ.fpX": {
+      "kind": "method",
+      "owner": "cKJ",
+      "name": "fpX",
+      "descriptor": "()Ljava/util/List;"
+    },
+    "dvv.init": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv.VNw": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "VNw",
+      "descriptor": "(Ljava/lang/String;)LdBz;"
+    },
+    "dvv.beI": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "beI",
+      "descriptor": "(LdXL;)V"
+    },
+    "edN.init": {
+      "kind": "method",
+      "owner": "edN",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "edN.beI": {
+      "kind": "method",
+      "owner": "edN",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/uXa;)V"
+    },
+    "eeu.init": {
+      "kind": "method",
+      "owner": "eeu",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "dialog-bottom-row",
+      "target": "dvv.sCA",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "bottomRow",
+        "descriptor": "(Ldvv;LdXL;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "note-export-click",
+      "target": "cKJ.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteExportClick",
+        "descriptor": "(LcKJ;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "save-dialog-name",
+      "target": "cKJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.windowing_system.Jpp.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "saveDialogName",
+        "descriptor": "(Lcom/bitwig/windowing_system/Jpp;Ljava/io/File;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "note-batch",
+      "target": "cKJ.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteBatch",
+        "descriptor": "(LcKJ;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "track-file-name",
+      "target": "cKJ.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cKJ.beI-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "trackFileName",
+        "descriptor": "(Ljava/io/File;LYCD;Z)Ljava/lang/String;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "Uw.Gef",
+    "Uw.sCA",
+    "cKJ.Heb",
+    "cKJ.UnB",
+    "cKJ.beI-3",
+    "cKJ.fpX",
+    "cKJ.wGt",
+    "cKJ.ymo",
+    "dvv.VNw",
+    "dvv.beI",
+    "dvv.init",
+    "edN.beI",
+    "edN.init",
+    "eeu.init",
+    "mdf.MgQ",
+    "mdf.sCA"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "export-stem-fx",
+    "name": "Project: Export Stems with Bus FX",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Adds Dry, Group FX, Return FX and Master FX versions of chosen tracks to Export Audio, next to the regular stems, switched on per track by icons in the track list. Works with Export Cue Sections, Export Filename Patterns and Export Snapshots.",
+    "area": "Export",
+    "documentation": "readme",
+    "tags": [
+      "export",
+      "stems",
+      "group",
+      "return",
+      "master",
+      "effects"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "fx_dry": {
+      "kind": "file",
+      "path": "icons/dry.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_group": {
+      "kind": "file",
+      "path": "icons/group.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_return": {
+      "kind": "file",
+      "path": "icons/return.svg",
+      "media_type": "image/svg+xml"
+    },
+    "fx_master": {
+      "kind": "file",
+      "path": "icons/master.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "requires": [
+    {
+      "id": "panel-management-framework",
+      "min_version": "0.3.0-dev.8"
+    }
+  ]
+}
