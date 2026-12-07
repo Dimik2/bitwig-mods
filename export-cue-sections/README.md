@@ -2,6 +2,8 @@
 
 Export each cue marker section of the arrangement as its own file, from Bitwig's Export Audio dialog: like Cubase's cycle markers or Reaper's regions.
 
+**Download:** [`export-cue-sections-0.11.3.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-cue-sections-0.11.3/export-cue-sections-0.11.3.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-cue-sections-0.11.3) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-cue-sections&expanded=true)
+
 Built for Bitwig Studio 6.1.7 on macOS.
 
 ## Where

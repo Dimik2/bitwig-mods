@@ -2,6 +2,8 @@
 
 Arrow through samples in the browser and hear every one right away, at any speed.
 
+**Download:** [`browser-instant-sample-preview-1.0.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/browser-instant-sample-preview-1.0.0/browser-instant-sample-preview-1.0.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/browser-instant-sample-preview-1.0.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=browser-instant-sample-preview&expanded=true)
+
 ## Why
 
 Bitwig's browser holds back each new selection for **300 ms** whenever you move faster than that: it only passes the selection on to the preview once you've paused. Press down more than about three times a second (faster than quarter notes at 180 BPM) and you hear nothing until you stop; hold the arrow and nothing plays at all. It has been that way since at least Bitwig 3, and it doesn't depend on how fast your drive is.

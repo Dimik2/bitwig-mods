@@ -2,6 +2,8 @@
 
 When you type into a Bitwig field (an Inspector value, the tempo, a length in Export Audio) and then click somewhere else, Bitwig throws away what you typed. With this mod the click keeps it, the same as pressing Enter.
 
+**Download:** [`commit-typed-values-0.3.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/launcher-names-2026-12-02/commit-typed-values-0.3.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/launcher-names-2026-12-02) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=commit-typed-values&expanded=true)
+
 - Enter: keeps the value (unchanged).
 - Escape: throws it away (unchanged).
 - Clicking anywhere else, including another field or another app: keeps the value (new).

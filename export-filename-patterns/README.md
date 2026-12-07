@@ -2,6 +2,8 @@
 
 Bitwig names exported files itself and doesn't let you change how. Tracks get their own name (in the folder you pick when there are several), and the master exported on its own gets "Project date time".
 
+**Download:** [`export-filename-patterns-1.0.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-filename-patterns-1.0.0/export-filename-patterns-1.0.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-filename-patterns-1.0.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-filename-patterns&expanded=true)
+
 This mod adds a **Filename…** button at the bottom left of Export Audio, next to Cancel / OK. It opens **Filename Patterns**. A **Master | Tracks** switch picks which of Bitwig's two cases the pattern is for:
 
 - **Tracks**: any export of tracks, e.g. `[File #] [Track Name] - [Project Name] ([BPM])`.

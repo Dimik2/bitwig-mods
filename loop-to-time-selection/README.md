@@ -2,6 +2,8 @@
 
 The reverse of Bitwig's **Loop Time Selection**: the arranger's loop becomes the time selection.
 
+**Download:** [`loop-to-time-selection-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/loop-to-time-selection-0.1.0/loop-to-time-selection-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/loop-to-time-selection-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=loop-to-time-selection&expanded=true)
+
 ## Where to find it
 
 Right-click the loop region in the arranger's timeline and choose **Convert Loop to Time Selection**.

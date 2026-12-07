@@ -2,6 +2,8 @@
 
 ElevenLabs inside Bitwig Studio, in three parts. Each one can be turned on or off in **Settings > Mods > ElevenLabs Integration**.
 
+**Download:** [`elevenlabs-integration-1.1.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/launcher-names-2026-12-02/elevenlabs-integration-1.1.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/launcher-names-2026-12-02) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=elevenlabs-integration&expanded=true)
+
 - **Voice Changer**: re-voices arranger audio clips.
 - **Text to Speech**: speaks your text from a point on the timeline.
 - **Sound Effects**: generates a sound from a prompt at a point on the timeline.

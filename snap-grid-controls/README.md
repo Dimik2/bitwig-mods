@@ -2,6 +2,8 @@
 
 Bitwig 6 moved the snap modes and the beat grid into the editor's Settings menu. This mod brings Bitwig 5's one-click controls back, in Bitwig's own look.
 
+**Download:** [`snap-grid-controls-1.0.2.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/snap-grid-controls-1.0.2/snap-grid-controls-1.0.2.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/snap-grid-controls-1.0.2) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=snap-grid-controls&expanded=true)
+
 Built for Bitwig Studio 6.1.7 on macOS. Needs the Patchbay Settings framework (`preferences-composition-framework`).
 
 ## Snap buttons
