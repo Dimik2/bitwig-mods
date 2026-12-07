@@ -1,6 +1,6 @@
 package io.github.badwor7h.exportsections;
 
-import bitwig.obf.Jvy; // a cue marker (an arranger event: start ie(), section end oiY(), name beI(), tempo map cOZ())
+import bitwig.obf.Jvy; // a cue marker (an arranger event: start ie(), section end oiY(), name beI(), fixed tempo cOZ())
 import bitwig.obf.aH; // the global track's cue marker collection
 import bitwig.obf.cjx; // a size in layout units
 import bitwig.obf.dBz; // a button
@@ -154,7 +154,7 @@ final class SectionPanel {
         for (int i = 0; i < cues.size(); i++) {
             Jvy c = cues.get(i);
             try {
-                if (tempo == null) tempo = c.cOZ();
+                if (tempo == null) tempo = tempoMap(c);
                 double start = c.ie();
                 double end = c.oiY();
                 double seconds = tempo != null ? tempo.beI(end) - tempo.beI(start) : Double.NaN;
@@ -169,6 +169,23 @@ final class SectionPanel {
                 ExportSections.log("could not read cue marker " + i, t);
             }
         }
+    }
+
+    /**
+     * Seconds <-> beats along the project's tempo, automation included. The cue's own map (cOZ) is a
+     * fixed tempo: with tempo automation a length typed in seconds came out wrong (6 s exported as 5 s).
+     */
+    private eg tempoMap(Jvy cue) {
+        try {
+            if (document instanceof com.bitwig.flt.document.core.iface.bMt project) {
+                eg map = new bitwig.obf.cR(project); // Bitwig's tempo map that reads the tempo automation
+                ExportSections.log("tempo map: follows the tempo automation");
+                return map;
+            }
+        } catch (Throwable t) {
+            ExportSections.log("could not read the tempo automation; using the cue's fixed tempo", t);
+        }
+        return cue.cOZ();
     }
 
     private static double parse(String s, double fallback) {

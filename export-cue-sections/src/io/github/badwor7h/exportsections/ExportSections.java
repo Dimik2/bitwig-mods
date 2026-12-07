@@ -33,7 +33,7 @@ import java.util.List;
  */
 public final class ExportSections {
     static final Bml.Mod MOD = Bml.mod("export-cue-sections");
-    static final String VERSION = "0.11.2";
+    static final String VERSION = "0.11.3";
 
     private static final ThreadLocal<Request> REQUEST = new ThreadLocal<>();
 
