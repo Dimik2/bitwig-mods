@@ -1,0 +1,87 @@
+{
+ "modkit": "0.1.0-dev.1",
+ "hook_classes": [
+  "io.github.badwor7h.transportdisplay.TransportDisplayShape"
+ ],
+ "hooks": [
+  {
+   "id": "display-frame",
+   "transform": "REPLACE_INVOKE",
+   "helper_class": "io.github.badwor7h.transportdisplay.TransportDisplayShape",
+   "target": {
+    "kind": "method",
+    "owner": "aDi",
+    "name": "beI",
+    "descriptor": "(LaDs;Lcom/bitwig/flt/document/core/iface/bMt;Lcom/bitwig/ramona/core/Pv;)LdwF;"
+   },
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": {
+     "kind": "method",
+     "owner": "egi",
+     "name": "mEL",
+     "descriptor": "()Lege;"
+    },
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "displayFrame",
+    "descriptor": "(Legi;)Lege;",
+    "args": []
+   }
+  },
+  {
+   "id": "display-box",
+   "transform": "REPLACE_INVOKE",
+   "helper_class": "io.github.badwor7h.transportdisplay.TransportDisplayShape",
+   "target": {
+    "kind": "method",
+    "owner": "aDi",
+    "name": "beI",
+    "descriptor": "(LaDs;Lcom/bitwig/flt/document/core/iface/bMt;Lcom/bitwig/ramona/core/Pv;)LdwF;"
+   },
+   "match": {
+    "opcode": "INVOKESTATIC",
+    "target": {
+     "kind": "method",
+     "owner": "doV",
+     "name": "beI",
+     "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "displayBox",
+    "descriptor": "(LdwF;IIII)LdoV;",
+    "args": []
+   }
+  },
+  {
+   "id": "display-height",
+   "transform": "REPLACE_INVOKE",
+   "helper_class": "io.github.badwor7h.transportdisplay.TransportDisplayShape",
+   "target": {
+    "kind": "method",
+    "owner": "aDi",
+    "name": "beI",
+    "descriptor": "(LaDs;Lcom/bitwig/flt/document/core/iface/bMt;Lcom/bitwig/ramona/core/Pv;)LdwF;"
+   },
+   "match": {
+    "opcode": "INVOKESTATIC",
+    "target": {
+     "kind": "method",
+     "owner": "doV",
+     "name": "beI",
+     "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "displayHeight",
+    "descriptor": "(LdwF;IIII)LdoV;",
+    "args": []
+   }
+  }
+ ],
+ "access": []
+}

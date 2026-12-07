@@ -1,0 +1,101 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "transport-display-shape",
+    "name": "Interface: Transport Display Shape",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Gives the black transport display in Bitwig's top bar the same height, position and corner rounding as the toolbar buttons beside it. Shape only, so themes still colour it.",
+    "area": "Interface",
+    "documentation": "readme",
+    "tags": [
+      "transport",
+      "toolbar",
+      "interface",
+      "look"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.transportdisplay.TransportDisplayShape"
+  },
+  "targets": {
+    "aDi.beI": {
+      "kind": "method",
+      "owner": "aDi",
+      "name": "beI",
+      "descriptor": "(LaDs;Lcom/bitwig/flt/document/core/iface/bMt;Lcom/bitwig/ramona/core/Pv;)LdwF;"
+    },
+    "egi.mEL": {
+      "kind": "method",
+      "owner": "egi",
+      "name": "mEL",
+      "descriptor": "()Lege;"
+    },
+    "doV.beI": {
+      "kind": "method",
+      "owner": "doV",
+      "name": "beI",
+      "descriptor": "(LdwF;IIII)LdoV;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "display-frame",
+      "target": "aDi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "egi.mEL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "displayFrame",
+        "descriptor": "(Legi;)Lege;",
+        "args": []
+      }
+    },
+    {
+      "id": "display-box",
+      "target": "aDi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "displayBox",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "display-height",
+      "target": "aDi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "displayHeight",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
