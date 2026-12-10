@@ -2,7 +2,7 @@
 
 Arrow through samples in the browser and hear every one right away, at any speed.
 
-**Download:** [`browser-instant-sample-preview-1.0.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/browser-instant-sample-preview-1.0.0/browser-instant-sample-preview-1.0.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/browser-instant-sample-preview-1.0.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=browser-instant-sample-preview&expanded=true)
+**Download:** [`browser-instant-sample-preview-1.0.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/browser-instant-sample-preview-1.0.1/browser-instant-sample-preview-1.0.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/browser-instant-sample-preview-1.0.1) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=browser-instant-sample-preview&expanded=true)
 
 ## Why
 
@@ -24,10 +24,11 @@ There's nothing to switch on: install it and browse.
 
 ## Changelog
 
+- **1.0.1**: built against Bitwig 6.1.7 instead of 6.1.10. Nothing else changed.
 - **1.0.0**: first release.
 
 ## Release
 
 - Mod ID: `browser-instant-sample-preview`
 - Author: BADWOR7H
-- Built against: Bitwig Studio 6.1.10 / macOS
+- Built against: Bitwig Studio 6.1.7 / macOS

@@ -3,7 +3,7 @@
   "mod": {
     "id": "browser-instant-sample-preview",
     "name": "Browser: Instant Sample Preview",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "BADWOR7H",
     "description": "Arrow through samples in the browser and hear every one right away. Bitwig holds back the preview for 300 ms whenever you move faster than that, so quick browsing plays nothing until you stop; this mod removes that wait.",
     "area": "Browser",
@@ -11,7 +11,7 @@
     "tags": ["browser", "preview", "samples", "audition"]
   },
   "built_against": {
-    "bitwig_version": "6.1.10",
+    "bitwig_version": "6.1.7",
     "platform": "macos",
     "architecture": "universal"
   },

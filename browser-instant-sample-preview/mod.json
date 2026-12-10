@@ -3,7 +3,7 @@
   "mod": {
     "id": "browser-instant-sample-preview",
     "name": "Browser: Instant Sample Preview",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "BADWOR7H",
     "description": "Arrow through samples in the browser and hear every one right away. Bitwig holds back the preview for 300 ms whenever you move faster than that, so quick browsing plays nothing until you stop; this mod removes that wait.",
     "area": "Browser",
@@ -16,7 +16,7 @@
     ]
   },
   "built_against": {
-    "bitwig_version": "6.1.10",
+    "bitwig_version": "6.1.7",
     "platform": "macos",
     "architecture": "universal"
   },
@@ -25,86 +25,86 @@
     "class": "io.github.badwor7h.instantpreview.InstantPreview"
   },
   "targets": {
-    "Jv.PDZ": {
+    "Jy.Gef": {
       "kind": "method",
-      "owner": "Jv",
-      "name": "PDZ",
-      "descriptor": "(LDd;)V"
+      "owner": "Jy",
+      "name": "Gef",
+      "descriptor": "(LCT;)V"
     },
-    "FD.sxw": {
+    "Fx.beI": {
       "kind": "method",
-      "owner": "FD",
-      "name": "sxw",
-      "descriptor": "(I)Lqd2;"
+      "owner": "Fx",
+      "name": "beI",
+      "descriptor": "(I)LtpA;"
     },
-    "com.bitwig.flt.document.core.master.file_preview.A1A.PDZ": {
+    "com.bitwig.flt.document.core.master.file_preview.bNN.Gef": {
       "kind": "method",
-      "owner": "com/bitwig/flt/document/core/master/file_preview/A1A",
-      "name": "PDZ",
+      "owner": "com/bitwig/flt/document/core/master/file_preview/bNN",
+      "name": "Gef",
       "descriptor": "(Ljava/lang/String;Z)V"
     },
-    "com.bitwig.ramona.core.znd.sxw": {
+    "com.bitwig.ramona.core.ClS.beI": {
       "kind": "method",
-      "owner": "com/bitwig/ramona/core/znd",
-      "name": "sxw",
-      "descriptor": "(J)Lqd2;"
+      "owner": "com/bitwig/ramona/core/ClS",
+      "name": "beI",
+      "descriptor": "(J)LtpA;"
     },
-    "com.bitwig.flt.document.core.master.file_preview.A1A.sxw": {
+    "com.bitwig.flt.document.core.master.file_preview.bNN.beI": {
       "kind": "method",
-      "owner": "com/bitwig/flt/document/core/master/file_preview/A1A",
-      "name": "sxw",
-      "descriptor": "(Ljava/lang/String;ZLOVJ;Z)V"
+      "owner": "com/bitwig/flt/document/core/master/file_preview/bNN",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;ZLKpw;Z)V"
     },
-    "com.bitwig.flt.document.core.master.file_preview.A1A.NbB": {
+    "com.bitwig.flt.document.core.master.file_preview.bNN.Xit": {
       "kind": "method",
-      "owner": "com/bitwig/flt/document/core/master/file_preview/A1A",
-      "name": "NbB",
+      "owner": "com/bitwig/flt/document/core/master/file_preview/bNN",
+      "name": "Xit",
       "descriptor": "()Z"
     }
   },
   "hooks": [
     {
       "id": "selection-wait",
-      "target": "Jv.PDZ",
+      "target": "Jy.Gef",
       "transform": "REPLACE_INVOKE",
       "match": {
         "opcode": "INVOKESTATIC",
-        "target": "FD.sxw",
+        "target": "Fx.beI",
         "occurrence": 1
       },
       "bridge": {
         "method": "selectionWait",
-        "descriptor": "(I)Lqd2;",
+        "descriptor": "(I)LtpA;",
         "args": []
       }
     },
     {
       "id": "preview-wait",
-      "target": "com.bitwig.flt.document.core.master.file_preview.A1A.PDZ",
+      "target": "com.bitwig.flt.document.core.master.file_preview.bNN.Gef",
       "transform": "REPLACE_INVOKE",
       "match": {
         "opcode": "INVOKEVIRTUAL",
-        "target": "com.bitwig.ramona.core.znd.sxw",
+        "target": "com.bitwig.ramona.core.ClS.beI",
         "occurrence": 1
       },
       "bridge": {
         "method": "previewWait",
-        "descriptor": "(Lcom/bitwig/ramona/core/znd;J)Lqd2;",
+        "descriptor": "(Lcom/bitwig/ramona/core/ClS;J)LtpA;",
         "args": []
       }
     },
     {
       "id": "no-tempo-reload",
-      "target": "com.bitwig.flt.document.core.master.file_preview.A1A.sxw",
+      "target": "com.bitwig.flt.document.core.master.file_preview.bNN.beI",
       "transform": "REPLACE_INVOKE",
       "match": {
         "opcode": "INVOKEVIRTUAL",
-        "target": "com.bitwig.flt.document.core.master.file_preview.A1A.NbB",
+        "target": "com.bitwig.flt.document.core.master.file_preview.bNN.Xit",
         "occurrence": 1
       },
       "bridge": {
         "method": "noTempoReload",
-        "descriptor": "(Lcom/bitwig/flt/document/core/master/file_preview/A1A;)Z",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/file_preview/bNN;)Z",
         "args": []
       }
     }
