@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "random-sample",
+    "name": "Browser: Random Sample from Results",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Puts a random audio file from the side browser's current results (its location or folder, filters and search text) where the mouse is: a clip on an arranger lane, snapped to the bar, or the sample of the Sampler under the mouse, keeping its settings. A shortcut, plus Insert\u2026 and Replace with\u2026 in right-click menus; press again to reroll.",
+    "area": "Browser",
+    "documentation": "readme",
+    "tags": [
+      "browser",
+      "samples",
+      "random",
+      "sampler",
+      "arranger"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "dice_icon": {
+      "kind": "bitwig",
+      "path": "icons/device/random.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "random-sample",
+    "name": "Browser: Random Sample from Results",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Puts a random audio file from the side browser's current results (its location or folder, filters and search text) where the mouse is: a clip on an arranger lane, snapped to the bar, or the sample of the Sampler under the mouse, keeping its settings. A shortcut, plus Insert… and Replace with… in right-click menus; press again to reroll.",
+    "area": "Browser",
+    "documentation": "readme",
+    "tags": [
+      "browser",
+      "samples",
+      "random",
+      "sampler",
+      "arranger"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.randomsample.SampleViewMenu"
+  },
+  "targets": {
+    "avw": {
+      "kind": "class",
+      "class": "avw"
+    },
+    "ava.beI": {
+      "kind": "method",
+      "owner": "ava",
+      "name": "beI",
+      "descriptor": "(LdMt;DDLeqw;)V"
+    },
+    "avM": {
+      "kind": "class",
+      "class": "avM"
+    },
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "dqy": {
+      "kind": "class",
+      "class": "dqy"
+    },
+    "dqz": {
+      "kind": "class",
+      "class": "dqz"
+    },
+    "dou.unz": {
+      "kind": "field",
+      "owner": "dou",
+      "name": "unz",
+      "descriptor": "Ldqz;"
+    },
+    "dqy.Gef": {
+      "kind": "field",
+      "owner": "dqy",
+      "name": "Gef",
+      "descriptor": "Ljava/util/Deque;"
+    },
+    "dqz.Heb": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "Heb",
+      "descriptor": "D"
+    },
+    "dqz.iMb": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "iMb",
+      "descriptor": "D"
+    },
+    "dqz.mEL": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "mEL",
+      "descriptor": "LeqB;"
+    },
+    "dqz.scr": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "scr",
+      "descriptor": "Ldts;"
+    },
+    "dqz.wGt": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "wGt",
+      "descriptor": "Ldwe;"
+    },
+    "dqz.wLf": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "wLf",
+      "descriptor": "Leqw;"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "single-sample-view-menu",
+      "target": "avw",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "ava.beI"
+      },
+      "body": {
+        "template": "CALL_SUPER_THEN_STATIC"
+      },
+      "bridge": {
+        "method": "addRowSingle",
+        "descriptor": "(Lavw;LdMt;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "sliced-sample-view-menu",
+      "target": "avM",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "ava.beI"
+      },
+      "body": {
+        "template": "CALL_SUPER_THEN_STATIC"
+      },
+      "bridge": {
+        "method": "addRowSliced",
+        "descriptor": "(LavM;LdMt;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init",
+    "dou.unz",
+    "dqy",
+    "dqy.Gef",
+    "dqz",
+    "dqz.Heb",
+    "dqz.iMb",
+    "dqz.mEL",
+    "dqz.scr",
+    "dqz.wGt",
+    "dqz.wLf"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "dice_icon": {
+      "kind": "bitwig",
+      "path": "icons/device/random.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}
