@@ -2,7 +2,7 @@
 
 Export each cue marker section of the arrangement as its own file, from Bitwig's Export Audio dialog: like Cubase's cycle markers or Reaper's regions.
 
-**Download:** [`export-cue-sections-0.11.3.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-cue-sections-0.11.3/export-cue-sections-0.11.3.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-cue-sections-0.11.3) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-cue-sections&expanded=true)
+**Download:** [`export-cue-sections-0.11.4.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-cue-sections-0.11.4/export-cue-sections-0.11.4.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-cue-sections-0.11.4) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-cue-sections&expanded=true)
 
 Built for Bitwig Studio 6.1.7 on macOS.
 
@@ -23,7 +23,7 @@ Above the list, two switches for every cue at once:
 
 Then two lines per cue marker, in Bitwig's From / To columns:
 
-- **Line 1:** the cue icon in the cue's colour, then the name (white; shortens with "..." to fit). Click either to skip the section: it greys out; click again to bring it back. **Shift-click** keeps only that section; Shift-click it again to bring all back.
+- **Line 1:** the cue icon in the cue's colour, then the name (white; shortens with "..." to fit). Click either to skip the section: it greys out, and its From / To fade; click again to bring it back. **Shift-click** keeps only that section; Shift-click it again to bring all back.
 - **Line 2:** **From** (read-only) · **To**, where the section ends.
   - Dimmed To: the next cue marker (the last one: the end of the arrangement). Drag or type it to set your own; it turns bright.
   - **Right-click** your own To: back to the next cue marker. Sections may overlap.

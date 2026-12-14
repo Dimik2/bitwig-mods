@@ -1,5 +1,9 @@
 # Changelog: Project: Export Cue Sections
 
+## 0.11.4 (2026-12-15)
+
+- **Skipped sections:** a skipped cue's From / To now fade with its name. Before, they looked the same as a section that will be exported.
+
 ## 0.11.3 (2026-12-07)
 
 - **Tempo automation:** a section's end typed or dragged in seconds now exports at that length in projects with tempo automation. Before, seconds were converted at one fixed tempo, so a 6-second section could come out 5 seconds long. Seconds shown for sections that end at the next cue marker now follow the automation too.

@@ -66,6 +66,7 @@ final class SectionPanel {
         dBz icon;
         ekS colour;
         dBz nameLabel;
+        dXL values; // line 2: From · To, faded as a whole while the section is skipped
 
         Row(Jvy cue, String name, String fileName, double start, double nextEnd, double nextSeconds,
             boolean ticked, boolean custom, double customSeconds) {
@@ -474,6 +475,7 @@ final class SectionPanel {
             dXL bottom = dXL.BBg(0);
             bottom.beI(from, 1.0f); // two equal columns, as Bitwig's From / To
             bottom.beI(to, 1.0f);
+            r.values = bottom;
             block.IvP(bottom);
             list.IvP(block);
 
@@ -532,6 +534,7 @@ final class SectionPanel {
                 for (Row o : rows) {
                     boolean v = alone || o == r;
                     paint(o, v);
+                    skipLook(o, v);
                     o.tick.setBoolValue(v);
                 }
             } finally {
@@ -543,6 +546,7 @@ final class SectionPanel {
         }
         boolean v = !r.tick.getBoolValue();
         paint(r, v); // in the same frame as the click; the rest follows
+        skipLook(r, v);
         r.tick.setBoolValue(v);
     }
 
@@ -694,13 +698,33 @@ final class SectionPanel {
         }
     }
 
-    /** Dimmed values: a skipped section's, and a To that is still the next cue marker. */
+    /** How bright a skipped section's From / To are (Bitwig's own widget opacity, 0..1). */
+    static final double SKIP_OPACITY = 0.35;
+
+    /**
+     * Dimmed values. A To that is still the next cue marker is dimmed on its own (LengthField).
+     * A skipped section fades its whole From / To line through Bitwig's widget opacity, on top of
+     * that: From is a disabled field, which Bitwig already paints dimmed, so the field's own dimming
+     * couldn't show the skip (before 0.11.4 a skipped section's values looked the same).
+     */
     private static void skipLook(Row r, boolean ticked) {
         for (dPc f : new dPc[] {r.fromSecField, r.fromBarsField, r.toSecField, r.toBarsField}) {
             if (f instanceof LengthField lf) {
                 boolean isTo = f == r.toSecField || f == r.toBarsField;
-                lf.dimmed = (isTo && !r.custom) || !ticked;
+                lf.dimmed = isTo && !r.custom;
             }
+        }
+        if (r.values == null) return;
+        double want = ticked ? 1.0 : SKIP_OPACITY;
+        try {
+            double was = r.values.YU();
+            if (was != want) {
+                r.values.eLj(want);
+                ExportSections.log("'" + r.name + "' " + (ticked ? "back" : "skipped") + ": From / To opacity "
+                    + was + " -> " + r.values.YU());
+            }
+        } catch (Throwable t) {
+            ExportSections.log("could not fade a skipped section's From / To", t);
         }
     }
 
