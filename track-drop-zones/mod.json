@@ -1,0 +1,144 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "track-drop-zones",
+    "name": "Arranger: Wider Track Drop Zones",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "A wider \"between tracks\" zone in the arranger and the clip launcher: near a track's edge, the line for a new track shows up instead of a clip on the lane or in a slot. Works for dragged files, and optionally for moved clips.",
+    "area": "Arranger",
+    "documentation": "readme",
+    "tags": [
+      "arranger",
+      "drag and drop",
+      "files",
+      "tracks"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.trackdropzones.TrackDropZones"
+  },
+  "targets": {
+    "dqz.beI": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(Leqa;)V"
+    },
+    "dqz.beI-2": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(Leqc;)V"
+    },
+    "dqz.beI-3": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(Leqe;)V"
+    },
+    "dqz": {
+      "kind": "class",
+      "class": "dqz"
+    },
+    "bCf.Anf": {
+      "kind": "field",
+      "owner": "bCf",
+      "name": "Anf",
+      "descriptor": "LdXL;"
+    },
+    "bCf.unz": {
+      "kind": "field",
+      "owner": "bCf",
+      "name": "unz",
+      "descriptor": "LdXL;"
+    },
+    "dqz.byf": {
+      "kind": "field",
+      "owner": "dqz",
+      "name": "byf",
+      "descriptor": "Ldrf;"
+    },
+    "dqz.beI-4": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(Ldwe;LepZ;)LdKt;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "snap-drag-enter",
+      "target": "dqz.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dragEnter",
+        "descriptor": "(Ldqz;LepZ;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "snap-drag-move",
+      "target": "dqz.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dragMove",
+        "descriptor": "(Ldqz;LepZ;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "snap-drop",
+      "target": "dqz.beI-3",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "drop",
+        "descriptor": "(Ldqz;LepZ;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "bCf.Anf",
+    "bCf.unz",
+    "dqz",
+    "dqz.beI-4",
+    "dqz.byf"
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
