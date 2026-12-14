@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "new-track-monitoring",
+    "name": "Inspector: Default Track Monitoring",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Choose the monitor mode new audio and hybrid tracks start with. By default, new audio tracks start with monitoring Off instead of Auto, so arming one doesn't start monitoring its input.",
+    "area": "Inspector",
+    "documentation": "readme",
+    "tags": [
+      "inspector",
+      "monitoring",
+      "recording",
+      "tracks"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
