@@ -8,7 +8,7 @@ import bml.api.Bml;
 import bml.api.Hook;
 
 /**
- * Project: 200 Recent Projects.
+ * Dashboard: 200 Recent Projects.
  *
  * When a project is opened or saved, Bitwig puts it at the top of the recent list in p1W.sCA(String),
  * then deletes entries while the list is longer than 42:
@@ -18,7 +18,7 @@ import bml.api.Hook;
  */
 public final class RecentProjects200 {
     static final String ID = "recent-projects-200";
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
     static final int LIMIT = 200;
     static final Bml.Mod MOD = Bml.mod(ID);
 

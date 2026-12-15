@@ -1,4 +1,4 @@
-# Project: 200 Recent Projects
+# Dashboard: 200 Recent Projects
 
 Bitwig keeps only your last 42 projects. Each time a project is opened or saved, Bitwig adds it to the top of the Recent Projects list and deletes everything past 42.
 

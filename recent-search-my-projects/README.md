@@ -1,4 +1,4 @@
-# Project: Search from Recent Projects Switches to My Projects
+# Dashboard: Search from Recent Projects Switches to My Projects
 
 On the Dashboard's Projects page, the search field filters only the list that's shown. On Recent Projects, a project you haven't opened lately isn't found.
 

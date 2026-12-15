@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Project: Search from Recent Projects Switches to My Projects.
+ * Dashboard: Search from Recent Projects Switches to My Projects.
  *
  * The Dashboard's search field filters whichever list is shown. On Recent Projects it only finds recent projects.
  * Bitwig calls aCj.beI(String) after every change of the search text (with the previous text; the new one is
@@ -24,7 +24,7 @@ import java.util.WeakHashMap;
  */
 public final class RecentSearchMyProjects {
     static final String ID = "recent-search-my-projects";
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
     static final Bml.Mod MOD = Bml.mod(ID);
 
     /** The Dashboard's list indexes (aCj builds its nav with these): 0 Recent, 1 My Projects, 2 Templates, 3 Quick Start. */

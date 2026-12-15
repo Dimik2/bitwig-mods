@@ -2,11 +2,11 @@
   "manifest_version": 2,
   "mod": {
     "id": "recent-projects-200",
-    "name": "Project: 200 Recent Projects",
-    "version": "0.1.0",
+    "name": "Dashboard: 200 Recent Projects",
+    "version": "0.1.1",
     "author": "BADWOR7H",
     "description": "Bitwig remembers only your last 42 projects and deletes older ones from the Recent Projects list. This mod keeps the last 200 instead.",
-    "area": "Project",
+    "area": "Dashboard",
     "documentation": "readme",
     "tags": [
       "project",
