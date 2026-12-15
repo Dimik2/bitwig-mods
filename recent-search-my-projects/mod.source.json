@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "recent-search-my-projects",
+    "name": "Project: Search from Recent Projects Switches to My Projects",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Start typing in the Dashboard's search field while Recent Projects is shown and it switches to My Projects, so every project in your Projects folder is found, not only recent ones. Clearing the search goes back to Recent Projects.",
+    "area": "Project",
+    "documentation": "readme",
+    "tags": [
+      "project",
+      "dashboard",
+      "search"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

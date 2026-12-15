@@ -1,0 +1,93 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "recent-search-my-projects",
+    "name": "Project: Search from Recent Projects Switches to My Projects",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Start typing in the Dashboard's search field while Recent Projects is shown and it switches to My Projects, so every project in your Projects folder is found, not only recent ones. Clearing the search goes back to Recent Projects.",
+    "area": "Project",
+    "documentation": "readme",
+    "tags": [
+      "project",
+      "dashboard",
+      "search"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.recentsearchmyprojects.RecentSearchMyProjects"
+  },
+  "targets": {
+    "aCj.beI": {
+      "kind": "method",
+      "owner": "aCj",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "aCj.iMb": {
+      "kind": "field",
+      "owner": "aCj",
+      "name": "iMb",
+      "descriptor": "LlsH;"
+    },
+    "aCj.scr": {
+      "kind": "field",
+      "owner": "aCj",
+      "name": "scr",
+      "descriptor": "LbiX;"
+    },
+    "aCj.ymo": {
+      "kind": "field",
+      "owner": "aCj",
+      "name": "ymo",
+      "descriptor": "LbiW;"
+    },
+    "aCl.sCA": {
+      "kind": "field",
+      "owner": "aCl",
+      "name": "sCA",
+      "descriptor": "Ljava/lang/String;"
+    },
+    "aCj.beI-2": {
+      "kind": "method",
+      "owner": "aCj",
+      "name": "beI",
+      "descriptor": "(Lcxg;I)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "search-changed",
+      "target": "aCj.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "searchChanged",
+        "descriptor": "(LaCj;Ljava/lang/String;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "aCj.beI-2",
+    "aCj.iMb",
+    "aCj.scr",
+    "aCj.ymo",
+    "aCl.sCA"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
