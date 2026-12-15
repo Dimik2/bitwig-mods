@@ -1,0 +1,85 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "recent-projects-200",
+    "name": "Project: 200 Recent Projects",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Bitwig remembers only your last 42 projects and deletes older ones from the Recent Projects list. This mod keeps the last 200 instead.",
+    "area": "Project",
+    "documentation": "readme",
+    "tags": [
+      "project",
+      "dashboard",
+      "recent"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.recentprojects200.RecentProjects200"
+  },
+  "targets": {
+    "com.bitwig.flt.prefs.p1W.sCA": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/prefs/p1W",
+      "name": "sCA",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "com.bitwig.flt.prefs.p1W.Iba": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/prefs/p1W",
+      "name": "Iba",
+      "descriptor": "()I"
+    },
+    "com.bitwig.flt.prefs.p1W.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/prefs/p1W",
+      "name": "Gef",
+      "descriptor": "(I)Lcom/bitwig/flt/prefs/Sis;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "trim-size",
+      "target": "com.bitwig.flt.prefs.p1W.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.prefs.p1W.Iba",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "trimSize",
+        "descriptor": "(Lcom/bitwig/flt/prefs/p1W;)I",
+        "args": []
+      }
+    },
+    {
+      "id": "trim-entry",
+      "target": "com.bitwig.flt.prefs.p1W.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.prefs.p1W.Gef",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "trimEntry",
+        "descriptor": "(Lcom/bitwig/flt/prefs/p1W;I)Lcom/bitwig/flt/prefs/Sis;",
+        "args": []
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
