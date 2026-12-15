@@ -3,14 +3,15 @@
   "mod": {
     "id": "elevenlabs-integration",
     "name": "Arranger: ElevenLabs Integration",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "author": "BADWOR7H",
-    "description": "ElevenLabs in Bitwig. Voice Changer… in an arranger audio clip's right-click menu sends what the clip plays to ElevenLabs' Voice Changer and adds the result on a new track below. Text to Speech… and Sound Effects… on the arranger's time selection speak your text or generate a sound from a prompt and add it from that point. All run in the background and keep the originals. The API key and which parts show go in Settings > Mods.",
+    "description": "ElevenLabs in Bitwig. Voice Changer… and Voice Isolator in an arranger audio clip's right-click menu send what the clip plays to ElevenLabs (a new voice, or the voice alone without background) and add the result on a new track below. Text to Speech… and Sound Effects… on the arranger's time selection speak your text or generate a sound from a prompt and add it from that point. All run in the background and keep the originals. The API key and which parts show go in Settings > Mods.",
     "area": "Audio Clip",
     "documentation": "readme",
     "tags": [
       "elevenlabs",
       "voice changer",
+      "voice isolator",
       "speech to speech",
       "vocals",
       "voice-over"
@@ -52,6 +53,10 @@
     "sfx_icon": {
       "kind": "file",
       "path": "icons/sfx.svg"
+    },
+    "isolator_icon": {
+      "kind": "file",
+      "path": "icons/isolator.svg"
     }
   },
   "registrations": [

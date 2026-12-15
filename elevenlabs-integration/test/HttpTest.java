@@ -42,6 +42,13 @@ public class HttpTest {
             byte[] b = "{\"voice_id\":\"mine9\"}".getBytes();
             ex.sendResponseHeaders(200, b.length); ex.getResponseBody().write(b); ex.close();
         });
+        final String[] iso = new String[2];
+        s.createContext("/v1/audio-isolation", ex -> {
+            iso[0] = ex.getRequestHeaders().getFirst("Content-Type");
+            iso[1] = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.ISO_8859_1);
+            byte[] b = new byte[200]; b[0] = 'I'; b[1] = 'D'; b[2] = '3';
+            ex.sendResponseHeaders(200, b.length); ex.getResponseBody().write(b); ex.close();
+        });
         s.start();
         System.setProperty("vc.base", "http://127.0.0.1:" + s.getAddress().getPort());
         // ElevenLabs.BASE is read at class init, so set the property first
@@ -73,6 +80,13 @@ public class HttpTest {
             && lv.description().equals("A deep narrator.") && lv.used() == 1234567 && lv.cloned() == 890 && lv.dateUnix() == 1700000000 && lv.age().equals("Middle aged"), "library fields " + lv);
         String id = ElevenLabs.addShared("sk_test", lv);
         check(id.equals("mine9") && lib[1].equals("/v1/voices/add/own1/lv1") && lib[2].equals("{\"new_name\":\"Brian - Deep\"}"), "add " + lib[1] + " " + lib[2]);
+        byte[] isolated = ElevenLabs.isolate("sk_test", f, () -> false);
+        check(isolated.length == 200 && ElevenLabs.audioExt(isolated).equals("mp3"), "isolate reply");
+        check(iso[0].startsWith("multipart/form-data; boundary="), "isolate content type " + iso[0]);
+        check(iso[1].contains("name=\"file_format\"\r\n\r\nother\r\n"), "isolate file_format");
+        check(iso[1].contains("name=\"audio\"; filename=\"" + f.getFileName() + "\"\r\nContent-Type: audio/wav\r\n\r\n\u0001\u0002\u0003\u0004\r\n--"), "isolate file part");
+        check(ElevenLabs.audioExt("RIFF....WAVEfmt ".getBytes(StandardCharsets.ISO_8859_1)).equals("wav"), "sniff wav");
+        check(ElevenLabs.audioExt("fLaC....".getBytes(StandardCharsets.ISO_8859_1)).equals("flac"), "sniff flac");
         s.stop(0);
         System.out.println("HTTP OK");
     }

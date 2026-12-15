@@ -24,7 +24,7 @@ import java.util.stream.Stream;
  */
 public final class VoiceChanger {
     static final String ID = "elevenlabs-integration";
-    static final String VERSION = "1.1.1";
+    static final String VERSION = "1.2.0";
     static final String TITLE = "ElevenLabs Voice Changer";
     static final Bml.Mod MOD = Bml.mod(ID);
     static final Settings STORE = MOD.settings();
@@ -379,17 +379,8 @@ public final class VoiceChanger {
         // each is rounded up on its own)
         double seconds = 0;
         long credits = 0;
-        String fileNote = null;
         for (Clip clip : clips) {
-            if (!Audio.readable(clip.source())) {
-                if (clip.source().length() > Audio.MAX_BYTES) {
-                    Ui.error(TITLE, "This " + Audio.ext(clip.source()) + " file is over 50 MB, the most ElevenLabs takes. Bounce the clip to WAV first.");
-                    return;
-                }
-                seconds = Double.NaN;
-                fileNote = "Whole " + Audio.ext(clip.source()) + " file";
-                continue;
-            }
+            // Every file is cut to the clip's part now (MP3 and others are decoded first)
             double s = Math.max(0, clip.seconds());
             if (s > Audio.MAX_SECONDS + 0.01) {
                 Ui.error(TITLE, String.format("A clip is %.0f s long. ElevenLabs takes up to 5 minutes at a time: split it first.", s));
@@ -398,13 +389,12 @@ public final class VoiceChanger {
             seconds += s;
             credits += Audio.credits(s);
         }
-        if (fileNote == null) fileNote = "";
         Clip clip = clips.get(0);
         ElevenLabs.Settings last = new ElevenLabs.Settings(STORE.getInt("stability", 50) / 100.0,
             STORE.getInt("similarity", 75) / 100.0, STORE.getInt("style", 0) / 100.0, STORE.getBoolean("speaker_boost", true));
         int modelIndex = useModels();
         VoiceDialog d = new VoiceDialog(voices, STORE.get("voice_id", ""), modelIndex,
-            STORE.getBoolean("remove_noise", false), last, seconds, fileNote, STORE.getBoolean("show_default_voices", false), project(clip), c -> {
+            STORE.getBoolean("remove_noise", false), last, seconds, "", STORE.getBoolean("show_default_voices", false), project(clip), c -> {
                 STORE.put("voice_id", c.voice().id());
                 STORE.putInt("model", c.model());
                 STORE.put("model_id", VoiceDialog.MODEL_IDS[c.model()]);

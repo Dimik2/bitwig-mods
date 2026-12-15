@@ -1,5 +1,11 @@
 # Changelog: ElevenLabs Integration
 
+## 1.2.0 (2026-12-15)
+
+- **Voice Isolator:** new item in an arranger audio clip's right-click menu. It sends the part of the file the clip plays to ElevenLabs' Voice Isolator and adds the voice alone on a new track below, at the clip's place and length, like Voice Changer. No window and no settings; works on several clips at once, up to 20 minutes per clip. A tick in Settings > Mods hides it.
+- **Fix, Voice Changer:** a clip that plays part of an OGG, MP3, FLAC, M4A or other non-WAV/AIFF file now sends only that part. Before, the whole file was sent, so a slice of a long recording came back as the whole recording. Such files are decoded with Bitwig's own decoders (only the clip's stretch), falling back to macOS's afconvert or ffmpeg; if none can read the file, the mod says so instead of sending all of it. Voice Isolator works the same way.
+- **Voice Changer:** the window counts the real length and cost of such clips instead of showing "Whole MP3 file".
+
 ## 1.1.0 (2026-12-01)
 
 - **Text to Speech:** audio tags in the text box show as purple text (#B645C5, ElevenLabs' own tag colour) instead of orange boxes behind the words.

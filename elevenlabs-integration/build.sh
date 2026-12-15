@@ -14,7 +14,7 @@ CP=$K/compile21.jar:$K/libs21.jar:$K/bml-api21.jar:$K/fw-actions.jar:$K/fw-notif
 rm -rf mout dist && mkdir -p mout dist/$ID/icons
 javac -proc:none --release 21 -nowarn -encoding UTF-8 -cp $CP -d mout $(find src -name "*.java")
 rm -rf /tmp/vct && javac -proc:none -nowarn -cp $CP:mout -d /tmp/vct test/*.java
-for t in PureTest HttpTest; do $J -ea -cp /tmp/vct:mout:$K/bml-api.jar io.github.badwor7h.elevenlabs.$t | tail -1; done
+for t in PureTest HttpTest DecodeTest FramesTest; do $J -ea -cp /tmp/vct:mout:$K/bml-api.jar io.github.badwor7h.elevenlabs.$t | tail -1; done
 $J -jar $K/bml-modkit.jar finish mout mhooks.json $K/bitwig.jar $K/libs.jar | tail -1
 python3 tools/merge_manifest.py mod.source.json mhooks.json dist/$ID/mod.json
 (cd mout && jar cf ../dist/$ID/helper.jar .)

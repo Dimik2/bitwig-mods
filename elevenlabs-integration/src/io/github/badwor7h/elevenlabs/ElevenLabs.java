@@ -393,6 +393,32 @@ final class ElevenLabs {
     }
 
     /**
+     * Voice Isolator: POST /v1/audio-isolation with the audio as multipart "audio" (file_format
+     * "other": an ordinary audio file). The reply is the isolated audio; its format isn't chosen
+     * by the caller, see {@link #audioExt}.
+     */
+    static byte[] isolate(String key, Path audio, BooleanSupplier cancelled) throws IOException, InterruptedException {
+        String boundary = "----BitwigVoiceIsolator" + UUID.randomUUID().toString().replace("-", "");
+        ByteArrayOutputStream body = new ByteArrayOutputStream();
+        field(body, boundary, "file_format", "other");
+        String fileName = audio.getFileName().toString().replace("\"", "");
+        body.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"" + fileName
+            + "\"\r\nContent-Type: " + mime(fileName) + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        body.write(Files.readAllBytes(audio));
+        body.write(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+        return send(BASE + "/v1/audio-isolation", key, "multipart/form-data; boundary=" + boundary, body.toByteArray(), cancelled);
+    }
+
+    /** "wav", "mp3", "flac", "ogg" or "m4a" from the audio's first bytes; "mp3" when unsure. */
+    static String audioExt(byte[] a) {
+        if (a.length >= 12 && a[0] == 'R' && a[1] == 'I' && a[2] == 'F' && a[3] == 'F' && a[8] == 'W' && a[9] == 'A' && a[10] == 'V' && a[11] == 'E') return "wav";
+        if (a.length >= 4 && a[0] == 'f' && a[1] == 'L' && a[2] == 'a' && a[3] == 'C') return "flac";
+        if (a.length >= 4 && a[0] == 'O' && a[1] == 'g' && a[2] == 'g' && a[3] == 'S') return "ogg";
+        if (a.length >= 8 && a[4] == 'f' && a[5] == 't' && a[6] == 'y' && a[7] == 'p') return "m4a";
+        return "mp3"; // ID3 tag or an MPEG frame
+    }
+
+    /**
      * A text-to-speech model from GET /v1/models (can_do_text_to_speech): its credits per character
      * (model_rates.character_cost_multiplier, 1 when not given), whether it takes the Style and Speaker
      * boost settings, and its longest text.
@@ -533,9 +559,15 @@ final class ElevenLabs {
     /** POSTs JSON and returns the audio, on a thread of its own so a cancel can cut it off. */
     private static byte[] postForAudio(String url, String key, byte[] payload, BooleanSupplier cancelled)
             throws IOException, InterruptedException {
+        return send(url, key, "application/json", payload, cancelled);
+    }
+
+    /** POSTs the payload and returns the audio, on a thread of its own so a cancel can cut it off. */
+    private static byte[] send(String url, String key, String contentType, byte[] payload, BooleanSupplier cancelled)
+            throws IOException, InterruptedException {
         HttpURLConnection c = open(url, key, "POST", 10 * 60_000);
         c.setRequestProperty("Accept", "audio/*");
-        c.setRequestProperty("Content-Type", "application/json");
+        c.setRequestProperty("Content-Type", contentType);
         c.setDoOutput(true);
         c.setFixedLengthStreamingMode(payload.length);
         AtomicReference<Object> result = new AtomicReference<>();

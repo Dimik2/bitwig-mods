@@ -23,6 +23,10 @@ public final class KeySettings implements PreferenceProvider {
                    .in(section)
                    .value(() -> VoiceChanger.STORE.getBoolean("enable_voice_changer", true),
                           v -> { VoiceChanger.STORE.putBoolean("enable_voice_changer", v); VoiceChanger.STORE.flush(); });
+        preferences.checkbox("enable_voice_isolator", "Voice Isolator: in audio clips' right-click menu")
+                   .in(section)
+                   .value(() -> VoiceChanger.STORE.getBoolean("enable_voice_isolator", true),
+                          v -> { VoiceChanger.STORE.putBoolean("enable_voice_isolator", v); VoiceChanger.STORE.flush(); });
         preferences.checkbox("enable_text_to_speech", "Text to Speech: in the arranger's time selection menu")
                    .in(section)
                    .value(() -> VoiceChanger.STORE.getBoolean("enable_text_to_speech", true),
