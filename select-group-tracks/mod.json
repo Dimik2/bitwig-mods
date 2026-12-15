@@ -1,0 +1,50 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "select-group-tracks",
+    "name": "Arranger: Select All Tracks in this Group",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Adds Select All Tracks in this Group to the track right-click menu, with Bitwig's Select All icon. It selects every track inside the group, including the tracks of groups nested in it. Also a Bitwig action you can give a shortcut.",
+    "area": "Arranger",
+    "documentation": "readme",
+    "tags": [
+      "arranger",
+      "selection",
+      "groups",
+      "tracks"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {},
+  "hooks": [],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.6.0-dev.2"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "select_all_icon": {
+      "kind": "bitwig",
+      "path": "icons/action/select_all.svg"
+    }
+  }
+}
