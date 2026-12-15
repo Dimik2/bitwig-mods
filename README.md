@@ -41,9 +41,6 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 
 4. Start Bitwig through Patchbay.
 
-## Bitwig versions
-
-Mods hook into Bitwig's internal code, which changes with every Bitwig release and differs between platforms. Patchbay translates a mod to other versions and platforms only when it's written against Bitwig 6.1.4's names. Mods built against another version (6.1.7 here) load only on that exact version and platform.
 
 ## Building from source
 
