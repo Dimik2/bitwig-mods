@@ -1,6 +1,11 @@
 package io.github.badwor7h.randomsample;
 
 import bitwig.obf.DyF;  // an audio event
+import bitwig.obf.GRp;  // a selection model
+import bitwig.obf.ee;   // an editor, for placing copies
+import bitwig.obf.rBG;  // the arranger editor
+import bitwig.obf.VfZ;  // a timeline clip, as copied
+import bitwig.obf.ila;  // an insertion job
 import bitwig.obf.Jy;   // a browser session
 import bitwig.obf.OUi;  // where content goes (an insertion point)
 import bitwig.obf.PiG;  // a container that can delete one of its events
@@ -15,11 +20,13 @@ import bitwig.obf.spA;  // an arranger lane
 import bml.actions.ActionContext;
 import bml.api.Bml;
 import com.bitwig.base.io.Lpf; // a file, as content holds it
+import com.bitwig.ramona.core.m1k;
 import com.bitwig.flt.document.core.iface.clipboard.clip.ArrangerClipInsertionPoint;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
@@ -36,8 +43,12 @@ import java.util.function.Supplier;
 final class RandomSample {
     private RandomSample() { }
 
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.1.0";
     static final Bml.Mod MOD = Bml.mod("random-sample");
+    static final bml.api.Settings STORE = MOD.settings();
+    /** Settings keys (stored in users' settings: never change them). */
+    static final String KEEP_LENGTH = "keep_length";
+    static final String LINKED = "linked_clips";
     static final String ACTION_ID = "random_sample_insert_at_pointer";
     static final String LABEL = "Insert Random Sample from Browser Results";
 
@@ -48,6 +59,34 @@ final class RandomSample {
     static final String REPLACE_LABEL = "Replace with Random Sample from Browser Results";
 
     private static File lastFile;
+
+    /** Replaced clips keep the length of the clip they replace (off: the new sample's own length). */
+    static boolean keepLength() {
+        try {
+            return STORE.getBoolean(KEEP_LENGTH, false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Clips replaced together share one linked clip (off: each is its own clip). On by default. */
+    static boolean linkedClips() {
+        try {
+            return STORE.getBoolean(LINKED, true);
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    static void store(String key, Boolean value) {
+        try {
+            STORE.putBoolean(key, Boolean.TRUE.equals(value));
+            STORE.flush();
+            log("setting " + key + " = " + value);
+        } catch (Throwable t) {
+            log("saving the setting " + key + " failed", t);
+        }
+    }
 
     // ---------------------------------------------------------------- menus
 
@@ -89,6 +128,10 @@ final class RandomSample {
                 boolean device = "device".equals(kind);
                 // In a device's menu, only over a Sampler (never offer to replace a whole device)
                 if (!device || plan.samplerHasSample != null) menuReplaces = plan.replaces();
+            }
+            if (menuMouse != null) {
+                Selection.Clips sel = Selection.clipSelection(context.selection(), (dwF) menuMouse.window());
+                if (sel != null) menuReplaces = true; // selected clips win, wherever the menu is
             }
             log("menu opened: " + kind + " → " + (menuReplaces == null ? "no row" : menuReplaces ? "Replace row" : "Insert row"));
         } catch (Throwable t) {
@@ -154,7 +197,7 @@ final class RandomSample {
                 + ", widget " + (widget == null ? null : widget.getClass().getName()));
             Pointer.Mouse mouse = fromMenu && menuMouse != null ? menuMouse : Pointer.mouse(widget);
             menuAt = 0;
-            runAt(widget, mouse);
+            runAt(widget, mouse, context.selection());
         } catch (Throwable t) {
             log("Insert Random Sample failed", t);
             toast("Insert Random Sample failed: " + t);
@@ -163,6 +206,11 @@ final class RandomSample {
 
     /** Picks and inserts at a mouse position noted earlier (a right-click menu's). */
     static void runAt(Object widget, Pointer.Mouse mouse) {
+        runAt(widget, mouse, null);
+    }
+
+    /** {@code selection}: the menu's selection, if any (else the selection of the view under the mouse). */
+    static void runAt(Object widget, Pointer.Mouse mouse, Object selection) {
         try {
             if (mouse == null) {
                 toast("Random Sample: can't tell where the mouse is");
@@ -174,7 +222,7 @@ final class RandomSample {
                 return;
             }
             // The mouse position is the one at the press; the search may take a moment.
-            Library.samples(session, files -> insert(files, mouse), problem -> toast("Insert Random Sample: " + problem));
+            Library.samples(session, files -> insert(files, mouse, selection), problem -> toast("Insert Random Sample: " + problem));
         } catch (Throwable t) {
             log("Insert Random Sample failed", t);
             toast("Insert Random Sample failed: " + t);
@@ -222,7 +270,7 @@ final class RandomSample {
 
     // ---------------------------------------------------------------- picking and inserting
 
-    private static void insert(List<File> files, Pointer.Mouse mouse) {
+    private static void insert(List<File> files, Pointer.Mouse mouse, Object selection) {
         try {
             if (files.isEmpty()) {
                 toast("The browser shows no audio files here");
@@ -230,6 +278,14 @@ final class RandomSample {
             }
             File pick = pick(files);
             log("picked " + pick + " (1 of " + files.size() + ")");
+            lYN how0 = rtB.Gef.BBg();
+            // Selected arranger clips come first, wherever the mouse is
+            Selection.Clips selected = Selection.clipSelection(selection, (dwF) mouse.window());
+            if (selected != null) {
+                log("replacing the " + selected.clips().size() + " selected clip(s); the mouse position doesn't matter");
+                replaceClips(pick, selected.clips(), selected.model(), selected.editor(), how0);
+                return;
+            }
             Plan plan = plan(mouse, content(pick));
             if (plan == null) {
                 toast(WHERE);
@@ -243,6 +299,23 @@ final class RandomSample {
             log("target: " + target.widget().getClass().getName() + " → " + target.point());
             OUi point = target.point();
             lYN how = rtB.Gef.BBg(); // Bitwig's default insertion, as the browser inserts a file
+
+            // No clip selected: the clip under the mouse
+            if (plan.lane() != null && point instanceof ArrangerClipInsertionPoint acp && plan.clip() != null) {
+                log("no clip selected: replacing the clip under the mouse");
+                replaceClips(pick, List.of(plan.clip()), null, acp.wGt(), how);
+                return;
+            }
+            // Samplers: every selected Sampler when 2 or more are selected and the mouse is over one of them
+            if (point instanceof com.bitwig.flt.document.core.iface.clipboard.sample.SamplerResourceComponentSampleInsertionPoint s) {
+                List<Selection.Sampler> samplers = Selection.selectedSamplers(s.wGt());
+                boolean mine = false;
+                for (Selection.Sampler x : samplers) if (Selection.within(s.wGt(), x.device())) mine = true;
+                if (samplers.size() >= 2 && mine) {
+                    replaceSamplers(pick, samplers, how);
+                    return;
+                }
+            }
 
             // An arranger lane: over a clip, replace it at its start; else the start of the bar under the mouse
             spA lane = plan.lane();
@@ -310,6 +383,301 @@ final class RandomSample {
             log("inserting failed", t);
             toast("Insert Random Sample failed: " + t);
         }
+    }
+
+
+    // ---------------------------------------------------------------- replacing clips: one Undo step, nothing dropped elsewhere
+
+    private static final java.util.concurrent.ScheduledExecutorService TIMER =
+        java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "random-sample-timer");
+            t.setDaemon(true);
+            return t;
+        });
+
+    /** How long Bitwig may take to read a sample before the replace gives up. */
+    private static final long PREPARE_TIMEOUT_MS = 30_000;
+
+    /**
+     * Replaces arranger clips with one random sample. Bitwig first reads the sample without putting it
+     * anywhere (nothing shows up in the arrangement). Once it is read, the old clips go and the new ones
+     * come in at once, inside one Undo step: one Cmd+Z puts the old clips back.
+     */
+    private static void replaceClips(File pick, List<DyF> clips, GRp model, rBG editor, lYN how) {
+        List<DyF> targets = new ArrayList<>(clips);
+        targets.sort(Comparator.comparingDouble(DyF::ie));
+        int n = targets.size();
+        spA[] lanes = new spA[n];
+        double[] starts = new double[n];
+        double[] lengths = new double[n];
+        for (int i = 0; i < n; i++) {
+            DyF c = targets.get(i);
+            lanes[i] = Selection.lane(c);
+            starts[i] = c.ie();
+            lengths[i] = c.oiY() - c.ie();
+            if (lanes[i] == null) {
+                toast("Can't find the clip's track");
+                return;
+            }
+        }
+        boolean keep = keepLength();
+        boolean linked = linkedClips();
+        log("replacing " + n + " clip(s) with " + pick.getName() + " (keep length " + keep + ", linked " + linked + ")");
+        lastFile = pick;
+        Uuc content = content(pick);
+        // with "keep length" off, a new clip still ends where the next replaced clip on its lane starts
+        double[] room = new double[n];
+        for (int i = 0; i < n; i++) {
+            room[i] = Double.MAX_VALUE;
+            for (int j = 0; j < n; j++) {
+                if (j != i && lanes[j] == lanes[i] && starts[j] > starts[i] + 1e-9) room[i] = Math.min(room[i], starts[j] - starts[i]);
+            }
+        }
+        if (editor == null) log("no arranger editor found; inserting without one");
+        ArrangerClipInsertionPoint first = new ArrangerClipInsertionPoint(lanes[0], starts[0], editor, null);
+        prepare(first, content, how, System.currentTimeMillis(), () ->
+            replaceNow(pick, content, how, first, targets, lanes, starts, lengths, room, keep, linked, model, editor));
+    }
+
+    /** Whether an insertion job still waits for Bitwig to read its file. */
+    private static boolean waiting(ila job) {
+        return job != null && "GqW".equals(job.getClass().getSimpleName());
+    }
+
+    /** Has Bitwig read the content for this place (no insertion), then runs {@code then} on the UI thread. */
+    private static void prepare(OUi point, Uuc content, lYN how, long since, Runnable then) {
+        try {
+            ila job = point.beI(content, how);
+            if (job == null) {
+                log("Bitwig can't read the sample for this place");
+                toast("Bitwig couldn't read " + content);
+                return;
+            }
+            if (!waiting(job)) {
+                log("sample read (" + job.getClass().getName() + ", " + (System.currentTimeMillis() - since) + " ms)");
+                then.run();
+                return;
+            }
+            if (System.currentTimeMillis() - since > PREPARE_TIMEOUT_MS) {
+                toast("Bitwig took too long to read the sample");
+                return;
+            }
+            try {
+                job.Heb(); // starts reading the file; inserts nothing
+            } catch (Throwable t) {
+                log("reading the sample failed", t);
+                toast("Bitwig couldn't read the sample: " + t.getMessage());
+                return;
+            }
+            TIMER.schedule(() -> drf.EO().asyncExec(() -> prepare(point, content, how, since, then)),
+                40, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Throwable t) {
+            log("preparing the sample failed", t);
+            toast("Replace with Random Sample failed: " + t);
+        }
+    }
+
+    /** The sample is read: in one Undo step, delete the old clips and put the new ones in their places. */
+    private static void replaceNow(File pick, Uuc content, lYN how, ArrangerClipInsertionPoint point, List<DyF> targets, spA[] lanes, double[] starts,
+                                   double[] lengths, double[] room, boolean keep, boolean linked, GRp model, rBG editor) {
+        com.bitwig.flt.document.core.master.dEy undo = beginUndo(lanes[0], "Replace with Random Sample");
+        List<DyF> made = new ArrayList<>();
+        boolean waitForFirst = false;
+        Set<Object> all = Collections.newSetFromMap(new IdentityHashMap<>());
+        try {
+            for (DyF old : targets) {
+                if (!delete(old)) log("  an old clip stays");
+            }
+            Set<Object> before = events(lanes[0]);
+            all.addAll(allEvents(lanes));
+            ila job = point.beI(content, how);
+            log("  inserting with " + (job == null ? null : job.getClass().getName()) + (waiting(job) ? " (still reading: the clip may come in a second step)" : ""));
+            if (job == null) {
+                toast("Bitwig refused to insert " + pick.getName() + " there");
+                return;
+            }
+            Runnable[] later = new Runnable[1];
+            job.Gef(done(pick, () -> {
+                if (later[0] != null) later[0].run();
+            }));
+            DyF first = newClip(lanes[0], before);
+            if (first == null) {
+                // Bitwig put it in later: the copies follow in a second step
+                log("  the new clip isn't on the lane yet; the other clips follow when it is");
+                waitForFirst = true;
+                later[0] = () -> {
+                    DyF f = newClip(lanes[0], before);
+                    if (f == null) {
+                        log("  the new clip never showed up");
+                        return;
+                    }
+                    com.bitwig.flt.document.core.master.dEy second = beginUndo(lanes[0], "Replace with Random Sample");
+                    List<DyF> m = new ArrayList<>();
+                    try {
+                        spread(f, lanes, starts, lengths, room, keep, linked, editor, m);
+                        strays(lanes, all, m);
+                    } finally {
+                        endUndo(second);
+                    }
+                    reselect(model, m);
+                };
+            } else {
+                spread(first, lanes, starts, lengths, room, keep, linked, editor, made);
+                strays(lanes, all, made);
+            }
+        } catch (Throwable t) {
+            log("replacing the clips failed", t);
+            toast("Replace with Random Sample failed: " + t);
+        } finally {
+            endUndo(undo);
+        }
+        if (!waitForFirst) {
+            log("replaced: " + made.size() + " new clip(s), one Undo step");
+            reselect(model, made);
+        }
+    }
+
+    /** The first clip is in: trim it if asked, and copy it to the other places. */
+    private static void spread(DyF first, spA[] lanes, double[] starts, double[] lengths, double[] room, boolean keep, boolean linked,
+                               ee editor, List<DyF> made) {
+        log(String.format("  new clip %.4f..%.4f (wanted at %.4f)", first.ie(), first.oiY(), starts[0]));
+        double natural = first.ckt();
+        if (Math.abs(first.ie() - starts[0]) > 1e-6) {
+            try {
+                first.scr(starts[0]);
+                log(String.format("  moved the new clip to %.4f..%.4f", first.ie(), first.oiY()));
+            } catch (Throwable t) {
+                log("  moving the new clip failed", t);
+            }
+        }
+        fit(first, keep ? lengths[0] : Math.min(natural, room[0]));
+        made.add(first);
+        for (int i = 1; i < lanes.length; i++) {
+            try {
+                VfZ copy = first.LUX();
+                m1k.beI(copy);
+                copy.scr(starts[i]);
+                double want = keep ? lengths[i] : Math.min(natural, room[i]);
+                if (Math.abs(copy.ckt() - want) > 1e-6) copy.Bqk(want);
+                Set<Object> before = events(lanes[i]);
+                lanes[i].GGt().beI(copy, editor);
+                DyF d = copy instanceof DyF x && !before.contains(x) ? x : newClip(lanes[i], before);
+                if (d != null) made.add(d);
+                log(String.format("  copy %d at %.4f..%.4f", i, copy.ie(), copy.oiY()));
+            } catch (Throwable t) {
+                log("  copying to place " + i + " failed", t);
+            }
+        }
+        if (!linked) {
+            // Bitwig's own Make Unique, on every new clip but the first
+            for (int i = 1; i < made.size(); i++) {
+                try {
+                    made.get(i).el();
+                } catch (Throwable t) {
+                    log("  making clip " + i + " unique failed (it stays linked)", t);
+                }
+            }
+            log("  made " + (made.size() - 1) + " clip(s) unique");
+        }
+    }
+
+    /** Deletes, in the same Undo step, clips that showed up on these lanes but aren't the new ones. */
+    private static void strays(spA[] lanes, Set<Object> before, List<DyF> made) {
+        int n = 0;
+        for (Object o : allEvents(lanes)) {
+            if (!before.contains(o) && o instanceof DyF d && !Selection.containsSame(made, d)) {
+                log(String.format("  removing an extra clip %.4f..%.4f", d.ie(), d.oiY()));
+                if (delete(d)) n++;
+            }
+        }
+        if (n > 0) log("  removed " + n + " extra clip(s)");
+    }
+
+    /** The events on all these lanes. */
+    private static Set<Object> allEvents(spA[] lanes) {
+        Set<Object> s = Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<Object> done = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (spA l : lanes) if (done.add(l)) s.addAll(events(l));
+        return s;
+    }
+
+    /** Sets a clip's length, when it differs. */
+    private static void fit(DyF clip, double length) {
+        try {
+            if (Math.abs(clip.ckt() - length) > 1e-6) clip.Bqk(length);
+        } catch (Throwable t) {
+            log("  setting the clip's length failed", t);
+        }
+    }
+
+    /** A clip on the lane that wasn't there before. */
+    private static DyF newClip(spA lane, Set<Object> before) {
+        for (Object o : events(lane)) {
+            if (!before.contains(o) && o instanceof DyF d) return d;
+        }
+        return null;
+    }
+
+    private static void reselect(GRp model, List<DyF> clips) {
+        if (model == null || clips.isEmpty()) return;
+        drf.EO().asyncExec(() -> Selection.select(model, clips));
+    }
+
+    // ---------------------------------------------------------------- replacing Samplers
+
+    /** Gives every selected Sampler the same random sample, in one Undo step where Bitwig allows. */
+    private static void replaceSamplers(File pick, List<Selection.Sampler> samplers, lYN how) {
+        log("replacing the sample of " + samplers.size() + " Sampler(s) with " + pick.getName());
+        com.bitwig.flt.document.core.master.dEy undo = beginUndo(samplers.get(0).device(), "Replace with Random Samples");
+        try {
+            for (Selection.Sampler s : samplers) {
+                OUi point = new com.bitwig.flt.document.core.iface.clipboard.sample.SamplerResourceComponentSampleInsertionPoint(s.component(), null);
+                log("  " + s.device() + " ← " + pick.getName());
+                if (!point.beI(pick, how, done(pick, null))) log("  Bitwig refused " + pick.getName());
+            }
+        } finally {
+            endUndo(undo);
+        }
+        lastFile = pick;
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    private static com.bitwig.flt.document.core.master.dEy beginUndo(com.bitwig.ramona.core.ytz on, String label) {
+        try {
+            com.bitwig.flt.document.core.master.dEy undo = new com.bitwig.flt.document.core.master.dEy();
+            log("undo step begun: " + undo.beI(on, label));
+            return undo;
+        } catch (Throwable t) {
+            log("beginning the undo step failed", t);
+            return null;
+        }
+    }
+
+    private static void endUndo(com.bitwig.flt.document.core.master.dEy undo) {
+        if (undo == null) return;
+        try {
+            undo.Gef();
+        } catch (Throwable t) {
+            log("ending the undo step failed", t);
+        }
+    }
+
+    /** Logs Bitwig's report on an insertion, then runs {@code after} on the UI thread. */
+    private static com.bitwig.base.async.Pv done(File pick, Runnable after) {
+        return new com.bitwig.base.async.Pv() {
+            @Override
+            public void taskCompleted() {
+                log("Bitwig reports " + pick.getName() + " inserted");
+                if (after != null) drf.EO().asyncExec(after);
+            }
+
+            @Override
+            public void beI(Exception failure) {
+                log("Bitwig's import of " + pick + " failed", failure);
+                drf.EO().asyncExec(() -> toast("Couldn't insert " + pick.getName() + ": " + failure.getMessage()));
+            }
+        };
     }
 
     /** One bar in beats (quarter notes), from the project's time signature; 4 if it can't be read. */

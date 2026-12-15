@@ -3,9 +3,9 @@
   "mod": {
     "id": "random-sample",
     "name": "Browser: Random Sample from Results",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "BADWOR7H",
-    "description": "Puts a random audio file from the side browser's current results (its location or folder, filters and search text) where the mouse is: a clip on an arranger lane, snapped to the bar, or the sample of the Sampler under the mouse, keeping its settings. A shortcut, plus Insert\u2026 and Replace with\u2026 in right-click menus; press again to reroll.",
+    "description": "Puts a random audio file from the side browser's current results (its location or folder, filters and search text) where the mouse is: a clip on an arranger lane, snapped to the bar, or the sample of the Sampler under the mouse, keeping its settings. Selected clips are all replaced at once. A shortcut, plus Insert\u2026 and Replace with\u2026 in right-click menus; press again to reroll.",
     "area": "Browser",
     "documentation": "readme",
     "tags": [
@@ -29,6 +29,10 @@
     {
       "id": "notifications-framework",
       "min_version": "0.3.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
     }
   ],
   "resources": {
@@ -47,6 +51,12 @@
       "id": "actions",
       "consumer": "action-menu-composition-framework",
       "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
       "jar": "helper.jar"
     }
   ]

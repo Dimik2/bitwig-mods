@@ -18,7 +18,7 @@ public final class SampleViewMenu {
     private SampleViewMenu() { }
 
     // ava.beI(dMt, double, double, eqw) builds the menu. A BEFORE_RETURN hook on it failed Bitwig's
-    // class verification (dev.8: the menu argument isn't held at its last return). Instead, an
+    // class verification (the menu argument isn't held at its last return). Instead, an
     // override in each of its two subclasses: Bitwig's method runs, then the row is added.
     @Hook(target = avw.class, method = "beI(LdMt;DDLeqw;)V", at = At.OVERRIDE_AFTER_SUPER, id = "single-sample-view-menu")
     public static void addRowSingle(@This avw view, @Arg(0) dMt menu) {
