@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "resizable-sends-device-chain",
+    "name": "Inspector: Resizable Sends & Device Chain",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Drag the line above the sends and the fader in the Track Inspector: up to see every send at once, down to see more of the device chain. Double-click it to go back to Bitwig's own size.",
+    "area": "Inspector",
+    "documentation": "readme",
+    "tags": ["inspector", "sends", "device chain", "resize"]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

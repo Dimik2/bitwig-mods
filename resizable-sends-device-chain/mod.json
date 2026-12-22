@@ -1,0 +1,120 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "resizable-sends-device-chain",
+    "name": "Inspector: Resizable Sends & Device Chain",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Drag the line above the sends and the fader in the Track Inspector: up to see every send at once, down to see more of the device chain. Double-click it to go back to Bitwig's own size.",
+    "area": "Inspector",
+    "documentation": "readme",
+    "tags": [
+      "inspector",
+      "sends",
+      "device chain",
+      "resize"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.resizablesends.ResizableSends"
+  },
+  "targets": {
+    "aPc.beI": {
+      "kind": "method",
+      "owner": "aPc",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/Pb1;)LdwF;"
+    },
+    "dXL.IvP": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "dXi.init": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dXi.Gef": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "Gef",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    },
+    "dXi.iK_": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "iK_",
+      "descriptor": "()V"
+    },
+    "dXk.init": {
+      "kind": "method",
+      "owner": "dXk",
+      "name": "<init>",
+      "descriptor": "(LdXi;)V"
+    },
+    "dXm.EVg": {
+      "kind": "method",
+      "owner": "dXm",
+      "name": "EVg",
+      "descriptor": "()V"
+    },
+    "dXm.YfP": {
+      "kind": "method",
+      "owner": "dXm",
+      "name": "YfP",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "keep-strip-aside",
+      "target": "aPc.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepStripAside",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "add-splitter",
+      "target": "aPc.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "addSplitter",
+        "descriptor": "(LdwF;)LdwF;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "dXi.Gef",
+    "dXi.iK_",
+    "dXi.init",
+    "dXk.init",
+    "dXm.EVg",
+    "dXm.YfP"
+  ],
+  "requires": [],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
