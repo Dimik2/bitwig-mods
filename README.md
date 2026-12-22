@@ -26,6 +26,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), built for the [Patchbay](http
 | [Project: Export Filename Patterns](export-filename-patterns/) | Name exported files your way: a Filename… button in Export Audio sets tag patterns such as `[Project Name] - [Track Name] - [BPM]`, one for tracks and one for the master, with a live example. | 1.0.0 | [ZIP](https://github.com/Dimik2/bitwig-mods/releases/download/export-filename-patterns-1.0.0/export-filename-patterns-1.0.0.zip) |
 | [Project: Export Snapshots](export-snapshots/) | Save the whole Export Audio window (formats, options, range, tracks, Cue Sections, Bus FX icons) as a snapshot of the project, and put it back from a Snapshots… menu. | 1.1.0 | [ZIP](https://github.com/Dimik2/bitwig-mods/releases/download/export-snapshots-1.1.0/export-snapshots-1.1.0.zip) |
 | [Project: Export Stems with Bus FX](export-stem-fx/) | Adds Dry, Group FX, Return FX and Master FX versions of chosen tracks to Export Audio, next to the regular stems, switched on per track by icons in the track list. | 1.0.0 | [ZIP](https://github.com/Dimik2/bitwig-mods/releases/download/export-stem-fx-1.0.0/export-stem-fx-1.0.0.zip) |
+| [Transport: Metronome Sound](metronome-sound/) | Choose the metronome's sound in Settings: Bitwig's click filtered to the range you draw, or a tuned ping with its own pitch and length. Runs through a hidden FX chain that adds no latency and isn't saved in projects. | 0.1.0 | [ZIP](https://github.com/Dimik2/bitwig-mods/releases/download/metronome-sound-0.1.0/metronome-sound-0.1.0.zip) |
 
 ## Installing
 

@@ -1,0 +1,148 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "metronome-sound",
+    "name": "Transport: Metronome Sound",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Choose the metronome's sound in Settings: Bitwig's click filtered to the range you draw, or a tuned ping with its own pitch and length. Runs through a hidden FX chain that adds no latency and isn't saved in projects.",
+    "area": "Transport",
+    "documentation": "readme",
+    "tags": [
+      "transport",
+      "metronome",
+      "click",
+      "settings"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.metronomesound.MetronomeSound"
+  },
+  "targets": {
+    "niU.beI": {
+      "kind": "method",
+      "owner": "niU",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;)V"
+    },
+    "niU.beI-2": {
+      "kind": "method",
+      "owner": "niU",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;Z)V"
+    },
+    "cJw.BBg": {
+      "kind": "method",
+      "owner": "cJw",
+      "name": "BBg",
+      "descriptor": "(Ljava/lang/String;LdwF;)LdwF;"
+    },
+    "cJw.unz": {
+      "kind": "method",
+      "owner": "cJw",
+      "name": "unz",
+      "descriptor": "(Ljava/lang/String;)LdvR;"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "metronome-attached",
+      "target": "niU.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "attached",
+        "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "metronome-detaching",
+      "target": "niU.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "detaching",
+        "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "settings-row-label",
+      "target": "cJw.BBg",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rowLabel",
+        "descriptor": "(Ljava/lang/String;)V",
+        "args": [
+          "arg0"
+        ]
+      }
+    },
+    {
+      "id": "settings-row-pad",
+      "target": "cJw.BBg",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "rowPad",
+        "descriptor": "(LdwF;)LdwF;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "cJw.unz",
+    "dtt.init",
+    "dwF.beI",
+    "dwF.init"
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
