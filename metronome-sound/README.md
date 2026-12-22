@@ -2,7 +2,7 @@
 
 Bitwig's metronome is a short, bright square-wave click, and its sound can't be changed. This mod lets you choose something softer or more tonal in Settings.
 
-**Download:** [`metronome-sound-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/metronome-sound-0.1.0/metronome-sound-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/metronome-sound-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=metronome-sound&expanded=true)
+**Download:** [`metronome-sound-0.2.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/metronome-sound-0.2.0/metronome-sound-0.2.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/metronome-sound-0.2.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=metronome-sound&expanded=true)
 
 ## Settings
 
@@ -13,9 +13,9 @@ Bitwig's metronome is a short, bright square-wave click, and its sound can't be 
 
   ![Filtered, with its Frequency Range pad](filtered.png)
 
-- **Resonant Ping**: the click rings a tuned resonator, so it becomes a short note. **Pitch** goes from 100 to 1500 Hz, **Length** from 20 to 500 ms. The downbeat stays the stronger one.
+- **Resonant Ping**: the click rings a tuned resonator, so it becomes a short note. In the **Pitch & Length** pad, drag left or right for pitch (100 to 1500 Hz), up or down for length (20 to 500 ms). It shows the nearest note and how many cents off it you are, and the faint lines mark every C. Double-click resets it. The downbeat stays the stronger one.
 
-  ![Resonant Ping, with Pitch and Length](ping.png)
+  ![Resonant Ping, with its Pitch & Length pad](ping.png)
 
 The choice is the same for every project and is kept when you restart Bitwig.
 
@@ -33,6 +33,7 @@ The mod sends the metronome through a **hidden FX chain**: a hidden track with B
 
 ## Changelog
 
+- **0.2.0**: Resonant Ping has an XY pad for pitch and length in place of the two sliders, and shows the nearest note.
 - **0.1.0**: first release.
 
 ## Release

@@ -36,7 +36,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -49,13 +48,13 @@ import java.util.concurrent.TimeUnit;
  */
 public final class MetronomeSound {
     static final String ID = "metronome-sound";
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.2.0";
     static final Bml.Mod MOD = Bml.mod(ID);
 
     static final String[] NAMES = {"Bitwig Default", "Filtered", "Resonant Ping"};
     /** The devices each sound uses, files in Bitwig's own library: Filtered cuts the lows, then the highs. */
     private static final String[][] DEVICES = {{}, {"Filter", "Filter"}, {"Resonator Bank"}};
-    static final String SOUND_LABEL = "Metronome sound", ZONE_LABEL = "Frequency Range", HZ_LABEL = "Pitch (Hz)", MS_LABEL = "Length (ms)";
+    static final String SOUND_LABEL = "Metronome sound", ZONE_LABEL = "Frequency Range", PING_LABEL = "Pitch & Length";
     private static final String SOUND = "sound", STARTING = "starting";
 
     /** What the mod added to one project. */
@@ -99,7 +98,7 @@ public final class MetronomeSound {
     }
 
     private static volatile Zone zone;
-    private static volatile int ringHz, ringMs;
+    private static volatile Tone ping;
 
     static Zone zone() {
         Zone z = zone;
@@ -108,34 +107,32 @@ public final class MetronomeSound {
         return z;
     }
 
-    static void setZone(Zone z, boolean save) {
+    static void setZone(Zone z) {
         zone = z;
         tuneAll(1);
-        if (!save) return;
+    }
+
+    static void saveZone() {
+        Zone z = zone();
         put("zone_centre", (int) Math.round(z.centre));
         put("zone_width_x100", (int) Math.round(z.octaves * 100));
     }
 
-    static double ringHz() {
-        if (ringHz == 0) ringHz = get("ring_hz", 880);
-        return ringHz;
+    static Tone ping() {
+        Tone t = ping;
+        if (t == null) ping = t = Tone.of(get("ring_hz", Tone.DEFAULT.hz()), get("ring_ms", Tone.DEFAULT.ms()));
+        return t;
     }
 
-    static void setRingHz(double v) {
-        ringHz = (int) Math.round(v);
-        putLater("ring_hz", ringHz);
+    static void setPing(Tone t) {
+        if (t.equals(ping)) return;
+        ping = t;
         tuneAll(2);
     }
 
-    static double ringMs() {
-        if (ringMs == 0) ringMs = get("ring_ms", 150);
-        return ringMs;
-    }
-
-    static void setRingMs(double v) {
-        ringMs = (int) Math.round(v);
-        putLater("ring_ms", ringMs);
-        tuneAll(2);
+    static void savePing() {
+        put("ring_hz", ping().hz());
+        put("ring_ms", ping().ms());
     }
 
     private static int get(String key, int otherwise) {
@@ -150,25 +147,6 @@ public final class MetronomeSound {
         try {
             MOD.settings().putInt(key, v);
             MOD.settings().flush();
-        } catch (Throwable t) {
-            log("saving " + key + " failed", t);
-        }
-    }
-
-    private static ScheduledFuture<?> flush;
-
-    /** Keeps a value now and writes the file once a slider has rested, not at every step of a drag. */
-    private static void putLater(String key, int v) {
-        try {
-            MOD.settings().putInt(key, v);
-            if (flush != null) flush.cancel(false);
-            flush = TIMER.schedule(() -> drf.EO().asyncExec(() -> {
-                try {
-                    MOD.settings().flush();
-                } catch (Throwable t) {
-                    log("saving the settings failed", t);
-                }
-            }), 500, TimeUnit.MILLISECONDS);
         } catch (Throwable t) {
             log("saving " + key + " failed", t);
         }
@@ -207,7 +185,7 @@ public final class MetronomeSound {
     private static final ThreadLocal<String> ROW = new ThreadLocal<>();
 
     /** Our section's rows after the sound's own, in the order MetronomeSettings declares them. */
-    private static final String[] OUR_ROWS = {ZONE_LABEL, HZ_LABEL, MS_LABEL};
+    private static final String[] OUR_ROWS = {ZONE_LABEL, PING_LABEL};
     /** Which of them comes next; -1 outside our section. */
     private static int nextRow = -1;
 
@@ -221,7 +199,7 @@ public final class MetronomeSound {
         ROW.set(nextRow > 0 ? label : null);
     }
 
-    /** Our row is built: the pad's placeholder is replaced, with Bitwig's own row helper, and only the chosen sound's rows are shown. */
+    /** Our row is built: the placeholder is replaced by the pad, with Bitwig's own row helper, and only the chosen sound's rows are shown. */
     @Hook(target = cJw.class, method = "BBg(Ljava/lang/String;LdwF;)LdwF;", at = At.WRAP_RETURN, id = "settings-row-pad")
     public static dwF rowPad(@Return dwF row) {
         String label = ROW.get();
@@ -229,7 +207,7 @@ public final class MetronomeSound {
         if (label == null) return row;
         dwF shown = row;
         try {
-            if (label.equals(ZONE_LABEL)) shown = cJw.Gef(cJw.unz(label), Pad.boxed());
+            shown = cJw.Gef(cJw.unz(label), Pad.boxed(label.equals(ZONE_LABEL) ? new Pad.Range() : new Pad.Ping()));
         } catch (Throwable t) {
             log("Settings: the pad failed", t);
         }
@@ -242,7 +220,7 @@ public final class MetronomeSound {
     private static final Map<String, WeakReference<dwF>> ROWS = new HashMap<>();
 
     private static int soundOf(String label) {
-        return ZONE_LABEL.equals(label) ? 1 : HZ_LABEL.equals(label) || MS_LABEL.equals(label) ? 2 : 0;
+        return ZONE_LABEL.equals(label) ? 1 : 2;
     }
 
     /** Shows only the chosen sound's rows. */
@@ -417,7 +395,7 @@ public final class MetronomeSound {
             } else if (sound == 2) {
                 sgf bank = (sgf) devices.get(0);
                 if (first) for (int band = 3; band <= 6; band++) set(bank, "GAIN" + band, 0);
-                Ring.Bands t = Ring.tune(ringHz(), ringMs());
+                Ring.Bands t = Ring.tune(ping().hz(), ping().ms());
                 double all = Math.max(-24, Math.min(24, Math.max(t.db1(), t.hz2() == 0 ? -99 : t.db2()) - 12));
                 set(bank, "GAIN", 0.5 + all / 48);          // -24 to +24 dB
                 band(bank, 1, t.hz1(), t.q1(), t.db1() - all);

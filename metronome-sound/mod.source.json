@@ -3,7 +3,7 @@
   "mod": {
     "id": "metronome-sound",
     "name": "Transport: Metronome Sound",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "BADWOR7H",
     "description": "Choose the metronome's sound in Settings: Bitwig's click filtered to the range you draw, or a tuned ping with its own pitch and length. Runs through a hidden FX chain that adds no latency and isn't saved in projects.",
     "area": "Transport",
