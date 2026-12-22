@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "toggle-clip-looping",
+    "name": "Commands: Toggle Clip Looping",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Adds a Toggle Clip Looping action you can give a keyboard shortcut: it turns Looping on or off for the selected clips, in the arranger and the clip launcher, like the Looping switch in the Inspector.",
+    "area": "Commands",
+    "documentation": "readme",
+    "tags": ["clip", "loop", "shortcut", "arranger", "clip launcher"]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    { "id": "action-menu-composition-framework", "min_version": "0.8.0-dev.1" },
+    { "id": "notifications-framework", "min_version": "0.3.0-dev.1" }
+  ],
+  "resources": {
+    "readme": { "kind": "file", "path": "README.md", "media_type": "text/markdown" },
+    "loop_icon": { "kind": "bitwig", "path": "icons/loop.svg" }
+  },
+  "registrations": [
+    { "id": "actions", "consumer": "action-menu-composition-framework", "descriptor": "actions.properties", "jar": "helper.jar" }
+  ]
+}
