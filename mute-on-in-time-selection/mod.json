@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "mute-on-in-time-selection",
+    "name": "Automation: Mute On in Time Selection",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "One shortcut mutes the arranger's time selection with automation: on every selected track, Mute is on exactly from the selection's start to its end and unchanged everywhere else.",
+    "area": "Automation",
+    "documentation": "readme",
+    "tags": [
+      "automation",
+      "mute",
+      "time selection",
+      "arranger",
+      "shortcut"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [],
+  "opens": [
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "mute_icon": {
+      "kind": "bitwig",
+      "path": "icons/mute.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}
