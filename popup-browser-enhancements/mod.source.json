@@ -1,0 +1,45 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "popup-browser-enhancements",
+    "name": "Browser: Pop-up Browser Enhancements",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view.",
+    "area": "Browser",
+    "documentation": "readme",
+    "tags": [
+      "browser",
+      "pop-up browser",
+      "layout",
+      "back",
+      "search"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.11"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

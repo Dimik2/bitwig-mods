@@ -1,0 +1,2016 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "popup-browser-enhancements",
+    "name": "Browser: Pop-up Browser Enhancements",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view.",
+    "area": "Browser",
+    "documentation": "readme",
+    "tags": [
+      "browser",
+      "pop-up browser",
+      "layout",
+      "back",
+      "search"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.popupbrowser.PopupBrowser"
+  },
+  "targets": {
+    "cFX.beI": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/bMt;LJy;LaYN;LJy;Ljava/lang/Runnable;Ljava/lang/Runnable;Z)V"
+    },
+    "dXi.beI": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/base/geom/mLC;LdwF;LdwF;)LdXi;"
+    },
+    "dXL.Gef": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "Gef",
+      "descriptor": "(I[LdwF;)LdXL;"
+    },
+    "cFX.beI-2": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V"
+    },
+    "cFX.GwM": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "GwM",
+      "descriptor": "(Z)V"
+    },
+    "cFX.Gef": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "Gef",
+      "descriptor": "(LHLP;)V"
+    },
+    "cFX.a_": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "a_",
+      "descriptor": "(LHLP;)V"
+    },
+    "eeb.Gef": {
+      "kind": "method",
+      "owner": "eeb",
+      "name": "Gef",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "dXL.beI": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "beI",
+      "descriptor": "(LdwF;F)V"
+    },
+    "Jy.scr": {
+      "kind": "method",
+      "owner": "Jy",
+      "name": "scr",
+      "descriptor": "(Z)V"
+    },
+    "Jy.beI": {
+      "kind": "method",
+      "owner": "Jy",
+      "name": "beI",
+      "descriptor": "(LWV;)V"
+    },
+    "dqz.beI": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(Leqz;)V"
+    },
+    "Jy.ppC": {
+      "kind": "method",
+      "owner": "Jy",
+      "name": "ppC",
+      "descriptor": "()V"
+    },
+    "cFX.iy_": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "iy_",
+      "descriptor": "()V"
+    },
+    "cDH.BBg": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "BBg",
+      "descriptor": "(LJy;)LdwF;"
+    },
+    "dYq.IvP": {
+      "kind": "method",
+      "owner": "dYq",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "cFX.unz": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "unz",
+      "descriptor": "(LJy;)LdwF;"
+    },
+    "dXL.BBg": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "BBg",
+      "descriptor": "(I)LdXL;"
+    },
+    "cFX.sCA": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "sCA",
+      "descriptor": "(LJy;)LdwF;"
+    },
+    "dXL.sCA": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "sCA",
+      "descriptor": "(J)LdZl;"
+    },
+    "dZP.beI": {
+      "kind": "method",
+      "owner": "dZP",
+      "name": "beI",
+      "descriptor": "(LdwF;LdwF;LdwF;)LdZP;"
+    },
+    "dXL.IvP": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "cFX.iMb": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "iMb",
+      "descriptor": "(Ljava/lang/Object;)LdwF;"
+    },
+    "cHg.beI": {
+      "kind": "method",
+      "owner": "cHg",
+      "name": "beI",
+      "descriptor": "(LWV;IZZ)LcHg;"
+    },
+    "cEG.beI": {
+      "kind": "method",
+      "owner": "cEG",
+      "name": "beI",
+      "descriptor": "(LwQ;LdXL;)V"
+    },
+    "cEG.beI-2": {
+      "kind": "method",
+      "owner": "cEG",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V"
+    },
+    "cDy.dNa": {
+      "kind": "method",
+      "owner": "cDy",
+      "name": "dNa",
+      "descriptor": "()V"
+    },
+    "eeb.Gef-2": {
+      "kind": "method",
+      "owner": "eeb",
+      "name": "Gef",
+      "descriptor": "(LHLP;)V"
+    },
+    "dVg.Gef": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;)V"
+    },
+    "dVg.beI": {
+      "kind": "method",
+      "owner": "dVg",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/PPR;I)V"
+    },
+    "ehJ.beI": {
+      "kind": "method",
+      "owner": "ehJ",
+      "name": "beI",
+      "descriptor": "(IIII)LehJ;"
+    },
+    "dXO.IvP": {
+      "kind": "method",
+      "owner": "dXO",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "cDH.BBg-2": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "BBg",
+      "descriptor": "(Lud;)V"
+    },
+    "cFX.ocs": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "ocs",
+      "descriptor": "()LcDe;"
+    },
+    "cFU.beI": {
+      "kind": "method",
+      "owner": "cFU",
+      "name": "beI",
+      "descriptor": "(LwV;LaYN;)LcFU;"
+    },
+    "cDe.beI": {
+      "kind": "method",
+      "owner": "cDe",
+      "name": "beI",
+      "descriptor": "(LwV;)V"
+    },
+    "cHd.beI": {
+      "kind": "method",
+      "owner": "cHd",
+      "name": "beI",
+      "descriptor": "(LJy;ILjava/util/function/Consumer;ZLcom/bitwig/base/geom/mLC;)LcHd;"
+    },
+    "cDe.beI-2": {
+      "kind": "method",
+      "owner": "cDe",
+      "name": "beI",
+      "descriptor": "(LcHd;LdBC;)LdwF;"
+    },
+    "dXL.beI-2": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "beI",
+      "descriptor": "(I[LdwF;)LdXL;"
+    },
+    "cFX.dvk": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "dvk",
+      "descriptor": "(Z)LdwF;"
+    },
+    "doV.beI": {
+      "kind": "method",
+      "owner": "doV",
+      "name": "beI",
+      "descriptor": "(LdwF;IIII)LdoV;"
+    },
+    "cFX.BBg": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "BBg",
+      "descriptor": "(Ljava/lang/String;)LdAc;"
+    },
+    "doV.sCA": {
+      "kind": "method",
+      "owner": "doV",
+      "name": "sCA",
+      "descriptor": "(LdwF;I)LdoV;"
+    },
+    "cFX.Gef-2": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "Gef",
+      "descriptor": "(LKm;)LdXL;"
+    },
+    "cFJ.beI": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LKm;LJy;LAut;Z)LdXL;"
+    },
+    "dXL.unz": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "unz",
+      "descriptor": "(I)LdXL;"
+    },
+    "cFJ.beI-2": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(Z[LdwF;)LdXL;"
+    },
+    "dXx.sCA": {
+      "kind": "method",
+      "owner": "dXx",
+      "name": "sCA",
+      "descriptor": "(I)LdXx;"
+    },
+    "cFJ.beI-3": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/Object;Z)LdwF;"
+    },
+    "cFJ.beI-4": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LdwF;LdwF;Z)LdwF;"
+    },
+    "dqJ.beI": {
+      "kind": "method",
+      "owner": "dqJ",
+      "name": "beI",
+      "descriptor": "(LdwF;ZZ)LdqJ;"
+    },
+    "cFJ.beI-5": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;)LdwF;"
+    },
+    "dXL.ocs": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "ocs",
+      "descriptor": "()LdZl;"
+    },
+    "cFJ.beI-6": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LJy;LFQ;)LdwF;"
+    },
+    "cFJ.beI-7": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LwZ;Z)LdwF;"
+    },
+    "dBC.gNZ": {
+      "kind": "method",
+      "owner": "dBC",
+      "name": "gNZ",
+      "descriptor": "(Ljava/lang/String;)LdBC;"
+    },
+    "dBC.a_": {
+      "kind": "method",
+      "owner": "dBC",
+      "name": "a_",
+      "descriptor": "(LHLP;)V"
+    },
+    "cDH.beI": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "beI",
+      "descriptor": "(LdMt;Leqw;)V"
+    },
+    "dMt.beI": {
+      "kind": "method",
+      "owner": "dMt",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)LdMt;"
+    },
+    "dtV.Gef": {
+      "kind": "method",
+      "owner": "dtV",
+      "name": "Gef",
+      "descriptor": "(LdtS;Ldwe;LdwF;)V"
+    },
+    "dtX.beI": {
+      "kind": "method",
+      "owner": "dtX",
+      "name": "beI",
+      "descriptor": "(LdLk;)V"
+    },
+    "dtX.beI-2": {
+      "kind": "method",
+      "owner": "dtX",
+      "name": "beI",
+      "descriptor": "(LdLg;)V"
+    },
+    "dtV.iK_": {
+      "kind": "method",
+      "owner": "dtV",
+      "name": "iK_",
+      "descriptor": "()V"
+    },
+    "dtV.sCA": {
+      "kind": "method",
+      "owner": "dtV",
+      "name": "sCA",
+      "descriptor": "(JJJJ)V"
+    },
+    "dYU.sCA": {
+      "kind": "method",
+      "owner": "dYU",
+      "name": "sCA",
+      "descriptor": "(LdYP;)V"
+    },
+    "dtV.UnB": {
+      "kind": "method",
+      "owner": "dtV",
+      "name": "UnB",
+      "descriptor": "()V"
+    },
+    "dYU.sCA-2": {
+      "kind": "method",
+      "owner": "dYU",
+      "name": "sCA",
+      "descriptor": "(LdZS;)V"
+    },
+    "dYV.beI": {
+      "kind": "method",
+      "owner": "dYV",
+      "name": "beI",
+      "descriptor": "(LdLf;)V"
+    },
+    "dYV.beI-2": {
+      "kind": "method",
+      "owner": "dYV",
+      "name": "beI",
+      "descriptor": "(LdLg;)V"
+    },
+    "aYO": {
+      "kind": "class",
+      "class": "aYO"
+    },
+    "dYV": {
+      "kind": "class",
+      "class": "dYV"
+    },
+    "dtX": {
+      "kind": "class",
+      "class": "dtX"
+    },
+    "Jy.qGB": {
+      "kind": "field",
+      "owner": "Jy",
+      "name": "qGB",
+      "descriptor": "LJy;"
+    },
+    "aYO.beI": {
+      "kind": "field",
+      "owner": "aYO",
+      "name": "beI",
+      "descriptor": "LaYN;"
+    },
+    "cDH.byf": {
+      "kind": "field",
+      "owner": "cDH",
+      "name": "byf",
+      "descriptor": "LcDe;"
+    },
+    "cFQ.BBg": {
+      "kind": "field",
+      "owner": "cFQ",
+      "name": "BBg",
+      "descriptor": "LaYN;"
+    },
+    "cFQ.unz": {
+      "kind": "field",
+      "owner": "cFQ",
+      "name": "unz",
+      "descriptor": "LcFX;"
+    },
+    "dYV.BBg": {
+      "kind": "field",
+      "owner": "dYV",
+      "name": "BBg",
+      "descriptor": "LdZS;"
+    },
+    "dYV.MgQ": {
+      "kind": "field",
+      "owner": "dYV",
+      "name": "MgQ",
+      "descriptor": "LdYP;"
+    },
+    "dYV.sCA": {
+      "kind": "field",
+      "owner": "dYV",
+      "name": "sCA",
+      "descriptor": "LdYU;"
+    },
+    "dtV.BBg": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "BBg",
+      "descriptor": "Lcom/bitwig/base/geom/uXa;"
+    },
+    "dtV.Heb": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "Heb",
+      "descriptor": "J"
+    },
+    "dtV.PJ3": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "PJ3",
+      "descriptor": "J"
+    },
+    "dtV.gNZ": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "gNZ",
+      "descriptor": "Z"
+    },
+    "dtV.iMb": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "iMb",
+      "descriptor": "J"
+    },
+    "dtV.jTs": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "jTs",
+      "descriptor": "LdYU;"
+    },
+    "dtV.sCA-2": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "sCA",
+      "descriptor": "LdtS;"
+    },
+    "dtV.scr": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "scr",
+      "descriptor": "Z"
+    },
+    "dtV.wGt": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "wGt",
+      "descriptor": "J"
+    },
+    "dtV.ymo": {
+      "kind": "field",
+      "owner": "dtV",
+      "name": "ymo",
+      "descriptor": "Z"
+    },
+    "dtX.beI-3": {
+      "kind": "field",
+      "owner": "dtX",
+      "name": "beI",
+      "descriptor": "LdtV;"
+    },
+    "cDH.beI-2": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "beI",
+      "descriptor": "(LJy;)LJW;"
+    },
+    "cDH.sCA": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "sCA",
+      "descriptor": "(LJy;)LdwF;"
+    },
+    "cDH.sSO": {
+      "kind": "method",
+      "owner": "cDH",
+      "name": "sSO",
+      "descriptor": "()LlIU;"
+    },
+    "cFJ.beI-8": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "()Lekg;"
+    },
+    "cFJ.beI-9": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LJy;LKm;)LdwF;"
+    },
+    "cFJ.beI-10": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LKm;Lcom/bitwig/flt/library/metadata/master/JHy;LAut;Z)LdwF;"
+    },
+    "cFX.beI-3": {
+      "kind": "method",
+      "owner": "cFX",
+      "name": "beI",
+      "descriptor": "(LWe;)V"
+    },
+    "dAI.qGB": {
+      "kind": "method",
+      "owner": "dAI",
+      "name": "qGB",
+      "descriptor": "()LdwF;"
+    },
+    "dXi.init": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dXi.Gef": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "Gef",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    },
+    "dXi.iK_": {
+      "kind": "method",
+      "owner": "dXi",
+      "name": "iK_",
+      "descriptor": "()V"
+    },
+    "dXk.init": {
+      "kind": "method",
+      "owner": "dXk",
+      "name": "<init>",
+      "descriptor": "(LdXi;)V"
+    },
+    "dXm.EVg": {
+      "kind": "method",
+      "owner": "dXm",
+      "name": "EVg",
+      "descriptor": "()V"
+    },
+    "dXm.YfP": {
+      "kind": "method",
+      "owner": "dXm",
+      "name": "YfP",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "keep-info-aside",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXi.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepInfoAside",
+        "descriptor": "(Lcom/bitwig/base/geom/mLC;LdwF;LdwF;)LdXi;",
+        "args": []
+      }
+    },
+    {
+      "id": "info-under-filters",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "infoUnderFilters",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "keep-search-field",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 10
+      },
+      "bridge": {
+        "method": "keepSearchField",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "keep-search-line",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 10
+      },
+      "bridge": {
+        "method": "keepSearchLine",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "collapsed-height",
+      "target": "cFX.GwM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cFX.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "collapsedHeight",
+        "descriptor": "(LcFX;LHLP;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "collapsed-width",
+      "target": "cFX.GwM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cFX.a_",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "collapsedWidth",
+        "descriptor": "(LcFX;LHLP;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "collapsed-buttons",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "collapsedButtons",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "search-text-changed",
+      "target": "eeb.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "searchTextChanged",
+        "descriptor": "(Leeb;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "back-button",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "backButton",
+        "descriptor": "(LdXL;LdwF;F)V",
+        "args": []
+      }
+    },
+    {
+      "id": "before-presets",
+      "target": "Jy.scr",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "beforePresets",
+        "descriptor": "(LJy;Z)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "before-source",
+      "target": "Jy.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "beforeSource",
+        "descriptor": "(LJy;LWV;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "mouse-pressed",
+      "target": "dqz.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "mousePressed",
+        "descriptor": "(Leqz;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "filters-changed",
+      "target": "Jy.ppC",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "filtersChanged",
+        "descriptor": "(LJy;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "browser-closed",
+      "target": "cFX.iy_",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "browserClosed",
+        "descriptor": "(LcFX;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "build-starts",
+      "target": "cFX.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "buildStarts",
+        "descriptor": "(LcFX;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "keep-types-aside",
+      "target": "cDH.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYq.IvP",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "keepTypesAside",
+        "descriptor": "(LdYq;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "title-starts",
+      "target": "cFX.unz",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "titleStarts",
+        "descriptor": "(LcFX;LJy;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "icon-row",
+      "target": "cFX.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.BBg",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "iconRow",
+        "descriptor": "(I)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "star-size",
+      "target": "cFX.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cFX.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "starSize",
+        "descriptor": "(LcFX;LJy;)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "title-top-gap",
+      "target": "cFX.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "titleTopGap",
+        "descriptor": "(LdXL;J)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "title-line",
+      "target": "cFX.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dZP.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "titleLine",
+        "descriptor": "(LdwF;LdwF;LdwF;)LdZP;",
+        "args": []
+      }
+    },
+    {
+      "id": "add-title-line",
+      "target": "cFX.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 4
+      },
+      "bridge": {
+        "method": "addTitleLine",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "small-source-icon",
+      "target": "cFX.iMb",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cHg.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "smallSourceIcon",
+        "descriptor": "(LWV;IZZ)LcHg;",
+        "args": []
+      }
+    },
+    {
+      "id": "note-arrow-shown",
+      "target": "cEG.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cEG.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noteArrowShown",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "arrow-space",
+      "target": "cEG.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "arrowSpace",
+        "descriptor": "(LdXL;J)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "no-arrow-space",
+      "target": "cEG.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noArrowSpace",
+        "descriptor": "(LdXL;J)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "star-last",
+      "target": "cDy.dNa",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "owner": "java/util/stream/Stream",
+        "name": "toList",
+        "descriptor": "()Ljava/util/List;",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "starLast",
+        "descriptor": "(Ljava/util/stream/Stream;)Ljava/util/List;",
+        "args": []
+      }
+    },
+    {
+      "id": "dot-spacing",
+      "target": "cDy.dNa",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.BBg",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "dotSpacing",
+        "descriptor": "(I)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "show-all-collections",
+      "target": "cDy.dNa",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "owner": "java/util/List",
+        "name": "size",
+        "descriptor": "()I",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "showAllCollections",
+        "descriptor": "(Ljava/util/List;)I",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-results",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "results",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "round-filter-list",
+      "target": "cDH.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "roundFilterList",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-search-height",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eeb.Gef-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "searchHeight",
+        "descriptor": "(Leeb;LHLP;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "fade-behind-buttons",
+      "target": "dVg.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dVg.beI",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "bottomFade",
+        "descriptor": "(LdVg;Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/PPR;I)V",
+        "args": []
+      }
+    },
+    {
+      "id": "results-space",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "ehJ.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "resultsSpace",
+        "descriptor": "(IIII)LehJ;",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-filters",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXi.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "filtersAboveResults",
+        "descriptor": "(Lcom/bitwig/base/geom/mLC;LdwF;LdwF;)LdXi;",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-top",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXO.IvP",
+        "occurrence": 3
+      },
+      "bridge": {
+        "method": "addTop",
+        "descriptor": "(LdXO;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-info-size",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "infoSize",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-filters-size",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 5
+      },
+      "bridge": {
+        "method": "filtersSize",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-filters-shown",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 7
+      },
+      "bridge": {
+        "method": "filtersShown",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "note-overview",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFX.beI-2",
+        "occurrence": 4
+      },
+      "bridge": {
+        "method": "noteOverview",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "filter-clicked",
+      "target": "cDH.BBg-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "filterClicked",
+        "descriptor": "(LcDH;Lud;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "sources-strip",
+      "target": "cFX.ocs",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFU.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sourcesStrip",
+        "descriptor": "(LwV;LaYN;)LcFU;",
+        "args": []
+      }
+    },
+    {
+      "id": "sources-direction",
+      "target": "cDe.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cHd.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sourcesDirection",
+        "descriptor": "(LJy;ILjava/util/function/Consumer;ZLcom/bitwig/base/geom/mLC;)LcHd;",
+        "args": []
+      }
+    },
+    {
+      "id": "sources-parts",
+      "target": "cDe.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cDe.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sourcesParts",
+        "descriptor": "(LcDe;LcHd;LdBC;)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "sources-place",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.beI-2",
+        "occurrence": 3
+      },
+      "bridge": {
+        "method": "sourcesPlace",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-buttons",
+      "target": "cFX.dvk",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "buttons",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "last-line-space",
+      "target": "cFX.dvk",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "lastLineSpace",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "hint-space",
+      "target": "cFX.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "hintSpace",
+        "descriptor": "(LdwF;I)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "pane-starts",
+      "target": "cFX.Gef-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "paneStarts",
+        "descriptor": "(LcFX;LKm;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "stacked-presets-button",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "headerEnd",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-view",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 3
+      },
+      "bridge": {
+        "method": "detailsView",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "header-space",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "headerSpace",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "presets-space",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "presetsSpace",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "details-space",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "detailsSpace",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-no-presets-line",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "presetsLine",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "player-at-bottom",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "playerAtBottom",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-no-preview-line",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "previewLine",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "no-gap-above-preview",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "gapAbovePreview",
+        "descriptor": "(LdXL;J)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "no-gap-below-preview",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "gapBelowPreview",
+        "descriptor": "(LdXL;J)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "stacked-details",
+      "target": "cFX.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFJ.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details",
+        "descriptor": "(LKm;LJy;LAut;Z)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "details-columns",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "detailsColumns",
+        "descriptor": "(I)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "table-direction",
+      "target": "cFJ.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXx.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "tableDirection",
+        "descriptor": "(I)LdXx;",
+        "args": []
+      }
+    },
+    {
+      "id": "table-line",
+      "target": "cFJ.beI-3",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFJ.beI-4",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "tableLine",
+        "descriptor": "(LdwF;LdwF;Z)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "table-label",
+      "target": "cFJ.beI-4",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dqJ.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "tableLabel",
+        "descriptor": "(LdwF;ZZ)LdqJ;",
+        "args": []
+      }
+    },
+    {
+      "id": "label-space",
+      "target": "cFJ.beI-5",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "doV.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "labelSpace",
+        "descriptor": "(LdwF;IIII)LdoV;",
+        "args": []
+      }
+    },
+    {
+      "id": "details-end",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.ocs",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "detailsEnd",
+        "descriptor": "(LdXL;)LdZl;",
+        "args": []
+      }
+    },
+    {
+      "id": "details-1",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details1",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-2",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details2",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-3",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details3",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-4",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details4",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-5",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details5",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "package-line",
+      "target": "cFJ.beI-6",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "packageLine",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "location-line",
+      "target": "cFJ.beI-6",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "locationLine",
+        "descriptor": "(I[LdwF;)LdXL;",
+        "args": []
+      }
+    },
+    {
+      "id": "folder-parts",
+      "target": "cFJ.beI-6",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cFJ.beI-7",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "folderParts",
+        "descriptor": "(LwZ;Z)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "folder-text",
+      "target": "cFJ.beI-7",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dBC.gNZ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "folderText",
+        "descriptor": "(Ljava/lang/String;)LdBC;",
+        "args": []
+      }
+    },
+    {
+      "id": "folder-parts-added",
+      "target": "cFJ.beI-6",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYq.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "folderPartsAdded",
+        "descriptor": "(LdYq;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "folder-width",
+      "target": "cFJ.beI-7",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dBC.a_",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "folderWidth",
+        "descriptor": "(LdBC;LHLP;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "details-6",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "details6",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "menu-starts",
+      "target": "cDH.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "menuStarts",
+        "descriptor": "(LcDH;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "menu-layouts",
+      "target": "cDH.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dMt.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "menuLayouts",
+        "descriptor": "(LdMt;Ljava/lang/String;Ljava/lang/String;)LdMt;",
+        "args": []
+      }
+    },
+    {
+      "id": "place-popup",
+      "target": "dtV.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "place",
+        "descriptor": "(LdtV;LdtS;Ldwe;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "popup-dragged",
+      "target": "dtX.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "popupDragged",
+        "descriptor": "(LdtX;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "popup-dropped",
+      "target": "dtX.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "popupDropped",
+        "descriptor": "(LdtX;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "popup-layout",
+      "target": "dtV.iK_",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "popupLayout",
+        "descriptor": "(LdtV;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "resize-left-right",
+      "target": "dtV.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYU.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "leftAndRight",
+        "descriptor": "(LdYU;LdYP;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "resize-top",
+      "target": "dtV.UnB",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYU.sCA-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "topAndBottom",
+        "descriptor": "(LdYU;LdZS;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "resize-bottom",
+      "target": "dtV.UnB",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYU.sCA-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "bottomAndTop",
+        "descriptor": "(LdYU;LdZS;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "resize-starts",
+      "target": "dYV.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "resizeStarts",
+        "descriptor": "(LdYV;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "resize-ends",
+      "target": "dYV.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "resizeEnds",
+        "descriptor": "(LdYV;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "Jy.qGB",
+    "aYO",
+    "aYO.beI",
+    "cDH.beI-2",
+    "cDH.byf",
+    "cDH.sCA",
+    "cDH.sSO",
+    "cDe.beI-2",
+    "cFJ.beI-10",
+    "cFJ.beI-3",
+    "cFJ.beI-4",
+    "cFJ.beI-6",
+    "cFJ.beI-7",
+    "cFJ.beI-8",
+    "cFJ.beI-9",
+    "cFQ.BBg",
+    "cFQ.unz",
+    "cFX.beI-3",
+    "dAI.qGB",
+    "dVg.beI",
+    "dXi.Gef",
+    "dXi.iK_",
+    "dXi.init",
+    "dXk.init",
+    "dXm.EVg",
+    "dXm.YfP",
+    "dYV",
+    "dYV.BBg",
+    "dYV.MgQ",
+    "dYV.sCA",
+    "dtV.BBg",
+    "dtV.Heb",
+    "dtV.PJ3",
+    "dtV.gNZ",
+    "dtV.iMb",
+    "dtV.jTs",
+    "dtV.sCA-2",
+    "dtV.scr",
+    "dtV.wGt",
+    "dtV.ymo",
+    "dtX",
+    "dtX.beI-3"
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.11"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
