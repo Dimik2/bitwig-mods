@@ -4,27 +4,42 @@ New layouts for the pop-up browser, the one that opens when you add a device or 
 
 **Download:** [`popup-browser-enhancements-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/popup-browser-enhancements-0.1.0/popup-browser-enhancements-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/popup-browser-enhancements-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=popup-browser-enhancements&expanded=true)
 
-![Split: title and search at the top, filters at the left, results at the right, info at the bottom](split.png)
-
 ## Layouts
 
 Right-click in the pop-up browser and choose **Pop-up Browser Layout**. The open browser changes right away. You can also choose the layout in **Settings > Mods > Pop-up Browser Enhancements**.
 
 Each layout keeps its own window size, divider positions and collapsed info pane.
 
-**Split** (the default, above): title and search at the top, filters and results side by side, info at the bottom.
+**Split** (the default): title and search at the top, filters and results side by side, info at the bottom.
+
+<details>
+<summary>Screenshot: Split</summary>
+
+![Split: title and search at the top, filters at the left, results at the right, info at the bottom](split.png)
+
+</details>
 
 **Stack**: everything from top to bottom, so names and paths get the full width.
 
+<details>
+<summary>Screenshot: Stack</summary>
+
 ![Stack: search, filters, results and info from top to bottom](stack.png)
+
+</details>
 
 **Sidebar**: filters and info at the left, results at full height at the right.
 
+<details>
+<summary>Screenshot: Sidebar</summary>
+
 ![Sidebar: filters and info at the left, results at the right](sidebar.png)
+
+</details>
 
 **Bitwig's Default**: Bitwig's own layout, for when you only want the improvements below.
 
-The screenshots have **Sources at the Top** switched on. By default the sources are at the left, as in Bitwig.
+The sources are in a row at the top. To have them at the left, as in Bitwig, switch off **Sources at the Top** in the same menu.
 
 ## Also, in every layout
 
@@ -46,7 +61,7 @@ The screenshots have **Sources at the Top** switched on. By default the sources 
 - **Remembers its position**: drag it by its empty area and it opens there next time.
 - **Double-click the empty area** to center it from left to right.
 - **Resizes from every edge and corner** once you've moved it.
-- **Sources at the Top** puts the sources in a row above everything. It's in the same right-click menu and in Settings.
+- **Sources at the Top**: the sources are in a row above everything, so the browser gets their width. You can switch it off.
 
 **Collapsed view**
 
@@ -65,16 +80,26 @@ The screenshots have **Sources at the Top** switched on. By default the sources 
 - **The left pane keeps its share of the width** when you resize the window (Split and Sidebar). Double-click a divider to reset it.
 - **Live Preview, Cancel and OK** stay in the same place in all three layouts.
 
+<details>
+<summary>Screenshot: a sample in Split</summary>
+
 ![A sample in Split, with its full folder path](split-sample.png)
 
+</details>
+
+<details>
+<summary>Screenshot: a sample in Sidebar</summary>
+
 ![The same sample in Sidebar, where the path continues on more lines](sidebar-sample.png)
+
+</details>
 
 ## Settings
 
 **Settings > Mods > Pop-up Browser Enhancements**
 
 - **Layout**: Split, Stack, Sidebar or Bitwig's Default. Used the next time the browser opens.
-- **Sources at the Top**: off by default.
+- **Sources at the Top**: on by default. Off, they are at the left, as in Bitwig.
 - **Customize Fonts (Right-Click Menu)**: adds the title's font, size and capitals and the search text's size to the layout menu. Off by default.
 - **Remember Position (Double-Click Empty Space to Center)**: on by default. Switching it off forgets the place.
 

@@ -17,6 +17,8 @@ javac -proc:none --release 21 -nowarn -encoding UTF-8 -cp $K/compile21.jar:$K/li
 $J -jar $K/bml-modkit.jar finish mout mhooks.json $K/bitwig.jar $K/libs.jar | tail -1
 python3 tools/merge_manifest.py mod.source.json mhooks.json dist/$ID/mod.json
 (cd mout && jar cf ../dist/$ID/helper.jar .)
-cp README.md *.png preferences.properties dist/$ID/
+cp *.png preferences.properties dist/$ID/
+# Patchbay shows the README itself and has no collapsed sections: without their tags there.
+sed -E "/^<\/?details>$/d; /^<summary>.*<\/summary>$/d" README.md | cat -s > dist/$ID/README.md
 (cd dist && zip -q -r $ID-$V.zip $ID && md5sum $ID-$V.zip)
 zip -q -r dist/$ID-source-$V.zip src tools README.md *.png mod.source.json preferences.properties build.sh

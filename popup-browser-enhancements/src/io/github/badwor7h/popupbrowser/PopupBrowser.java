@@ -1162,7 +1162,7 @@ public final class PopupBrowser {
     }
 
     static boolean sourcesOnTop() {
-        return setting("sources_on_top", 0) == 1;
+        return setting("sources_on_top", 1) == 1;
     }
 
     static void saveSourcesOnTop(boolean top) {
