@@ -6,12 +6,16 @@ import bitwig.obf.aYO; // the rules that place the pop-up browser
 import bitwig.obf.cCs; // a sound's length and tempo
 import bitwig.obf.cDe; // a browser's strip with the sources
 import bitwig.obf.cDH; // the base of both browsers
+import bitwig.obf.dEm; // a list of results
+import bitwig.obf.cCX; // the play and stop icon over a sound's row
+import bitwig.obf.cDk; // what kinds of files there are
 import bitwig.obf.cDy; // the star and collection dots of one browser result
 import bitwig.obf.cEG; // builds the rows of a browser's results
 import bitwig.obf.cFJ; // builds the info pane
 import bitwig.obf.cFQ; // the pop-up browser's window
 import bitwig.obf.cFU; // the pop-up browser's strip with the sources
 import bitwig.obf.cFX; // the pop-up browser
+import bitwig.obf.cGa; // a sound's row, with the play icon over it
 import bitwig.obf.cHd; // the sources in it
 import bitwig.obf.cHg; // a source's icon
 import bitwig.obf.cjx; // a fixed size, in units
@@ -78,6 +82,7 @@ import bitwig.obf.TrK; // a text worked out from another value
 import bitwig.obf.uB1; // a value that can be watched
 import bitwig.obf.ud; // what can be a session's open filter
 import bitwig.obf.We; // a source whose icon can be clicked
+import bitwig.obf.wQ; // what a row shows: a result
 import bitwig.obf.wQ1; // the sizes a widget's content can have
 import bitwig.obf.wV; // a browser session
 import bitwig.obf.WV; // a browser source
@@ -95,6 +100,7 @@ import bml.api.This;
 
 import com.bitwig.base.geom.JDx; // an alignment
 import com.bitwig.base.geom.mLC; // an orientation
+import com.bitwig.base.io.Lpf; // a file
 import com.bitwig.flt.library.metadata.master.JHy; // metadata of a result
 import com.bitwig.flt.library.metadata.master.sgH; // metadata of a file
 import com.bitwig.ramona.core.EO; // a property that can be tied to a value
@@ -726,6 +732,25 @@ public final class PopupBrowser {
 
     // ---------------------------------------------------------------- the rows
 
+    // Both browsers share this code, so rows change in both. The space for the "show presets" arrow is kept free where devices
+    // with and without presets are listed together. Not for sounds, and not for other results without that arrow in the side
+    // browser: long names need the room there.
+
+    /** Whether the row being built on this thread keeps the arrow's space free although its result can't have presets. */
+    private static final ThreadLocal<Boolean> KEEPS_ARROW_SPACE = new ThreadLocal<>();
+
+    @Hook(target = cEG.class, method = ROW_END, at = At.ENTRY, id = "row-starts")
+    public static void rowStarts(@This cEG rows, @Arg(0) wQ result) {
+        boolean keeps = false;
+        try {
+            Lpf file = result.mEL();
+            keeps = History.isOpen(rows.scr) && (file == null || !cDk.beI(file.Gef())); // scr: the browser's session; beI: whether it's a sound
+        } catch (Throwable t) {
+            log("could not tell what a row is for", t);
+        }
+        KEEPS_ARROW_SPACE.set(keeps);
+    }
+
     /** Whether the arrow of the row being built on this thread shows. */
     private static final ThreadLocal<uB1> ARROW_SHOWN = new ThreadLocal<>();
 
@@ -758,10 +783,12 @@ public final class PopupBrowser {
         return row.sCA(gap);
     }
 
-    /** A result that can't have presets ends with a gap of 8: the arrow's space and its gap of 4 instead. */
+    /** A result that can't have presets ends with a gap of 8, or with the arrow's space and its gap of 4. */
     @Hook(target = cEG.class, method = ROW_END, at = At.REPLACE_CALL,
             callOwner = dXL.class, call = "sCA(J)LdZl;", occurrence = 2, id = "no-arrow-space")
     public static dZl noArrowSpace(dXL row, long gap) {
+        Boolean keeps = KEEPS_ARROW_SPACE.get();
+        if (keeps == null || !keeps) return row.sCA(gap);
         row.sCA(ROW_SPACING);
         row.sCA(ARROW);
         return row.sCA(4L);
@@ -778,6 +805,41 @@ public final class PopupBrowser {
         collections.forEach(c -> (c instanceof GS g && g.unz() ? stars : dots).add(c));
         dots.addAll(stars);
         return dots;
+    }
+
+    /** Whether the row being built on this thread gets our play button. */
+    private static final ThreadLocal<Boolean> PLAY_AT_ICON = new ThreadLocal<>();
+
+    /** A sound's row: Bitwig shows the play icon at its right, over the star, collections or a long name. Ours is over the sound's icon. */
+    @Hook(target = cEG.class, method = "beI(LwQ;)LdwF;", at = At.REPLACE_CALL,
+            callOwner = cGa.class, call = "beI(Ljava/lang/Object;Lcom/bitwig/base/io/Lpf;LdwF;LAut;LdEm;)LcGa;", occurrence = 1, id = "play-at-icon")
+    public static cGa playAtIcon(Object result, Lpf file, dwF row, Aut player, dEm results) {
+        boolean hasIcon = result instanceof wQ found && hasIcon(found) && row.KkD() > 0; // KkD(): how many parts
+        PLAY_AT_ICON.set(hasIcon);
+        cGa sound;
+        try {
+            sound = cGa.beI(result, file, row, player, results);
+        } finally {
+            PLAY_AT_ICON.remove();
+        }
+        try {
+            if (hasIcon) PlayButton.place(sound, row.n_(0), results); // n_(0): the first part, the icon
+        } catch (Throwable t) {
+            log("could not place a play button", t);
+        }
+        return sound;
+    }
+
+    /** Whether a result's row starts with an icon: a picture of its own (LYs) or one of Bitwig's (BCC), as a sound's waveform. */
+    private static boolean hasIcon(wQ result) {
+        String bitwigs = result.BCC();
+        return result.LYs() != null || bitwigs != null && !bitwigs.isEmpty();
+    }
+
+    @Hook(target = cGa.class, method = "Gef(Ljava/lang/Object;Lcom/bitwig/base/io/Lpf;LdwF;LAut;LdEm;)V", at = At.REPLACE_CALL,
+            callOwner = cCX.class, call = "IDq()LcCX;", occurrence = 1, id = "own-play-button")
+    public static cCX ownPlayButton() {
+        return Boolean.TRUE.equals(PLAY_AT_ICON.get()) ? PlayButton.create() : cCX.IDq();
     }
 
     /** The gap between two collections of a result, the star included, in units. Bitwig's is 0. */

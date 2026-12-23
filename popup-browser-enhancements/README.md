@@ -1,8 +1,8 @@
 # Browser: Pop-up Browser Enhancements
 
-New layouts for the pop-up browser, the one that opens when you add a device or replace a sample. They use the space Bitwig's layout leaves empty, so you see more results and more filters at once. There's also a long list of smaller improvements, most of which work with Bitwig's own layout too.
+New layouts for the pop-up browser, the one that opens when you add a device or replace a sample. They use the space Bitwig's layout leaves empty, so you see more results and more filters at once. There's also a long list of smaller improvements, most of which work with Bitwig's own layout too. The ones for stars, collections and the play button apply to the side browser as well.
 
-**Download:** [`popup-browser-enhancements-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/popup-browser-enhancements-0.1.0/popup-browser-enhancements-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/popup-browser-enhancements-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=popup-browser-enhancements&expanded=true)
+**Download:** [`popup-browser-enhancements-0.1.2.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/popup-browser-enhancements-0.1.2/popup-browser-enhancements-0.1.2.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/popup-browser-enhancements-0.1.2) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=popup-browser-enhancements&expanded=true)
 
 ## Layouts
 
@@ -50,11 +50,12 @@ The sources are in a row at the top. To have them at the left, as in Bitwig, swi
 - **Full folder paths** in the info pane: long folder names continue on the next line instead of being cut off.
 - **Switching layouts** in the open browser keeps your filters, search and Back steps.
 
-**Rows** (in the side browser too)
+**Results**, in the side browser too
 
-- **Stars line up**, whether or not a result has presets.
+- **Stars line up**, whether or not a device has presets.
 - **Every collection shows**, where Bitwig shows a single "many collections" icon for more than four.
 - Collection dots sit to the left of the star, evenly spaced.
+- **Play and stop take the place of a sample's icon**, so they don't cover its name, star or collections. You can still drag a sample by its icon.
 
 **Window**
 
@@ -110,7 +111,7 @@ The sources are in a row at the top. To have them at the left, as in Bitwig, swi
 
 ## Changelog
 
-- **0.1.0**: first release.
+- **0.1.2**: first release.
 
 ## Release
 

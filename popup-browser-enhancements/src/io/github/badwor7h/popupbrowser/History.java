@@ -68,6 +68,11 @@ final class History {
         return history.button;
     }
 
+    /** Whether a session is that of an open pop-up browser. */
+    static boolean isOpen(Object session) {
+        return OPEN.containsKey(session);
+    }
+
     /** The pop-up browser is closed. */
     static void end(cFX browser) {
         OPEN.values().removeIf(h -> h.browser == browser);

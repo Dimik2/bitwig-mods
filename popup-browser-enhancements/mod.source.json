@@ -3,9 +3,9 @@
   "mod": {
     "id": "popup-browser-enhancements",
     "name": "Browser: Pop-up Browser Enhancements",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "author": "BADWOR7H",
-    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view.",
+    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view. Stars and collections line up in the side browser too.",
     "area": "Browser",
     "documentation": "readme",
     "tags": [

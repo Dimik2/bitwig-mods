@@ -3,9 +3,9 @@
   "mod": {
     "id": "popup-browser-enhancements",
     "name": "Browser: Pop-up Browser Enhancements",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "author": "BADWOR7H",
-    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view.",
+    "description": "Three new layouts for the pop-up browser that use its empty space, or keep Bitwig's own. With a Back button, stars that line up, full folder paths, a remembered size and position, and search in the collapsed view. Stars and collections line up in the side browser too.",
     "area": "Browser",
     "documentation": "readme",
     "tags": [
@@ -187,6 +187,30 @@
       "owner": "cDy",
       "name": "dNa",
       "descriptor": "()V"
+    },
+    "cEG.beI-3": {
+      "kind": "method",
+      "owner": "cEG",
+      "name": "beI",
+      "descriptor": "(LwQ;)LdwF;"
+    },
+    "cGa.beI": {
+      "kind": "method",
+      "owner": "cGa",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/Object;Lcom/bitwig/base/io/Lpf;LdwF;LAut;LdEm;)LcGa;"
+    },
+    "cGa.Gef": {
+      "kind": "method",
+      "owner": "cGa",
+      "name": "Gef",
+      "descriptor": "(Ljava/lang/Object;Lcom/bitwig/base/io/Lpf;LdwF;LAut;LdEm;)V"
+    },
+    "cCX.IDq": {
+      "kind": "method",
+      "owner": "cCX",
+      "name": "IDq",
+      "descriptor": "()LcCX;"
     },
     "eeb.Gef-2": {
       "kind": "method",
@@ -482,6 +506,30 @@
       "name": "unz",
       "descriptor": "LcFX;"
     },
+    "cGM.scr": {
+      "kind": "field",
+      "owner": "cGM",
+      "name": "scr",
+      "descriptor": "LwV;"
+    },
+    "cGa.Anf": {
+      "kind": "field",
+      "owner": "cGa",
+      "name": "Anf",
+      "descriptor": "LdoV;"
+    },
+    "cGa.unz": {
+      "kind": "field",
+      "owner": "cGa",
+      "name": "unz",
+      "descriptor": "LcCX;"
+    },
+    "dEm.Bqk": {
+      "kind": "field",
+      "owner": "dEm",
+      "name": "Bqk",
+      "descriptor": "LdVX;"
+    },
     "dYV.BBg": {
       "kind": "field",
       "owner": "dYV",
@@ -565,6 +613,18 @@
       "owner": "dtX",
       "name": "beI",
       "descriptor": "LdtV;"
+    },
+    "cCX.init": {
+      "kind": "method",
+      "owner": "cCX",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "cCX.Gef": {
+      "kind": "method",
+      "owner": "cCX",
+      "name": "Gef",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
     },
     "cDH.beI-2": {
       "kind": "method",
@@ -977,6 +1037,19 @@
       }
     },
     {
+      "id": "row-starts",
+      "target": "cEG.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rowStarts",
+        "descriptor": "(LcEG;LwQ;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
       "id": "note-arrow-shown",
       "target": "cEG.beI",
       "transform": "REPLACE_INVOKE",
@@ -1035,6 +1108,36 @@
       "bridge": {
         "method": "starLast",
         "descriptor": "(Ljava/util/stream/Stream;)Ljava/util/List;",
+        "args": []
+      }
+    },
+    {
+      "id": "play-at-icon",
+      "target": "cEG.beI-3",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cGa.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "playAtIcon",
+        "descriptor": "(Ljava/lang/Object;Lcom/bitwig/base/io/Lpf;LdwF;LAut;LdEm;)LcGa;",
+        "args": []
+      }
+    },
+    {
+      "id": "own-play-button",
+      "target": "cGa.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cCX.IDq",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "ownPlayButton",
+        "descriptor": "()LcCX;",
         "args": []
       }
     },
@@ -1952,6 +2055,8 @@
     "Jy.qGB",
     "aYO",
     "aYO.beI",
+    "cCX.Gef",
+    "cCX.init",
     "cDH.beI-2",
     "cDH.byf",
     "cDH.sCA",
@@ -1967,7 +2072,11 @@
     "cFQ.BBg",
     "cFQ.unz",
     "cFX.beI-3",
+    "cGM.scr",
+    "cGa.Anf",
+    "cGa.unz",
     "dAI.qGB",
+    "dEm.Bqk",
     "dVg.beI",
     "dXi.Gef",
     "dXi.iK_",
