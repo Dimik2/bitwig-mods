@@ -33,7 +33,7 @@ import java.util.List;
  */
 public final class ExportSections {
     static final Bml.Mod MOD = Bml.mod("export-cue-sections");
-    static final String VERSION = "0.11.4";
+    static final String VERSION = "0.11.5";
 
     private static final ThreadLocal<Request> REQUEST = new ThreadLocal<>();
 
@@ -55,7 +55,8 @@ public final class ExportSections {
     static {
         try {
             java.util.Properties p = System.getProperties();
-            p.put(CUE_TOKENS, Sections.CUE_TOKEN + "," + Sections.CUE_NO_TOKEN);
+            // Filename Patterns writes "[Cue Name]" / "[Cue #]" only when it finds them listed here (0.11.5)
+            p.put(CUE_TOKENS, Sections.CUE_TOKEN + "," + Sections.CUE_NO_TOKEN + "," + Sections.CUE_TAG + "," + Sections.CUE_NO_TAG);
             p.put(STATE_GET, (java.util.function.Supplier<java.util.Map<String, String>>) () -> {
                 SectionPanel sp = panel;
                 return sp == null ? null : sp.state();

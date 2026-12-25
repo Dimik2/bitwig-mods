@@ -101,6 +101,37 @@ public class PatternTest {
             eq(String.valueOf(NamePattern.KNOWN.matcher("[Track Name:upper:_]").matches()), "true");
             eq(NamePattern.trackType("instrument_track"), "Instrument");
         }
+        {
+            java.util.List<String> wav = java.util.List.of(".wav");
+            java.util.regex.Pattern tp = NamePattern.takenPattern("Song __cue__ v1", wav, false);
+            eq(String.valueOf(tp.matcher("Song Verse v1.wav").matches()), "true");
+            eq(String.valueOf(tp.matcher("Song Verse v2.wav").matches()), "false");
+            tp = NamePattern.takenPattern("Bass v1", wav, true);
+            eq(String.valueOf(tp.matcher("Bass v1 - Chorus.wav").matches()), "true");
+            eq(String.valueOf(tp.matcher("Bass v1 (Group FX).WAV").matches()), "true");
+            tp = NamePattern.takenPattern("Bass__fx{ (|)}__ v1", wav, false);
+            eq(String.valueOf(tp.matcher("Bass v1.wav").matches()), "true");
+            eq(String.valueOf(tp.matcher("Bass (Dry) v1.wav").matches()), "true");
+        }
+        {
+            eq(NamePattern.dropStemVersion("Bass ([Stem Version])"), "Bass");
+            eq(NamePattern.dropStemVersion("Bass ([Stem Version]) - Verse"), "Bass - Verse");
+            java.util.Map<String, String> gv = new java.util.HashMap<>(); gv.put("Track Name", "Bass"); gv.put("Cue Name", "Verse");
+            eq(NamePattern.render("[Track Name] ([Group Name]) - [Cue Name]", gv, x -> x), "Bass - Verse");
+            eq(NamePattern.dropStemVersion("Bass - [Stem Version] - Verse"), "Bass - Verse");
+            eq(NamePattern.dropStemVersion("[Stem Version] Bass"), "Bass");
+            eq(NamePattern.dropStemVersion("Bass_[Stem Version]_v1"), "Bass_v1");
+            eq(NamePattern.dropStemVersion("[Cue Name]_[Stem Version]_v1"), "[Cue Name]_v1");
+            java.util.Map<String, String> bv = new java.util.HashMap<>();
+            bv.put("Track Name", "Bass"); bv.put("Cue Name", NamePattern.CUE_TOKEN); bv.put("Stem Version", NamePattern.FX_TOKEN);
+            NamePattern.bracketCues = true; NamePattern.bracketFx = true;
+            eq(NamePattern.render("[Cue Name]_[Track Name] ([Stem Version])", bv, x -> x), "[Cue Name]_Bass ([Stem Version])");
+            NamePattern.bracketCues = false; NamePattern.bracketFx = false;
+            eq(NamePattern.render("[Cue Name]_[Track Name] ([Stem Version])", bv, x -> x), "__cue___Bass__fx{ (|)}__");
+            java.util.regex.Pattern tb = NamePattern.takenPattern("[Cue Name]_Bass ([Stem Version])_v1", java.util.List.of(".wav"), false);
+            eq(String.valueOf(tb.matcher("Verse_Bass_v1.wav").matches()), "true");
+            eq(String.valueOf(tb.matcher("Verse_Bass (Dry)_v1.wav").matches()), "true");
+        }
         System.out.println("PATTERN_TEST_OK");
     }
 }

@@ -7,7 +7,7 @@ Adds extra versions of chosen tracks to Bitwig's Export Audio, next to the regul
 - **Return FX**: the track, its groups and the effect tracks its sends feed, before the master's devices.
 - **Master FX**: the full chain: groups, effect tracks and the master.
 
-**Download:** [`export-stem-fx-1.0.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-stem-fx-1.0.0/export-stem-fx-1.0.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-stem-fx-1.0.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-stem-fx&expanded=true)
+**Download:** [`export-stem-fx-1.0.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/export-stem-fx-1.0.1/export-stem-fx-1.0.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/export-stem-fx-1.0.1) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=export-stem-fx&expanded=true)
 
 ## How to use
 

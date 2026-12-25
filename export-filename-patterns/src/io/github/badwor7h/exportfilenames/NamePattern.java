@@ -135,7 +135,7 @@ final class NamePattern {
         // The tag text colours exactly as drawn (0.10.3: no lift in TagField any more).
         // Project: #33BAFF, the transport panel's blue; orange is Bitwig's accent.
         CATEGORY_RGB.put("Project", new int[] {0x33, 0xBA, 0xFF});    // #33BAFF
-        CATEGORY_RGB.put("Project Info", new int[] {161, 139, 205}); // dusty violet
+        CATEGORY_RGB.put("Project Info", new int[] {178, 142, 240}); // violet (1.1.0: brighter, more saturated)
         CATEGORY_RGB.put("Track", new int[] {96, 181, 190});         // teal (hue ~186°)
         CATEGORY_RGB.put("Export", new int[] {150, 190, 102});       // yellow-green, hue ~93° (0.10.6: 124° sat too close to the teal)
         CATEGORY_RGB.put(DATE_TIME, new int[] {211, 186, 114});     // sand
@@ -162,6 +162,15 @@ final class NamePattern {
      * "__fx{<before>|<after>}__", holding the separator the tag owns, so the regular file can drop both.
      */
     static final String FX_TOKEN = "__fx__";
+
+    /**
+     * 1.1.0: the placeholders written as their own tags, "[Cue Name]", "[Cue #]", "[Stem Version]", so a
+     * name in the Save dialog reads like the pattern. Used only when the installed Cue Sections /
+     * Bus FX says it understands them (its property lists the tag); otherwise the old forms above.
+     * Bus FX then works out the separators [Stem Version] owns itself, by the same rule as render().
+     */
+    static final String CUE_TAG_TOKEN = "[Cue Name]", CUE_NO_TAG_TOKEN = "[Cue #]", FX_TAG_TOKEN = "[Stem Version]";
+    static volatile boolean bracketCues, bracketFx;
 
     /** Bitwig's own naming, written as patterns: tracks get their name; the master alone gets the
      *  project's name, the date and the time ("My Song 2026-11-30 1452"). */
@@ -330,6 +339,10 @@ final class NamePattern {
         int fx = -1;
         for (int i = 0; i < n; i++) {
             if (parts.get(i).tag() && FX_TAG.equals(parts.get(i).text()) && !out[i].isEmpty()) {
+                if (bracketFx) { // kept in place with its separators: Bus FX drops them for the regular file
+                    out[i] = "\uE003";
+                    continue;
+                }
                 if (fx < 0) fx = i;
                 out[i] = "";
                 empty[i] = true;
@@ -344,9 +357,17 @@ final class NamePattern {
             // A tag in brackets takes both: "Bass ([Group Name])" is "Bass", not "Bass)"
             if (before >= 0 && after < n && !parts.get(before).tag() && !parts.get(after).tag()
                 && !hasWord(out[before]) && !hasWord(out[after]) && pair(out[before], out[after])) {
-                if (i == fx) { fxBefore = out[before]; fxAfter = out[after]; }
-                out[before] = "";
-                out[after] = "";
+                // Only the brackets and the space before the opening one go: "Bass ([Group Name]) - Verse"
+                // is "Bass - Verse" (before 1.1.0 the whole ") - " went too: "BassVerse")
+                String b0 = out[before].stripTrailing(), a0 = out[after].stripLeading();
+                String keepBefore = b0.substring(0, b0.length() - 1).stripTrailing();
+                String keepAfter = a0.substring(1);
+                if (i == fx) {
+                    fxBefore = out[before].substring(keepBefore.length());
+                    fxAfter = out[after].substring(0, out[after].length() - keepAfter.length());
+                }
+                out[before] = keepBefore;
+                out[after] = keepAfter;
                 continue;
             }
             boolean somethingBefore = false;
@@ -365,12 +386,14 @@ final class NamePattern {
         String name = clean.apply(sb.toString());
         // The cue placeholders ("__cue__") are filled later; their underscores must survive the trimming
         // of separators at either end below (0.9.9 showed "cue__" for a pattern starting with [Cue Name])
-        name = name.replace(CUE_TOKEN, "\uE000").replace(CUE_NO_TOKEN, "\uE001");
+        name = name.replace(CUE_NO_TOKEN, "\uE001").replace(CUE_TOKEN, "\uE000");
         name = name.replaceAll("\\s{2,}", " ").trim();
         // No separators left dangling at either end
         name = name.replaceAll("^[\\s\\-_.,;:–—]+", "").replaceAll("[\\s\\-_,;:–—]+$", "");
         name = name.replace("\uE002", "__fx{" + fxBefore.replace("|", "").replace("}", "") + "|" + fxAfter.replace("}", "") + "}__");
-        return name.replace("\uE000", CUE_TOKEN).replace("\uE001", CUE_NO_TOKEN);
+        return name.replace("\uE000", bracketCues ? CUE_TAG_TOKEN : CUE_TOKEN)
+            .replace("\uE001", bracketCues ? CUE_NO_TAG_TOKEN : CUE_NO_TOKEN)
+            .replace("\uE003", FX_TAG_TOKEN);
     }
 
     private static boolean pair(String before, String after) {
@@ -487,5 +510,66 @@ final class NamePattern {
             case "float32" -> "32-bit";
             default -> id;
         };
+    }
+
+    /**
+     * The files this name becomes, as a pattern: a cue placeholder stands for any cue's name or
+     * number (Export Cue Sections fills it), the Bus FX placeholder for nothing or any version
+     * (Export Stems with Bus FX), and with cues on and no cue tag " - <cue>" may follow. 1.0.0 looked
+     * for the name with the placeholders still in it, found nothing, and kept v1.
+     */
+    static java.util.regex.Pattern takenPattern(String name, java.util.List<String> exts, boolean cueAppends) {
+        StringBuilder r = new StringBuilder();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+            "__cueno__|__cue__|__fx\\{[^}]*\\}__|\\[Cue Name\\]|\\[Cue #\\]|[^\\p{L}\\p{N}]*\\[Stem Version\\][^\\p{L}\\p{N}]*").matcher(name);
+        int at = 0;
+        while (m.find()) {
+            r.append(java.util.regex.Pattern.quote(name.substring(at, m.start()))).append(".*");
+            at = m.end();
+        }
+        r.append(java.util.regex.Pattern.quote(name.substring(at)));
+        if (cueAppends) r.append("( - .+)?");
+        r.append("( \\(.+\\))?"); // a Bus FX version added at the end: "Bass (Group FX)"
+        r.append("\\.(");
+        if (exts.isEmpty()) r.append("[A-Za-z0-9]+");
+        else for (int i = 0; i < exts.size(); i++) r.append(i > 0 ? "|" : "").append(java.util.regex.Pattern.quote(exts.get(i).substring(1)));
+        r.append(")");
+        return java.util.regex.Pattern.compile(r.toString(), java.util.regex.Pattern.CASE_INSENSITIVE);
+    }
+
+
+    /**
+     * A name (no extension) with "[Stem Version]" and the separators it owns removed: both sides when
+     * it sits in brackets ("Bass ([Stem Version])" → "Bass"), else the run before it when a word comes
+     * before, else the run after it. The same rule as render() for an empty tag; Export Stems with Bus
+     * FX (1.0.1+) uses a copy of this for the regular file. Separators: anything not a letter or digit.
+     */
+    /** A separator character: not a letter or digit, not a folder slash, and not a square bracket (another tag's). */
+    private static boolean sep(char c) {
+        return !Character.isLetterOrDigit(c) && c != '/' && c != '[' && c != ']';
+    }
+
+    static String dropStemVersion(String name) {
+        int at = name.indexOf(FX_TAG_TOKEN);
+        while (at >= 0) {
+            int end = at + FX_TAG_TOKEN.length();
+            int b = at, a = end;
+            while (b > 0 && sep(name.charAt(b - 1))) b--;
+            while (a < name.length() && sep(name.charAt(a))) a++;
+            String before = name.substring(b, at), after = name.substring(end, a);
+            boolean wordBefore = false;
+            for (int k = b - 1; k >= 0 && name.charAt(k) != '/'; k--) if (!sep(name.charAt(k))) { wordBefore = true; break; }
+            if (!before.isEmpty() && !after.isEmpty() && pair(before, after)) {
+                // only the brackets go, with the space before the opening one: "Bass ([x]) - Verse" → "Bass - Verse"
+                int open = b + before.stripTrailing().length() - 1, close = end + (after.length() - after.stripLeading().length());
+                int from = open;
+                while (from > b && Character.isWhitespace(name.charAt(from - 1))) from--;
+                name = name.substring(0, from) + name.substring(close + 1);
+            }
+            else if (wordBefore && !before.isEmpty()) name = name.substring(0, b) + name.substring(end);
+            else name = name.substring(0, at) + name.substring(a);
+            at = name.indexOf(FX_TAG_TOKEN);
+        }
+        return name;
     }
 }

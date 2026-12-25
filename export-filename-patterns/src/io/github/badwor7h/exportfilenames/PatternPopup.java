@@ -38,7 +38,6 @@ final class PatternPopup extends dvv {
         "",
         "They apply left to right.");
 
-    private String lastCueLog;
 
     static final long WIDTH = 500;
     /** A line of text in the field, in units (its font's line is 23 px, about 10 units), and the room around it. */
@@ -51,6 +50,8 @@ final class PatternPopup extends dvv {
     static final String[] MODES = {"Master", "Tracks"};
 
     private final cKJ export;
+    /** The patterns as the popup opened with them: Reset → Undo Edits. */
+    private final String openedTracks, openedMaster;
     /** The two patterns; the one the switch shows lives in {@code text} while it's shown. */
     private String tracksPattern, masterPattern;
     private boolean master;
@@ -73,6 +74,8 @@ final class PatternPopup extends dvv {
         FilenamePatterns.exporting = export; // the defaults read Cue Sections' state for this dialog
         this.tracksPattern = FilenamePatterns.pattern(false);
         this.masterPattern = FilenamePatterns.pattern(true);
+        this.openedTracks = tracksPattern;
+        this.openedMaster = masterPattern;
         this.master = masterOnly(); // opens on the case the ticked tracks are
         this.text = new TextValue(master ? masterPattern : tracksPattern, t -> changed(), this::ke_);
         XhI();
@@ -107,14 +110,6 @@ final class PatternPopup extends dvv {
     }
 
     void open(dwF clicked) {
-        FilenamePatterns.logKeyLane(export);
-        try { // [Track Type] values seen (until every type is confirmed): the ticked tracks' track_type
-            java.util.List<?> t = export == null ? null : export.fpX();
-            StringBuilder b = new StringBuilder("track types:");
-            if (t != null) for (int i = 0; i < Math.min(12, t.size()); i++) if (t.get(i) instanceof YCD y)
-                b.append(' ').append(y.cb_()).append('=').append(FilenamePatterns.trackMember(y, "track_type"));
-            FilenamePatterns.log(b.toString());
-        } catch (Throwable ignored) { }
         Thread tick = new Thread(() -> {
             boolean seen = false;
             // Stops on OK / Cancel / close (closed), when the popup is no longer on screen, or after an hour
@@ -159,11 +154,12 @@ final class PatternPopup extends dvv {
             dXL fieldRow = dXL.BBg(6);
             fieldRow.unz(0.5f);
             fieldRow.beI(fieldTile(content), 1f);
-            dBz reset = VNw("Default"); // Bitwig's own dialog button, as tall as the field's tile
+            dBz reset = VNw("Reset"); // Bitwig's own dialog button, as tall as the field's tile, only as wide as its word
+            try { reset.a_(bitwig.obf.NKg.beI()); } catch (Throwable ignored) { }
             resetButton = reset;
             fitHeight();
-            reset.sCA((Runnable) this::reset);
-            try { reset.zzi("Back to Bitwig's own name for the shown case:\n[Track Name] for tracks; for the master alone,\n[Project Name] [Year]-[Month]-[Day] [Hour][Minute]."); } catch (Throwable ignored) { }
+            reset.sCA((Runnable) () -> resetMenu(reset));
+            try { reset.zzi(wrapTip("Undo your edits, or put your default or Bitwig's own naming in the field, for the shown case. Nothing is saved until you press a Save button.")); } catch (Throwable ignored) { }
             fieldRow.IvP(reset);
             col.IvP(fieldRow);
             col.sCA(10L); // room between the field and the example (was 4)
@@ -175,6 +171,10 @@ final class PatternPopup extends dvv {
             ex.IvP(more);
             ex.ocs();
             col.IvP(ex);
+            source = dwy.LYs(""); // where the patterns come from: tiny, semi-transparent (1.1.0)
+            tiny(source);
+            col.IvP(source);
+            updateSource();
         } catch (Throwable t) {
             FilenamePatterns.log("field failed", t);
             col.IvP(dwy.LYs("Field error: " + t));
@@ -195,9 +195,22 @@ final class PatternPopup extends dvv {
             dBz cancel = VNw("Cancel");
             cancel.sCA((Runnable) this::BCC);
             buttons.IvP(cancel);
-            dBz ok = VNw("OK");
-            ok.sCA((Runnable) this::ke_);
-            buttons.IvP(ok);
+            // 1.1.0: two saves instead of OK, so the scope is chosen when saving (no hidden state)
+            dBz forProject = VNw("Save for This Project");
+            forProject.sCA((Runnable) () -> save(true));
+            boolean hasFolder = FilenamePatterns.projectFolder() != null;
+            try {
+                forProject.zzi(wrapTip(hasFolder
+                    ? "Keep the Master and Tracks patterns for this project only. They are saved in export-filename-patterns.properties in the project's folder, so they travel with it. Your default and other projects stay as they are."
+                    : "Save the project first: a project's own patterns are saved in export-filename-patterns.properties in its folder."));
+            } catch (Throwable ignored) { }
+            buttons.IvP(forProject);
+            dBz asDefault = VNw("Save as Default");
+            asDefault.sCA((Runnable) () -> save(false));
+            try {
+                asDefault.zzi(wrapTip("Make the Master and Tracks patterns your default, used by new projects and every project without its own. This project goes back to the default: its export-filename-patterns.properties file is removed."));
+            } catch (Throwable ignored) { }
+            buttons.IvP(asDefault);
             col.IvP(buttons);
         } catch (Throwable t) {
             FilenamePatterns.log("buttons failed", t);
@@ -332,7 +345,8 @@ final class PatternPopup extends dvv {
     /** A tag as a word that lights up under the pointer, with its tooltip ending in its value now. */
     private dBz tagButton(String name, java.util.Map<String, String> now) {
         String tag = "[" + name + "]";
-        dBz b = dBz.wLf(tag);
+        int[] rgb = NamePattern.rgb(name);
+        dBz b = TagButton.make(tag, new bitwig.obf.SZB(rgb[0] / 255f, rgb[1] / 255f, rgb[2] / 255f, 1f)); // hover: its colour in the field
         try { b.mEL(ROW_STYLE); } catch (Throwable t) { FilenamePatterns.log("tag style not set", t); }
         try { b.a_(bitwig.obf.NKg.beI()); } catch (Throwable t) { b.a_(Units.fixed(Math.round(textWidth(tag) * UNITS_PER_CHAR) + 4)); }
         b.sCA((Runnable) () -> addTag(tag));
@@ -396,10 +410,71 @@ final class PatternPopup extends dvv {
     }
 
     /** Default: the shown case back to Bitwig's own naming. */
-    private void reset() {
-        text.setFromMod(FilenamePatterns.shownDefault(master));
-        FilenamePatterns.log("Default (" + (master ? "master" : "tracks") + ")");
+    /** Reset: a menu under the button, My Default / Bitwig's Naming, for the shown case. */
+    private void resetMenu(dBz anchor) {
+        try {
+            bitwig.obf.dMt menu = bitwig.obf.dMt.MgQ(anchor);
+            // Only items that would change the field (1.1.0): Undo Edits once it was edited; an item
+            // whose pattern is already in the field is left out
+            String now = NamePattern.normalize(String.valueOf(text.getValue()).trim());
+            String opened = master ? openedMaster : openedTracks;
+            String mine = FilenamePatterns.defaultPattern(master), bw = FilenamePatterns.shownDefault(master);
+            int items = 0;
+            if (!now.equals(NamePattern.normalize(opened))) {
+                item(menu, "Undo Edits", "undo.svg", () -> putInField(opened, "undo edits"));
+                items++;
+            }
+            if (!now.equals(NamePattern.normalize(mine))) {
+                item(menu, "My Default", "action/load_default_preset.svg", () -> putInField(mine, "my default"));
+                items++;
+            }
+            if (!now.equals(NamePattern.normalize(bw))) {
+                item(menu, "Bitwig's Naming", "device/bitwig.svg", () -> putInField(bw, "Bitwig's naming"));
+                items++;
+            }
+            if (items == 0) return; // the field already holds all of them
+            menu.beI(new bitwig.obf.dQP(anchor, bitwig.obf.dQF.Gef, bitwig.obf.dQF.BBg), true);
+        } catch (Throwable t) {
+            FilenamePatterns.log("reset menu failed", t);
+            putInField(FilenamePatterns.shownDefault(master), "Bitwig's naming");
+        }
+    }
+
+    /** A menu row with one of Bitwig's own icons (similar sizes: undo 15×8, default preset 17.5×11, logo 12×6 px). */
+    private static void item(bitwig.obf.dMt menu, String label, String icon, Runnable pick) {
+        bitwig.obf.dLy row = menu.beI(label, pick);
+        try { row.wGt(icon); } catch (Throwable t) { FilenamePatterns.log("menu icon " + icon + " not set", t); }
+    }
+
+    private void putInField(String pattern, String what) {
+        text.setFromMod(pattern);
+        FilenamePatterns.log("Reset to " + what + " (" + (master ? "master" : "tracks") + ")");
         try { if (field != null) field.MvA().ju_(); } catch (Throwable ignored) { }
+    }
+
+    private dwy source;
+
+    /** "Your default" or "This project's patterns" (both cases together, as the Save buttons). */
+    private void updateSource() {
+        if (source == null) return;
+        String s;
+        if (FilenamePatterns.projectFolder() == null) s = "Your default · save the project to give it its own";
+        else if (FilenamePatterns.projectPattern(false) != null || FilenamePatterns.projectPattern(true) != null) s = "This project's own pattern";
+        else s = "Your default";
+        try { source.dvk(s); } catch (Throwable ignored) { }
+    }
+
+    /** Tiny, semi-transparent text: the label's own font at 80 %, white at 40 % (dvS.sCA(SZB): its text colour). */
+    private void tiny(dwy label) {
+        try { label.sCA(new bitwig.obf.SZB(1f, 1f, 1f, 0.4f)); } catch (Throwable t) { FilenamePatterns.log("tiny colour not set", t); } // white at 40 %
+        FilenamePatterns.Ui.later(() -> {
+            try {
+                bitwig.obf.ehb f = label.EVg();
+                if (f != null) label.Gef(bitwig.obf.ehb.beI(f.BCC(), f.Bqk(), f.SQL() * 0.8f));
+            } catch (Throwable t) {
+                FilenamePatterns.log("tiny font not set", t);
+            }
+        });
     }
 
     private void changed() {
@@ -426,10 +501,6 @@ final class PatternPopup extends dvv {
             if (master && first == null) v.put("Track Name", "Master");
             String raw = NamePattern.render(pat, v, FilenamePatterns::clean);
             String name = FilenamePatterns.showCues(raw);
-            if (pat.contains("[Cue") && !raw.equals(lastCueLog)) {
-                lastCueLog = raw;
-                FilenamePatterns.log("example with cue tags: pattern \"" + pat + "\" -> \"" + raw + "\" -> \"" + name + "\"; Cue Name=" + v.get("Cue Name") + ", Cue #=" + v.get("Cue #"));
-            }
             List<String> exts = FilenamePatterns.extensions(export);
             String ext = exts.isEmpty() ? "" : exts.get(0);
             if (name.isEmpty()) {
@@ -445,7 +516,15 @@ final class PatternPopup extends dvv {
         try { more.dvk(rest); } catch (Throwable ignored) { }
     }
 
-    /** OK: keep both patterns. */
+    private boolean saveForProject = true;
+
+    private void save(boolean forProject) {
+        if (forProject && FilenamePatterns.projectFolder() == null) return;
+        saveForProject = forProject;
+        ke_();
+    }
+
+    /** A Save button (Enter too: for this project when it can, else as the default). */
     @Override
     public void ke_() {
         closed = true;
@@ -453,8 +532,8 @@ final class PatternPopup extends dvv {
         done = true;
         String shown = String.valueOf(text.getValue());
         if (master) masterPattern = shown; else tracksPattern = shown;
-        FilenamePatterns.setPattern(false, tracksPattern);
-        FilenamePatterns.setPattern(true, masterPattern);
+        if (saveForProject && FilenamePatterns.projectFolder() != null) FilenamePatterns.saveForProject(tracksPattern, masterPattern);
+        else FilenamePatterns.saveAsDefault(tracksPattern, masterPattern);
         try {
             super.ke_(); // closes the popup
         } catch (Throwable t) {

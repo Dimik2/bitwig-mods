@@ -1,5 +1,9 @@
 # Changelog: Project: Export Cue Sections
 
+## 0.11.5 (2026-12-25)
+
+- With Export Filename Patterns 1.1.0, the cue placeholders in a file name read `[Cue Name]` and `[Cue #]` (as in the pattern) instead of `__cue__` and `__cueno__`. Both forms are filled.
+
 ## 0.11.4 (2026-12-15)
 
 - **Skipped sections:** a skipped cue's From / To now fade with its name. Before, they looked the same as a section that will be exported.

@@ -46,14 +46,17 @@ final class Sections {
      * holds one, the cue's name (number) goes there instead of " - <cue>" at the end.
      */
     static final String CUE_TOKEN = "__cue__", CUE_NO_TOKEN = "__cueno__";
+    /** 0.11.5: the same placeholders written as Filename Patterns' tags, so the Save dialog reads like the pattern. */
+    static final String CUE_TAG = "[Cue Name]", CUE_NO_TAG = "[Cue #]";
 
     /** As withSection(path, section), with the cue's number for [Cue #]. */
     static String withSection(String path, String section, String number) {
         if (path == null) return null;
         int slash = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
         String dir = path.substring(0, slash + 1), file = path.substring(slash + 1);
-        if (file.contains(CUE_TOKEN) || file.contains(CUE_NO_TOKEN)) {
-            return dir + file.replace(CUE_NO_TOKEN, number == null ? "" : number).replace(CUE_TOKEN, section);
+        if (file.contains(CUE_TOKEN) || file.contains(CUE_NO_TOKEN) || file.contains(CUE_TAG) || file.contains(CUE_NO_TAG)) {
+            String no = number == null ? "" : number;
+            return dir + file.replace(CUE_NO_TOKEN, no).replace(CUE_TOKEN, section).replace(CUE_NO_TAG, no).replace(CUE_TAG, section);
         }
         return withSection(path, section);
     }

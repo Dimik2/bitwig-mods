@@ -17,6 +17,7 @@ import com.bitwig.flt.document.core.master.CmH; // the project document
 import com.bitwig.windowing_system.Jpp; // Bitwig's file chooser
 
 import java.io.File;
+import java.util.Properties;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -30,7 +31,7 @@ import java.util.Map;
  */
 public final class FilenamePatterns {
     static final Bml.Mod MOD = Bml.mod("export-filename-patterns");
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.1.0";
     static final String KEY_PATTERN = "pattern";
 
     private FilenamePatterns() {
@@ -39,6 +40,39 @@ public final class FilenamePatterns {
     // ---------- the patterns (for every project): one for the master alone, one for tracks ----------
 
     static final String KEY_MASTER = "pattern_master";
+
+    /**
+     * Lets Export Snapshots (1.2.0+) save and put back the two patterns. Mods load in separate class
+     * loaders, so the link is plain JDK types in the system properties, as Cue Sections and Bus FX do it.
+     * An empty value means Bitwig's own naming (the default). Keys: pattern, pattern_master (keep stable).
+     */
+    static {
+        try {
+            java.util.Properties p = System.getProperties();
+            p.put("io.github.badwor7h.export-filename-patterns.state.get", (java.util.function.Supplier<java.util.Map<String, String>>) () -> {
+                // The patterns as this project uses them; "" = it follows the user's default (1.1.0)
+                java.util.Map<String, String> m = new java.util.LinkedHashMap<>();
+                File folder = projectFolder();
+                String t = ProjectPatterns.get(folder, KEY_PATTERN), ms = ProjectPatterns.get(folder, KEY_MASTER);
+                m.put(KEY_PATTERN, t == null ? "" : t);
+                m.put(KEY_MASTER, ms == null ? "" : ms);
+                return m;
+            });
+            p.put("io.github.badwor7h.export-filename-patterns.state.set", (java.util.function.Consumer<java.util.Map<String, String>>) m -> {
+                // A snapshot sets this project's patterns, never the user's default (1.1.0)
+                if (m == null) return;
+                File folder = projectFolder();
+                if (folder == null) { log("snapshot patterns not applied: the project has no folder yet"); return; }
+                Properties now = ProjectPatterns.read(folder);
+                String t = m.containsKey(KEY_PATTERN) ? blankNull(m.get(KEY_PATTERN)) : now.getProperty(KEY_PATTERN);
+                String ms = m.containsKey(KEY_MASTER) ? blankNull(m.get(KEY_MASTER)) : now.getProperty(KEY_MASTER);
+                ProjectPatterns.write(folder, KEY_PATTERN, t == null ? null : NamePattern.normalize(t), KEY_MASTER, ms == null ? null : NamePattern.normalize(ms));
+                log("snapshot set this project's patterns: tracks " + t + ", master " + ms);
+            });
+        } catch (Throwable t) {
+            MOD.log("could not register the state link", t);
+        }
+    }
 
     static String bitwigDefault(boolean master) {
         return master ? NamePattern.BITWIG_MASTER : NamePattern.BITWIG_TRACKS;
@@ -58,7 +92,28 @@ public final class FilenamePatterns {
         return def;
     }
 
+    private static String blankNull(String s) {
+        return s == null || s.isBlank() ? null : s;
+    }
+
+    /** The pattern in use: this project's own (1.1.0), else the user's default. */
     static String pattern(boolean master) {
+        String own = projectPattern(master);
+        return own != null ? NamePattern.normalize(own) : defaultPattern(master);
+    }
+
+    /** This project's own pattern, or null when it follows the default (or has no folder). */
+    static String projectPattern(boolean master) {
+        try {
+            return ProjectPatterns.get(projectFolder(), master ? KEY_MASTER : KEY_PATTERN);
+        } catch (Throwable t) {
+            log("could not read the project's pattern", t);
+            return null;
+        }
+    }
+
+    /** The user's default (the mod's settings; before 1.1.0 the only pattern there was). */
+    static String defaultPattern(boolean master) {
         String def = shownDefault(master);
         try {
             String p = MOD.settings().get(master ? KEY_MASTER : KEY_PATTERN, def);
@@ -72,6 +127,32 @@ public final class FilenamePatterns {
         }
     }
 
+    /** Save for This Project: both patterns kept with the project; one equal to the default follows it. */
+    static void saveForProject(String tracks, String masterP) {
+        File folder = projectFolder();
+        if (folder == null) { log("not saved for the project: it has no folder yet"); return; }
+        String t = sameAsDefault(false, tracks) ? null : NamePattern.normalize(tracks.trim());
+        String m = sameAsDefault(true, masterP) ? null : NamePattern.normalize(masterP.trim());
+        ProjectPatterns.write(folder, KEY_PATTERN, t, KEY_MASTER, m);
+        log("saved for this project (" + folder + "): tracks " + (t == null ? "= default" : t) + ", master " + (m == null ? "= default" : m));
+    }
+
+    /** Save as Default: both become the user's default; this project follows it again. */
+    static void saveAsDefault(String tracks, String masterP) {
+        setPattern(false, tracks);
+        setPattern(true, masterP);
+        File folder = projectFolder();
+        if (folder != null) ProjectPatterns.write(folder, KEY_PATTERN, null, KEY_MASTER, null);
+    }
+
+    private static boolean sameAsDefault(boolean master, String p) {
+        String d = defaultPattern(master);
+        if (p == null || p.isBlank()) return true;
+        String n = NamePattern.normalize(p.trim());
+        return n.equals(d) || NamePattern.isBitwigDefault(n, bitwigDefault(master)) && NamePattern.isBitwigDefault(d, bitwigDefault(master));
+    }
+
+    /** Sets the user's default for one case. */
     static void setPattern(boolean master, String p) {
         try {
             String def = bitwigDefault(master);
@@ -83,6 +164,31 @@ public final class FilenamePatterns {
         } catch (Throwable t) {
             log("could not save the pattern", t);
         }
+    }
+
+    private static cKJ folderDialog;
+    private static File folderOfDialog;
+
+    /**
+     * The open project's folder, or null for a project never saved (no .bwproject in it):
+     * CmH.PJ3() → qAF, .beI(). Remembered per Export dialog: while files are named the dialog may not
+     * reach its project any more (as Cue Sections' state, found in 1.1.0 testing).
+     */
+    static synchronized File projectFolder() {
+        cKJ d = exporting;
+        try {
+            if (d != null && d.fBD() instanceof CmH doc && doc.PJ3() != null) {
+                File f = doc.PJ3().beI();
+                String[] saved = f == null ? null : f.list((dir, n) -> n.toLowerCase(java.util.Locale.ROOT).endsWith(".bwproject"));
+                File folder = saved != null && saved.length > 0 ? f : null;
+                folderDialog = d;
+                folderOfDialog = folder;
+                return folder;
+            }
+        } catch (Throwable t) {
+            log("project folder not read", t);
+        }
+        return d != null && d == folderDialog ? folderOfDialog : null;
     }
 
     /** Bitwig's own test for the master's name: the master track (YCD.FOm()) at the project's top level. */
@@ -157,8 +263,12 @@ public final class FilenamePatterns {
                 if (!bitwigsOwn) {
                     String old = suggested.getName();
                     int dot = old.lastIndexOf('.');
-                    String name = nameFor(p, dialog, track, 1, 1, suggested.getParentFile());
+                    Map<String, String> v = values(dialog, track, 1, 1);
+                    String name = nameFor(p, v, dialog, suggested.getParentFile());
                     if (!name.isEmpty()) use = new File(suggested.getParentFile(), name + (dot > 0 ? old.substring(dot) : ""));
+                    prefilled = name.isEmpty() ? null : name;
+                    prefilledPattern = p;
+                    prefilledValues = v;
                 }
                 log("save dialog (" + (master ? "master" : "track") + "): \"" + suggested.getName() + "\" -> \"" + use.getName() + "\"");
             }
@@ -172,6 +282,13 @@ public final class FilenamePatterns {
     // ---------- 3. several tracks: each file's name in the chosen folder ----------
 
     private static volatile List<?> batch;
+
+    /** The name put in the Save dialog (one track), to re-check its version in the folder actually chosen. */
+    private static volatile String prefilled;
+    // The pattern and values the Save dialog's name came from: by the time the file is written, Cue
+    // Sections' state no longer says "on", and values() then dropped the cue placeholder (found in 1.1.0 testing).
+    private static volatile String prefilledPattern;
+    private static volatile Map<String, String> prefilledValues;
 
     @Hook(id = "note-batch", target = cKJ.class, method = "beI(Ljava/io/File;Ljava/util/List;Ljava/util/List;)V", at = At.ENTRY)
     public static void noteBatch(@This cKJ dialog, @Arg(1) List<?> tracks) {
@@ -187,7 +304,29 @@ public final class FilenamePatterns {
           at = At.REPLACE_CALL, callOwner = cKJ.class, call = "beI(Ljava/io/File;LYCD;Z)Ljava/lang/String;", occurrence = 1)
     public static String trackFileName(File chosen, YCD track, boolean several) {
         String bitwig = cKJ.beI(chosen, track, several);
-        if (!several) return bitwig; // one track: the name typed in the Save dialog stands
+        if (!several) {
+            // One track: the name typed in the Save dialog stands. But if it is still the name we
+            // prefilled and the pattern has [File Version #], its version was picked for the dialog's
+            // starting folder: pick it again for the folder chosen (1.1.0, it overwrote v1 before).
+            try {
+                String pre = prefilled, p = prefilledPattern;
+                Map<String, String> v = prefilledValues;
+                prefilled = null;
+                File file = new File(bitwig);
+                if (pre != null && p != null && v != null && file.getName().equals(pre) && file.getParentFile() != null) {
+                    if (NamePattern.uses(p, "File Version #")) {
+                        String name = nameFor(p, v, exporting, file.getParentFile());
+                        if (!name.isEmpty() && !name.equals(pre)) {
+                            log("version re-picked in " + file.getParent() + ": " + pre + " -> " + name);
+                            return new File(file.getParentFile(), name).getPath();
+                        }
+                    }
+                }
+            } catch (Throwable t) {
+                log("version not re-checked", t);
+            }
+            return bitwig;
+        }
         try {
             String p = pattern(false);
             if (NamePattern.isBitwigDefault(p, NamePattern.BITWIG_TRACKS)) return bitwig;
@@ -302,12 +441,14 @@ public final class FilenamePatterns {
             }
         }
         // [Cue Name] / [Cue #]: placeholders Export: Cue Sections fills per section, while its list is on
-        if (dialog != null && cueSectionsOn() && cueCount(dialog.fBD()) > 0) {
+        if (dialog != null && cuesActive(dialog)) {
             v.put("Cue Name", NamePattern.CUE_TOKEN);
             v.put("Cue #", NamePattern.CUE_NO_TOKEN);
         }
         // [Stem Version]: a placeholder Export Stems with Bus FX fills per version (and removes for the regular file)
         if (stemFxInstalled()) v.put(NamePattern.FX_TAG, NamePattern.FX_TOKEN);
+        NamePattern.bracketCues = understands("io.github.badwor7h.export-cue-sections.cue-tokens", NamePattern.CUE_TAG_TOKEN);
+        NamePattern.bracketFx = understands("io.github.badwor7h.export-stem-fx.fx-token", NamePattern.FX_TAG_TOKEN);
         return v;
     }
 
@@ -442,17 +583,29 @@ public final class FilenamePatterns {
      * for any ticked format.
      */
     static String nameFor(String p, cKJ dialog, YCD track, int index, int total, File folder) {
-        Map<String, String> v = values(dialog, track, index, total);
+        return nameFor(p, values(dialog, track, index, total), dialog, folder);
+    }
+
+    /** As above, with the tags' values given (the Save dialog's, kept for the folder finally chosen). */
+    static String nameFor(String p, Map<String, String> v, cKJ dialog, File folder) {
+        v = new HashMap<>(v);
         String name = NamePattern.render(p, v, FilenamePatterns::clean);
         if (!NamePattern.uses(p, "File Version #") || folder == null) return name;
         List<String> exts = extensions(dialog);
+        String[] files = folder.list();
+        if (files == null || files.length == 0) {
+            v.put("File Version #", "v1");
+            return NamePattern.render(p, v, FilenamePatterns::clean);
+        }
+        boolean cueAppends = !NamePattern.uses(p, "Cue Name") && !NamePattern.uses(p, "Cue #")
+            && (v.containsKey("Cue Name") || cueSectionsOn()); // Cue Sections adds " - <cue>" itself
         for (int n = 1; n < 1000; n++) {
             v.put("File Version #", "v" + n);
             name = NamePattern.render(p, v, FilenamePatterns::clean);
-            boolean taken = false;
-            String file = name.replaceAll("__fx\\{[^}]*\\}__", ""); // the regular file, as Export Stems with Bus FX writes it
-            for (String e : exts) if (new File(folder, file + e).exists()) { taken = true; break; }
-            if (!taken) return name;
+            java.util.regex.Pattern taken = NamePattern.takenPattern(name, exts, cueAppends);
+            boolean used = false;
+            for (String f : files) if (taken.matcher(f).matches()) { used = true; break; }
+            if (!used) return name;
         }
         return name;
     }
@@ -483,19 +636,6 @@ public final class FilenamePatterns {
     }
 
 
-    /** One log line per popup: the key at From and To and how it was read (KeyAt; until key changes are verified). */
-    static void logKeyLane(cKJ dialog) {
-        try {
-            if (!(dialog.fBD() instanceof CmH doc)) return;
-            double from = dialog.wGt.raV(), to = Math.max(from, dialog.Heb.raV() - 1e-3);
-            StringBuilder a = new StringBuilder(), z = new StringBuilder();
-            Object[] ka = KeyAt.key(doc, from, a), kz = KeyAt.key(doc, to, z);
-            log("key at " + from + ": " + (ka == null ? "?" : ka[0] + " " + ka[2]) + " |" + a
-                + "; at " + to + ": " + (kz == null ? "?" : kz[0] + " " + kz[2]) + " |" + z);
-        } catch (Throwable t) {
-            log("key not read", t);
-        }
-    }
 
 
     /** Export: Cue Sections 0.11.0+ is installed (it announces the placeholders it fills). */
@@ -508,6 +648,16 @@ public final class FilenamePatterns {
     }
 
     /** Export Stems with Bus FX is installed (it announces the [Stem Version] placeholder it fills). */
+    /** The mod behind this property lists this placeholder as one it fills (comma-separated). */
+    static boolean understands(String property, String token) {
+        try {
+            Object v = System.getProperties().get(property);
+            if (v == null) return false;
+            for (String t : String.valueOf(v).split(",")) if (t.trim().equals(token)) return true;
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
     static boolean stemFxInstalled() {
         try {
             return System.getProperties().get("io.github.badwor7h.export-stem-fx.fx-token") != null;
@@ -540,6 +690,28 @@ public final class FilenamePatterns {
     }
 
     /** Installed, and its Cue Sections button is on in this Export window. */
+    private static cKJ cueDialog;
+    private static boolean cueDialogActive;
+
+    /**
+     * Cue Sections is on and the project has cues. Remembered per Export dialog: while the files are
+     * being named the dialog may no longer reach its project or Cue Sections' state (a 1.1.0 test's
+     * log: "time signature not read" and the cue placeholder gone at that moment).
+     */
+    static synchronized boolean cuesActive(cKJ dialog) {
+        try {
+            Map<String, String> state = cueSectionsInstalled() ? cueState() : null;
+            if (dialog.fBD() != null && state != null) { // readable: the live answer, remembered
+                boolean now = "true".equalsIgnoreCase(state.get("enabled")) && cueCount(dialog.fBD()) > 0;
+                cueDialog = dialog;
+                cueDialogActive = now;
+                return now;
+            }
+            if (!cueSectionsInstalled()) return false;
+        } catch (Throwable ignored) { }
+        return dialog == cueDialog && cueDialogActive; // not readable now: as last seen for this dialog
+    }
+
     static boolean cueSectionsOn() {
         if (!cueSectionsInstalled()) return false;
         Map<String, String> m = cueState();
@@ -551,7 +723,11 @@ public final class FilenamePatterns {
         String kind = stemFxOn(); // the example shows a version, with the kind that's on
         name = java.util.regex.Pattern.compile("__fx\\{([^|}]*)\\|([^}]*)\\}__").matcher(name)
             .replaceAll(m -> java.util.regex.Matcher.quoteReplacement(kind == null ? "" : m.group(1) + kind + m.group(2)));
-        if (name.indexOf(NamePattern.CUE_TOKEN) < 0 && name.indexOf(NamePattern.CUE_NO_TOKEN) < 0) return name;
+        if (name.contains(NamePattern.FX_TAG_TOKEN)) {
+            name = kind == null ? NamePattern.dropStemVersion(name) : name.replace(NamePattern.FX_TAG_TOKEN, kind);
+        }
+        if (name.indexOf(NamePattern.CUE_TOKEN) < 0 && name.indexOf(NamePattern.CUE_NO_TOKEN) < 0
+            && name.indexOf(NamePattern.CUE_TAG_TOKEN) < 0 && name.indexOf(NamePattern.CUE_NO_TAG_TOKEN) < 0) return name;
         String cue = "Cue";
         Map<String, String> m = cueState();
         if (m != null) {
@@ -559,14 +735,14 @@ public final class FilenamePatterns {
                 if (e.getKey().startsWith("tick:") && "true".equalsIgnoreCase(e.getValue())) { cue = e.getKey().substring(5); break; }
             }
         }
-        return name.replace(NamePattern.CUE_NO_TOKEN, "01").replace(NamePattern.CUE_TOKEN, cue);
+        return name.replace(NamePattern.CUE_NO_TOKEN, "01").replace(NamePattern.CUE_TOKEN, cue)
+            .replace(NamePattern.CUE_NO_TAG_TOKEN, "01").replace(NamePattern.CUE_TAG_TOKEN, cue);
     }
 
     /** As Bitwig names a project in its own default export name: its name, else its title, else "Project". */
     private static String nameFolder;
     private static long nameAt;
     private static String nameCache;
-    private static boolean nameLogged;
 
     /**
      * The project's name as its .bwproject file is called (0.11.3). Bitwig's own name (Fhl(), what its
@@ -594,13 +770,6 @@ public final class FilenamePatterns {
                         if (all != null) for (java.io.File f : all) if (best == null || f.lastModified() > best.lastModified()) best = f;
                         file = best == null ? null : best.getName().substring(0, best.getName().length() - ".bwproject".length());
                         nameFolder = key; nameAt = now; nameCache = file;
-                        if (!nameLogged) {
-                            nameLogged = true;
-                            String odi = "";
-                            try { odi = p.odI(); } catch (Throwable ignored) { }
-                            log("project name: Fhl \"" + n + "\", odI \"" + odi + "\", folder " + folder + ", .bwproject files "
-                                + (all == null ? "none" : all.length) + ", using \"" + file + "\"");
-                        }
                     }
                 }
             }

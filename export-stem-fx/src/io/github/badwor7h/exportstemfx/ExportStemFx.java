@@ -33,14 +33,14 @@ public final class ExportStemFx {
     static Bml.Mod mod() {
         return Handle.MOD;
     }
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.0.1";
 
     /** The project of the dialog being built. */
     private static final ThreadLocal<CmH> BUILDING = new ThreadLocal<>();
 
     static {
         try {
-            System.getProperties().put(FxNames.PROPERTY, FxNames.TOKEN); // Filename Patterns knows we are installed
+            System.getProperties().put(FxNames.PROPERTY, FxNames.TOKEN + "," + FxNames.TAG); // Filename Patterns knows we are installed, and that "[Stem Version]" is understood
             System.getProperties().put(FxNames.ACTIVE, (java.util.function.Supplier<String>) Toggles::firstOn); // [Stem Version] shows only while an icon is on, with its name in the example
             // Export Snapshots saves and puts back the icons, as it does Cue Sections' state
             System.getProperties().put("io.github.badwor7h.export-stem-fx.state.get", (java.util.function.Supplier<java.util.Map<String, String>>) Toggles::state);
@@ -60,6 +60,7 @@ public final class ExportStemFx {
             // not ready yet
         }
     }
+
 
     static void log(String s, Throwable t) {
         try {
