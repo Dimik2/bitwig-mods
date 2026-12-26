@@ -1,0 +1,125 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "remember-window-layout",
+    "name": "Interface: Remember Window Layout",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Bitwig opens with its windows where you left them: same monitor, position, size and maximized state, remembered separately for each combination of monitors. Fixes Bitwig forgetting or swapping its windows in the multi-monitor display profiles.",
+    "area": "Interface",
+    "documentation": "readme",
+    "tags": [
+      "window",
+      "monitor",
+      "dual display",
+      "position",
+      "maximized"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.rememberwindowlayout.WindowLayout"
+  },
+  "targets": {
+    "aDE.H_": {
+      "kind": "method",
+      "owner": "aDE",
+      "name": "H_",
+      "descriptor": "()V"
+    },
+    "aDE.beI": {
+      "kind": "method",
+      "owner": "aDE",
+      "name": "beI",
+      "descriptor": "(Z)V"
+    },
+    "com.bitwig.flt.prefs.p1W.rw3": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/prefs/p1W",
+      "name": "rw3",
+      "descriptor": "()V"
+    },
+    "aDE.iy_": {
+      "kind": "method",
+      "owner": "aDE",
+      "name": "iy_",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "windows-made",
+      "target": "aDE.H_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "windowsMade",
+        "descriptor": "(LaDE;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "windows-shown",
+      "target": "aDE.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "windowsShown",
+        "descriptor": "(LaDE;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "windows-moved",
+      "target": "com.bitwig.flt.prefs.p1W.rw3",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "windowsMoved",
+        "descriptor": "(Lcom/bitwig/flt/prefs/p1W;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "windows-closing",
+      "target": "aDE.iy_",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "windowsClosing",
+        "descriptor": "(LaDE;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

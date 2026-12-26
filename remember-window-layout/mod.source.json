@@ -1,0 +1,45 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "remember-window-layout",
+    "name": "Interface: Remember Window Layout",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Bitwig opens with its windows where you left them: same monitor, position, size and maximized state, remembered separately for each combination of monitors. Fixes Bitwig forgetting or swapping its windows in the multi-monitor display profiles.",
+    "area": "Interface",
+    "documentation": "readme",
+    "tags": [
+      "window",
+      "monitor",
+      "dual display",
+      "position",
+      "maximized"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
