@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "sort-tracks-by-clip-start",
+    "name": "Arranger: Sort Tracks by Clip Start",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Sorts the selected tracks by when their first arranger clip starts, earliest on top. In the track right-click menu, and a Bitwig action you can give a shortcut. One Undo step.",
+    "area": "Arranger",
+    "documentation": "readme",
+    "tags": [
+      "arranger",
+      "tracks",
+      "sort",
+      "clips",
+      "organize"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [],
+  "opens": [
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "sort_icon": {
+      "kind": "bitwig",
+      "path": "icons/sort_mode.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+mout/
+dist/
+kit/
+fout/
+*.class
+.DS_Store
+mhooks.json
+tout/
