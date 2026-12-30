@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "missing-files-enhancements",
+    "name": "Project: Missing Files Enhancements",
+    "version": "0.3.0",
+    "author": "BADWOR7H",
+    "description": "Makes missing files easier to get back. Find All recognizes renamed, moved and converted files around where they were, without asking for a folder, and offers similar files when it isn't sure; a missing file's last location shows above the waveform preview; Replace takes the same audio in another format; Show Clips in Arrangement selects and flashes the clips that use a file.",
+    "area": "Project",
+    "documentation": "readme",
+    "tags": [
+      "project",
+      "files",
+      "missing files",
+      "samples",
+      "arranger"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "clip_icon": {
+      "kind": "bitwig",
+      "path": "icons/detail_editor/clips_isolated.svg"
+    }
+  }
+}

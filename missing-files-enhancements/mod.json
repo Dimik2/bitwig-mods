@@ -1,0 +1,389 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "missing-files-enhancements",
+    "name": "Project: Missing Files Enhancements",
+    "version": "0.3.0",
+    "author": "BADWOR7H",
+    "description": "Makes missing files easier to get back. Find All recognizes renamed, moved and converted files around where they were, without asking for a folder, and offers similar files when it isn't sure; a missing file's last location shows above the waveform preview; Replace takes the same audio in another format; Show Clips in Arrangement selects and flashes the clips that use a file.",
+    "area": "Project",
+    "documentation": "readme",
+    "tags": [
+      "project",
+      "files",
+      "missing files",
+      "samples",
+      "arranger"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.missingfiles.MissingFiles"
+  },
+  "targets": {
+    "cMk.beI": {
+      "kind": "method",
+      "owner": "cMk",
+      "name": "beI",
+      "descriptor": "(LdMt;Leoq;Ljava/util/List;Leqw;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.btF.sCA": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/btF",
+      "name": "sCA",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/uXa;)V"
+    },
+    "com.bitwig.graphics.ijY.GwM": {
+      "kind": "method",
+      "owner": "com/bitwig/graphics/ijY",
+      "name": "GwM",
+      "descriptor": "()V"
+    },
+    "cMk.Gef": {
+      "kind": "method",
+      "owner": "cMk",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/bMt;)V"
+    },
+    "cEA.beI": {
+      "kind": "method",
+      "owner": "cEA",
+      "name": "beI",
+      "descriptor": "(LDp;Lcom/bitwig/flt/document/core/iface/bMt;LJy;ZZZ)LcEA;"
+    },
+    "cEA.Gef": {
+      "kind": "method",
+      "owner": "cEA",
+      "name": "Gef",
+      "descriptor": "(LDp;Lcom/bitwig/flt/document/core/iface/bMt;LJy;ZZZ)V"
+    },
+    "dXL.IvP": {
+      "kind": "method",
+      "owner": "dXL",
+      "name": "IvP",
+      "descriptor": "(LdwF;)V"
+    },
+    "cMk.Gef-2": {
+      "kind": "method",
+      "owner": "cMk",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/rMD;)V"
+    },
+    "dBz.byf": {
+      "kind": "method",
+      "owner": "dBz",
+      "name": "byf",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "cMk.fBD": {
+      "kind": "method",
+      "owner": "cMk",
+      "name": "fBD",
+      "descriptor": "()V"
+    },
+    "com.bitwig.windowing_system.Jpp.wGt": {
+      "kind": "method",
+      "owner": "com/bitwig/windowing_system/Jpp",
+      "name": "wGt",
+      "descriptor": "()V"
+    },
+    "cMk.beI-2": {
+      "kind": "method",
+      "owner": "cMk",
+      "name": "beI",
+      "descriptor": "(Ljava/io/File;)V"
+    },
+    "cMc.scr": {
+      "kind": "method",
+      "owner": "cMc",
+      "name": "scr",
+      "descriptor": "()V"
+    },
+    "cLX.beI": {
+      "kind": "method",
+      "owner": "cLX",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/windowing_system/Jpp;)V"
+    },
+    "cLX.fpX": {
+      "kind": "method",
+      "owner": "cLX",
+      "name": "fpX",
+      "descriptor": "()V"
+    },
+    "com.bitwig.windowing_system.Jpp.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/windowing_system/Jpp",
+      "name": "beI",
+      "descriptor": "(LKpw;)V"
+    },
+    "cLW.beI": {
+      "kind": "method",
+      "owner": "cLW",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/rMD;Ljava/io/File;)V"
+    },
+    "cMc": {
+      "kind": "class",
+      "class": "cMc"
+    },
+    "cMc.Bqk": {
+      "kind": "field",
+      "owner": "cMc",
+      "name": "Bqk",
+      "descriptor": "Ljava/io/File;"
+    },
+    "cMc.sCA": {
+      "kind": "field",
+      "owner": "cMc",
+      "name": "sCA",
+      "descriptor": "Ljava/util/List;"
+    },
+    "cMk.iMb": {
+      "kind": "field",
+      "owner": "cMk",
+      "name": "iMb",
+      "descriptor": "LKG;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "file-menu",
+      "target": "cMk.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fileMenu",
+        "descriptor": "(LcMk;LdMt;Leoq;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "lane-drawing",
+      "target": "com.bitwig.flt.widget.core.timeline.btF.sCA",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "laneDrawing",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/btF;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "lane-drawn",
+      "target": "com.bitwig.flt.widget.core.timeline.btF.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.graphics.ijY.GwM",
+        "occurrence": 4
+      },
+      "bridge": {
+        "method": "laneDrawn",
+        "descriptor": "(Lcom/bitwig/graphics/ijY;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "list-built",
+      "target": "cMk.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "listBuilt",
+        "descriptor": "(LcMk;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "list-preview",
+      "target": "cMk.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cEA.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "listPreview",
+        "descriptor": "(LDp;Lcom/bitwig/flt/document/core/iface/bMt;LJy;ZZZ)LcEA;",
+        "args": []
+      }
+    },
+    {
+      "id": "preview-first",
+      "target": "cEA.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "previewFirst",
+        "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "file-selected",
+      "target": "cMk.Gef-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fileSelected",
+        "descriptor": "(LcMk;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "find-all-button",
+      "target": "cMk.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dBz.byf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "findAllButton",
+        "descriptor": "(LdBz;Ljava/lang/String;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "find-all",
+      "target": "cMk.fBD",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "findAll",
+        "descriptor": "(LcMk;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "find-all-dialog",
+      "target": "cMk.fBD",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.windowing_system.Jpp.wGt",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "findAllDialog",
+        "descriptor": "(Lcom/bitwig/windowing_system/Jpp;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "find-all-folder",
+      "target": "cMk.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cMc.scr",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "findAllInFolder",
+        "descriptor": "(LcMc;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "find-one-folder",
+      "target": "cLX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cMc.scr",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "findOneInFolder",
+        "descriptor": "(LcMc;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "replace-types",
+      "target": "cLX.fpX",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.windowing_system.Jpp.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "replaceTypes",
+        "descriptor": "(Lcom/bitwig/windowing_system/Jpp;LKpw;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "replace-chosen",
+      "target": "cLX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cLW.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "replaceChosen",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/rMD;Ljava/io/File;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "cMc",
+    "cMc.Bqk",
+    "cMc.sCA",
+    "cMk.iMb"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "clip_icon": {
+      "kind": "bitwig",
+      "path": "icons/detail_editor/clips_isolated.svg"
+    }
+  }
+}
