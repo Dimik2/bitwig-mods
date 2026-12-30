@@ -1,9 +1,13 @@
 package io.github.badwor7h.missingfiles;
 
+import bitwig.obf.Km;   // what the preview shows
 import bitwig.obf.MkI;  // a file's state
 import bitwig.obf.NVD;  // a listener
 import bitwig.obf.cMk;  // the Project panel's file list
 import bitwig.obf.Fx;   // file types' icons
+import bitwig.obf.SYP;  // a width from and to
+import bitwig.obf.Xyf;  // Bitwig's standard sizes
+import bitwig.obf.dBz;  // a button
 import bitwig.obf.dYb;  // a place whose widget follows a value
 import bitwig.obf.dYq;  // widgets in lines, as words in a text
 import bitwig.obf.dXL;  // a row or column of widgets
@@ -14,13 +18,18 @@ import bitwig.obf.dvR;  // a text
 import bitwig.obf.dwF;  // a widget
 import bitwig.obf.dvU;  // how a text is cut off
 import bitwig.obf.dwy;  // a text
+import bitwig.obf.eiA;  // the buttons' styles
+import bitwig.obf.eix;  // a button's style
+import bitwig.obf.ekI;  // the look of one of its states
 import bitwig.obf.ekS;  // a theme colour
 import bitwig.obf.ekg;  // the theme
 import bitwig.obf.eld;  // a font of the theme
+import bitwig.obf.emc;  // a button's style
 import bitwig.obf.gJn;  // a width rule: may get narrower than its text
 import bitwig.obf.lsH;  // an observable value
 import bitwig.obf.drf;  // Bitwig's UI
 import com.bitwig.base.geom.JDx; // an alignment
+import com.bitwig.base.platform.Platform; // opens folders with the system's file manager
 import com.bitwig.flt.document.core.iface.OCz; // where a file was on some computer
 import com.bitwig.flt.document.core.iface.rMD; // a file the project uses
 import com.bitwig.flt.packaging.core.Hvv; // a file of a package
@@ -29,16 +38,19 @@ import com.bitwig.ramona.core.EO;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
- * A missing file's name and last known path above the waveform preview, laid out as Bitwig shows a
- * present file's name and location there. Folders that are gone are dimmed. UI thread only.
+ * Where a file is, above the waveform preview, as Bitwig shows it in the browser: a title and the
+ * folders, which open with a click. For a missing file its name and last known path, with the folders
+ * that are gone dimmed. UI thread only.
  */
 final class LastPath {
+    /** One folder of a path. {@code folder} null: nothing to open. */
+    private record Part(String name, File folder, boolean gone) { }
+
     /** What's shown: {@code title} is LAST LOCATION or PACKAGE. A new object each time, so the widget is built again. */
-    private record Shown(String name, String icon, String title, List<String> parts, int exist, String tooltip) {
+    private record Shown(String name, String icon, String title, List<Part> parts, String tooltip) {
         @Override public boolean equals(Object o) { return this == o; }
         @Override public int hashCode() { return System.identityHashCode(this); }
     }
@@ -119,27 +131,26 @@ final class LastPath {
         String path = path(f);
         Hvv packaged = f.MgQ();
         if (path.isEmpty() && packaged != null) {
-            return new Shown(f.sCA(), icon, "PACKAGE", List.of(packaged.beI().beI(), packaged.beI().Gef()), 2, packaged.toString());
+            List<Part> parts = List.of(new Part(packaged.beI().beI(), null, false), new Part(packaged.beI().Gef(), null, false));
+            return new Shown(f.sCA(), icon, "PACKAGE", parts, packaged.toString());
         }
-        if (path.isEmpty()) return new Shown(f.sCA(), icon, "LAST LOCATION", List.of("Not known"), 0, null);
-        String folder = path.replace('\\', '/');
-        folder = folder.substring(0, Math.max(0, folder.lastIndexOf('/')));
-        List<String> parts = new ArrayList<>(Arrays.asList(folder.split("/")));
-        parts.removeIf(String::isEmpty);
-        int exist = 0;
-        File at = new File("/");
-        for (String part : parts) {
-            at = new File(at, part);
-            if (!at.isDirectory()) break;
-            exist++;
-        }
-        // the same start as Bitwig's: the home folder or the disk, not everything above it
-        int skip = 0;
+        if (path.isEmpty()) return new Shown(f.sCA(), icon, "LAST LOCATION", List.of(new Part("Not known", null, true)), null);
+        return new Shown(f.sCA(), icon, "LAST LOCATION", parts(new File(path.replace('\\', '/')).getParentFile()), path);
+    }
+
+    /** The folders down to this one, from the home folder or the disk on, as Bitwig's browser shows them. */
+    private static List<Part> parts(File folder) {
         String home = System.getProperty("user.home", "");
-        if (!home.isEmpty() && (folder + "/").startsWith(home + "/")) skip = home.split("/").length - 2;
-        else if (folder.startsWith("/Volumes/")) skip = 1;
-        skip = Math.max(0, Math.min(skip, parts.size() - 1));
-        return new Shown(f.sCA(), icon, "LAST LOCATION", List.copyOf(parts.subList(skip, parts.size())), Math.max(0, exist - skip), path);
+        List<Part> out = new ArrayList<>();
+        for (File at = folder; at != null; at = at.getParentFile()) {
+            String name = at.getName();
+            if (name.isEmpty()) name = at.getPath().replace("\\", "").replace("/", ""); // a disk on Windows, such as C:
+            if (name.isEmpty()) break;
+            boolean there = at.isAbsolute() && at.isDirectory();
+            out.add(0, new Part(name, there ? at : null, !there));
+            if (at.getPath().equals(home) || "/Volumes".equals(at.getParent())) break;
+        }
+        return out;
     }
 
     /** The path Bitwig looked at last, else one the project remembers, also from another computer. "" when there's none. */
@@ -155,7 +166,6 @@ final class LastPath {
     private dwF build(Shown s) {
         if (s == null) return null;
         ekg theme = com.bitwig.flt.app.Hvv.mEL().oiY();
-        ekS quiet = (ekS) theme.Q1().ie();
 
         dXL head = dXL.fpX();
         head.unz(0.5f);
@@ -174,17 +184,57 @@ final class LastPath {
         head.IvP(name);
         head.sCA(20L);
 
+        dXL all = dXL.Gef(2, new dwF[] { head, title(s.title), tile(s.parts, null) });
+        if (s.tooltip != null) all.zzi(s.tooltip);
+        return all;
+    }
+
+    /** For a file that's there: what replaces the plain path Bitwig shows without a title. It follows the preview. */
+    static dwF location(Km shown) {
+        dYb place = dYb.IKw();
+        place.beI((bitwig.obf.dLt) o -> {
+            String folder = (String) o;
+            if (folder == null || folder.isEmpty()) return null;
+            List<Part> parts = parts(new File(folder));
+            if (parts.isEmpty()) return null;
+            dXL all = dXL.Gef(2, new dwF[] { title("LOCATION"), tile(parts, shown) });
+            all.zzi(folder);
+            return all;
+        });
+        doI.beI((EO) place.TaR(), shown.fmw());
+        return place;
+    }
+
+    private static dwF title(String text) {
+        dvR title = dvR.Heb(text);
+        title.beI((eld) com.bitwig.flt.app.Hvv.mEL().oiY().jao().mEL());
+        return doV.beI(title, 4, 4, 12, 0);
+    }
+
+    /** {@code shown}: the file that's in the last folder, null when it's missing. */
+    private static dwF tile(List<Part> parts, Km shown) {
+        ekg theme = com.bitwig.flt.app.Hvv.mEL().oiY();
+        ekS quiet = (ekS) theme.Q1().dYz();
+        eix link = link(theme);
         dYq path = dYq.LXi();
         path.sCA(0);
         path.Anf(0);
         path.dNa(true);
-        for (int i = 0; i < s.parts.size(); i++) {
-            dvR part = dvR.Heb(s.parts.get(i));
-            if (i >= s.exist) part.sCA(quiet);
-            doV box = doV.beI(part, i == 0 ? 0 : 4, 4, 1, 1);
+        for (int i = 0; i < parts.size(); i++) {
+            Part part = parts.get(i);
+            boolean last = i == parts.size() - 1;
+            dwF box;
+            if (part.folder != null) {
+                box = button(part, last ? shown : null, link);
+                if (i == 0) box.Bqk(0.0f);
+            } else {
+                dvR text = dvR.Heb(part.name);
+                if (part.gone) text.sCA(quiet);
+                box = doV.beI(text, i == 0 ? 0 : 4, 4, 1, 1);
+            }
             box.beI(JDx.Bqk);
             path.IvP(box);
-            if (i < s.parts.size() - 1) {
+            if (!last) {
                 dvR slash = dvR.Heb("/");
                 slash.beI(JDx.Bqk);
                 slash.sCA(quiet);
@@ -194,11 +244,53 @@ final class LastPath {
         doV tile = doV.beI(path, 4, 0, 3, 3);
         tile.beI(theme.pUD().qJX());
         tile.cCV(true);
+        return tile;
+    }
 
-        dvR title = dvR.Heb(s.title);
-        title.beI((eld) theme.jao().mEL());
-        dXL all = dXL.Gef(2, new dwF[] { head, doV.beI(title, 4, 4, 12, 0), tile });
-        if (s.tooltip != null) all.zzi(s.tooltip);
-        return all;
+    /** Plain text, grey as the folders in Bitwig's browser, and white under the mouse. */
+    private static eix link(ekg theme) {
+        eix style = eiA.beI(theme, "Folder link", 1.0);
+        style.PJ3().beI((ekS) theme.Q1().ie());
+        style.Gef((ekI) style.PJ3().Bqk());
+        style.BCC().beI((ekS) theme.Q1().fBD());
+        style.LYs().beI((ekS) theme.Q1().fBD());
+        return style;
+    }
+
+    /** A folder that opens with a click. The last one opens with the file selected. */
+    private static dwF button(Part part, Km shown, eix link) {
+        dBz button = dBz.wLf(part.name);
+        button.beI((emc) link);
+        button.a_(new SYP(0L, 180L)); // Bitwig's own limits for a folder in the browser
+        button.Gef(Xyf.beI);
+        button.zzi(shown == null ? "Open " + part.folder.getPath() : "Show the file in " + part.folder.getPath());
+        button.sCA(() -> open(button, part.folder, shown));
+        return button;
+    }
+
+    private static void open(dwF at, File folder, Km shown) {
+        try {
+            File file = shown == null || shown.Bqk() == null || shown.Bqk().mEL() == null ? null : shown.Bqk().mEL().beI();
+            if (file != null && file.isFile()) {
+                drf.EO().Gef(at, file); // Bitwig's Show in Finder / Explorer
+                return;
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            MissingFiles.fail("showing the file failed", failure);
+        }
+        if (!folder.isDirectory()) {
+            MissingFiles.toast(folder.getName() + " isn't there any more");
+            return;
+        }
+        Thread thread = new Thread(() -> {
+            try {
+                Platform.beI(folder.getPath());
+            } catch (Throwable t) {
+                MissingFiles.fail("opening a folder failed", t);
+                drf.EO().asyncExec(() -> MissingFiles.toast("Couldn't open " + folder.getName()));
+            }
+        }, MissingFiles.ID + "-open");
+        thread.setDaemon(true);
+        thread.start();
     }
 }

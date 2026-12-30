@@ -1,5 +1,9 @@
 package io.github.badwor7h.missingfiles;
 
+import bitwig.obf.Km;   // what the preview shows
+import bitwig.obf.cFJ;  // builds the preview's details
+import bitwig.obf.dAc;  // a widget
+import bitwig.obf.dYb;  // a place whose widget follows a value
 import bitwig.obf.EnZ;  // a background task
 import bitwig.obf.Kpw;  // a file type
 import bitwig.obf.cEA;  // the preview: a file's name, location, details and waveform
@@ -36,7 +40,7 @@ import java.util.List;
  */
 public final class MissingFiles {
     static final String ID = "missing-files-enhancements";
-    static final String VERSION = "0.3.0";
+    static final String VERSION = "0.3.2";
     static final Bml.Mod MOD = Bml.mod(ID);
 
     private MissingFiles() { }
@@ -109,6 +113,28 @@ public final class MissingFiles {
             fail("adding the last path failed", t);
         }
         column.IvP(first);
+    }
+
+    private static Km located;
+
+    /** The preview's location is being built. Without a browser it's the Project panel's. */
+    @Hook(target = cFJ.class, method = "beI(LJy;LKm;)LdwF;", at = At.ENTRY, id = "location")
+    public static void location(@Arg(0) Jy browser, @Arg(1) Km shown) {
+        located = browser == null ? shown : null;
+    }
+
+    /** Bitwig puts the plain path here for a file that isn't from the browser: ours has a title and folders to click. */
+    @Hook(target = cFJ.class, method = "beI(LJy;LKm;)LdwF;", at = At.REPLACE_CALL, callOwner = dYb.class, call = "Gef(LdAc;)V", occurrence = 1, id = "location-plain")
+    public static void locationPlain(dYb place, dAc plain) {
+        Km shown = located;
+        located = null;
+        dAc ours = null;
+        try {
+            if (shown != null) ours = LastPath.location(shown);
+        } catch (Throwable t) {
+            fail("showing the location failed", t);
+        }
+        place.Gef(ours != null ? ours : plain);
     }
 
     /** Another file is selected in the list. */

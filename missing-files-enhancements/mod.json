@@ -3,9 +3,9 @@
   "mod": {
     "id": "missing-files-enhancements",
     "name": "Project: Missing Files Enhancements",
-    "version": "0.3.0",
+    "version": "0.3.2",
     "author": "BADWOR7H",
-    "description": "Makes missing files easier to get back. Find All recognizes renamed, moved and converted files around where they were, without asking for a folder, and offers similar files when it isn't sure; a missing file's last location shows above the waveform preview; Replace takes the same audio in another format; Show Clips in Arrangement selects and flashes the clips that use a file.",
+    "description": "Makes missing files easier to get back. Find All recognizes renamed, moved and converted files around where they were, without asking for a folder, and offers similar files when it isn't sure; a file's location, or a missing file's last one, shows above the waveform preview with folders that open with a click; Replace takes the same audio in another format; Show Clips in Arrangement selects and flashes the clips that use a file.",
     "area": "Project",
     "documentation": "readme",
     "tags": [
@@ -67,6 +67,18 @@
       "owner": "dXL",
       "name": "IvP",
       "descriptor": "(LdwF;)V"
+    },
+    "cFJ.beI": {
+      "kind": "method",
+      "owner": "cFJ",
+      "name": "beI",
+      "descriptor": "(LJy;LKm;)LdwF;"
+    },
+    "dYb.Gef": {
+      "kind": "method",
+      "owner": "dYb",
+      "name": "Gef",
+      "descriptor": "(LdAc;)V"
     },
     "cMk.Gef-2": {
       "kind": "method",
@@ -233,6 +245,34 @@
       "bridge": {
         "method": "previewFirst",
         "descriptor": "(LdXL;LdwF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "location",
+      "target": "cFJ.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "location",
+        "descriptor": "(LJy;LKm;)V",
+        "args": [
+          "arg0",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "location-plain",
+      "target": "cFJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYb.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "locationPlain",
+        "descriptor": "(LdYb;LdAc;)V",
         "args": []
       }
     },
