@@ -1,0 +1,1198 @@
+{
+ "manifest_version": 2,
+ "mod": {
+  "id": "liquid-glass",
+  "name": "Interface: Liquid Glass",
+  "version": "0.1.0",
+  "author": "BADWOR7H",
+  "description": "Turns Bitwig's grey interface into see-through glass on macOS: Liquid Glass, frosted blur or your wallpaper's tint behind the window, with separate opacity for panels, lists, devices, buttons and menus. macOS only.",
+  "area": "Interface",
+  "documentation": "readme",
+  "tags": [
+   "glass",
+   "transparency",
+   "interface",
+   "look",
+   "macOS"
+  ]
+ },
+ "built_against": {
+  "bitwig_version": "6.1.10",
+  "platform": "macos",
+  "architecture": "universal"
+ },
+ "targets": {
+  "egT-sxw-15208": {
+   "kind": "method",
+   "owner": "egT",
+   "name": "sxw",
+   "descriptor": "(Ldws;)LiK;"
+  },
+  "mew-oUy-57151": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.mew",
+   "name": "oUy",
+   "descriptor": "(LiK;)V"
+  },
+  "dws-a_-63342": {
+   "kind": "method",
+   "owner": "dws",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "dws-oUy-63342": {
+   "kind": "method",
+   "owner": "dws",
+   "name": "oUy",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "doR-a_-62981": {
+   "kind": "method",
+   "owner": "doR",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "dAa-PDZ-73456": {
+   "kind": "method",
+   "owner": "dAa",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;DDDD)V"
+  },
+  "dAa-PDZ-63892": {
+   "kind": "method",
+   "owner": "dAa",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;DDDDLjava/util/EnumSet;)V"
+  },
+  "doR-t3-62981": {
+   "kind": "method",
+   "owner": "doR",
+   "name": "t3",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "dAa-sxw-92680": {
+   "kind": "method",
+   "owner": "dAa",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "dOR-sxw-62725": {
+   "kind": "method",
+   "owner": "dOR",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "dPb-sxw-62877": {
+   "kind": "method",
+   "owner": "dPb",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "aOX-a_-62758": {
+   "kind": "method",
+   "owner": "aOX",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "nB3-a_-33933": {
+   "kind": "method",
+   "owner": "com.bitwig.flt.widget.core.device.nB3",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "beK-a_-62824": {
+   "kind": "method",
+   "owner": "beK",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "beD-a_-62761": {
+   "kind": "method",
+   "owner": "beD",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "beY-a_-62950": {
+   "kind": "method",
+   "owner": "beY",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "bdJ-a_-62807": {
+   "kind": "method",
+   "owner": "bdJ",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "aAd-a_-62754": {
+   "kind": "method",
+   "owner": "aAd",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "aCg-a_-62797": {
+   "kind": "method",
+   "owner": "aCg",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "aJh-a_-62862": {
+   "kind": "method",
+   "owner": "aJh",
+   "name": "a_",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "bcQ-sxw-80465": {
+   "kind": "method",
+   "owner": "bcQ",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;ZLfx;)V"
+  },
+  "dXW-sxw-75122": {
+   "kind": "method",
+   "owner": "dXW",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V"
+  },
+  "zNp-sxw-71705": {
+   "kind": "method",
+   "owner": "com.bitwig.flt.widget.core.timeline.zNp",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;DDLcom/bitwig/base/geom/PPh;)V"
+  },
+  "mew-sxw-67759": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.mew",
+   "name": "sxw",
+   "descriptor": "(DDDDLiK;)V"
+  },
+  "dVk-sxw-81075": {
+   "kind": "method",
+   "owner": "dVk",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Lcom/bitwig/base/geom/xF;I)V"
+  },
+  "aFy-sxw-62983": {
+   "kind": "method",
+   "owner": "aFy",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "mew-Nr-46446": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.mew",
+   "name": "Nr",
+   "descriptor": "()V"
+  },
+  "dJn-sxw-79236": {
+   "kind": "method",
+   "owner": "dJn",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;LdJh;)V"
+  },
+  "iK-sxw-12344": {
+   "kind": "method",
+   "owner": "iK",
+   "name": "sxw",
+   "descriptor": "(LiK;F)LiK;"
+  },
+  "dJm-sxw-79227": {
+   "kind": "method",
+   "owner": "dJm",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;LdJh;)V"
+  },
+  "aup-sxw-63278": {
+   "kind": "method",
+   "owner": "aup",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "aup-sxw-1942": {
+   "kind": "method",
+   "owner": "aup",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Lcom/bitwig/base/geom/PPh;LiK;)V"
+  },
+  "avx-oUy-63358": {
+   "kind": "method",
+   "owner": "avx",
+   "name": "oUy",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "bAT-sxw-62617": {
+   "kind": "method",
+   "owner": "bAT",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "egG-sxw-13866": {
+   "kind": "method",
+   "owner": "egG",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;LiK;)V"
+  },
+  "Gvk-sxw-58803": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.Gvk",
+   "name": "sxw",
+   "descriptor": "(DLiK;)V"
+  },
+  "dOI-sxw-62644": {
+   "kind": "method",
+   "owner": "dOI",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;)V"
+  },
+  "IbV-PDZ-59532": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.IbV",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;DD)V"
+  },
+  "dAe-PDZ-92716": {
+   "kind": "method",
+   "owner": "dAe",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "dAg-PDZ-92734": {
+   "kind": "method",
+   "owner": "dAg",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "dAi-PDZ-92752": {
+   "kind": "method",
+   "owner": "dAi",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "dAd-PDZ-92707": {
+   "kind": "method",
+   "owner": "dAd",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "dAh-PDZ-92743": {
+   "kind": "method",
+   "owner": "dAh",
+   "name": "PDZ",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V"
+  },
+  "yMk-sxw-70155": {
+   "kind": "method",
+   "owner": "com.bitwig.flt.widget.core.timeline.yMk",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Lcom/bitwig/base/geom/PPh;DD)V"
+  },
+  "brq-sxw-3431": {
+   "kind": "method",
+   "owner": "brq",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;LNUv;DZZDDDD)V"
+  },
+  "dvT-PFc-4283": {
+   "kind": "method",
+   "owner": "dvT",
+   "name": "PFc",
+   "descriptor": "()V"
+  },
+  "dqc-sxw-65725": {
+   "kind": "method",
+   "owner": "dqc",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;D)V"
+  },
+  "rp2-getBoolValue-4075": {
+   "kind": "method",
+   "owner": "rp2",
+   "name": "getBoolValue",
+   "descriptor": "()Z"
+  },
+  "vTe-sxw-50042": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.render_commands.vTe",
+   "name": "sxw",
+   "descriptor": "()Lcom/bitwig/graphics/mew;"
+  }
+ },
+ "hooks": [
+  {
+   "id": "widget-background",
+   "target": "dws-oUy-63342",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "dws-a_-63342",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "backing",
+    "descriptor": "(Ldws;Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "plain-background",
+   "target": "dws-a_-63342",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "background",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "frame-colour",
+   "target": "doR-a_-62981",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "frameColour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "frame-shape",
+   "target": "doR-a_-62981",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "dAa-PDZ-73456",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "shape",
+    "descriptor": "(LdAa;Lcom/bitwig/graphics/mew;DDDD)V",
+    "args": []
+   }
+  },
+  {
+   "id": "frame-corners",
+   "target": "doR-t3-62981",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "dAa-sxw-92680",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "corners",
+    "descriptor": "(LdAa;Lcom/bitwig/graphics/mew;Ldws;DDDDLjava/util/EnumSet;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "time-field-colour-1",
+   "target": "dOR-sxw-62725",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "time-field-shape",
+   "target": "dOR-sxw-62725",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "dAa-PDZ-73456",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "shape",
+    "descriptor": "(LdAa;Lcom/bitwig/graphics/mew;DDDD)V",
+    "args": []
+   }
+  },
+  {
+   "id": "number-field-colour-1",
+   "target": "dPb-sxw-62877",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "number-field-shape",
+   "target": "dPb-sxw-62877",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "dAa-PDZ-63892",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "shapeWithCorners",
+    "descriptor": "(LdAa;Lcom/bitwig/graphics/mew;DDDDLjava/util/EnumSet;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "device-face",
+   "target": "aOX-a_-62758",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "gradientColour",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "device-row",
+   "target": "nB3-a_-33933",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "gradientColour",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "scene-colour-1",
+   "target": "beK-a_-62824",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "group-scene-colour-1",
+   "target": "beD-a_-62761",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "group-scene-colour-2",
+   "target": "beD-a_-62761",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "track-colour-row-colour-1",
+   "target": "beY-a_-62950",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "launcher-surround-colour-1",
+   "target": "bdJ-a_-62807",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "panel-aad-colour-1",
+   "target": "aAd-a_-62754",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "panel-acg-colour-1",
+   "target": "aCg-a_-62797",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "panel-ajh-colour-1",
+   "target": "aJh-a_-62862",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "launcher-slot-colour-1",
+   "target": "bcQ-sxw-80465",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "launcher-slot-colour-2",
+   "target": "bcQ-sxw-80465",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "launcher-slot-colour-3",
+   "target": "bcQ-sxw-80465",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "launcher-slot-end",
+   "target": "bcQ-sxw-80465",
+   "transform": "INSERT_BEFORE_FINAL_RETURN",
+   "bridge": {
+    "method": "done",
+    "descriptor": "()V",
+    "args": []
+   }
+  },
+  {
+   "id": "divider-enter",
+   "target": "dXW-sxw-75122",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "enter",
+    "descriptor": "(Ldws;Lcom/bitwig/graphics/mew;)V",
+    "args": [
+     "this",
+     "arg1"
+    ]
+   }
+  },
+  {
+   "id": "divider-colour-1",
+   "target": "dXW-sxw-75122",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "divider-end",
+   "target": "dXW-sxw-75122",
+   "transform": "INSERT_BEFORE_FINAL_RETURN",
+   "bridge": {
+    "method": "done",
+    "descriptor": "()V",
+    "args": []
+   }
+  },
+  {
+   "id": "lane-enter",
+   "target": "zNp-sxw-71705",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "enter",
+    "descriptor": "(Ldws;Lcom/bitwig/graphics/mew;)V",
+    "args": [
+     "this",
+     "arg1"
+    ]
+   }
+  },
+  {
+   "id": "lane-base",
+   "target": "zNp-sxw-71705",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-sxw-67759",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lane",
+    "descriptor": "(Lcom/bitwig/graphics/mew;DDDDLiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "scroll-shadow",
+   "target": "dVk-sxw-81075",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "scrollShadow",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "meter-track",
+   "target": "aFy-sxw-62983",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "meterTrack",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "meter-track-fill",
+   "target": "aFy-sxw-62983",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-Nr-46446",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lastFill",
+    "descriptor": "(Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "midi-light",
+   "target": "dJn-sxw-79236",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "iK-sxw-12344",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "light",
+    "descriptor": "(LiK;LiK;F)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "midi-light-track",
+   "target": "dJm-sxw-79227",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "iK-sxw-12344",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "light",
+    "descriptor": "(LiK;LiK;F)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "sampler-colour-1",
+   "target": "aup-sxw-63278",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "sampler-fill",
+   "target": "aup-sxw-63278",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-Nr-46446",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lastFill",
+    "descriptor": "(Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "sampler-area-colour-1",
+   "target": "aup-sxw-1942",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "sampler-area-fill",
+   "target": "aup-sxw-1942",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-Nr-46446",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lastFill",
+    "descriptor": "(Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "graph-colour-1",
+   "target": "avx-oUy-63358",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "graph-fill",
+   "target": "avx-oUy-63358",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-Nr-46446",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lastFill",
+    "descriptor": "(Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "range-display-colour-1",
+   "target": "bAT-sxw-62617",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "colour",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "range-display-fill",
+   "target": "bAT-sxw-62617",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-Nr-46446",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "lastFill",
+    "descriptor": "(Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "button",
+   "target": "egG-sxw-13866",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "button",
+    "descriptor": "(Ldws;LiK;)V",
+    "args": [
+     "arg2",
+     "arg12"
+    ]
+   }
+  },
+  {
+   "id": "button-colour-1",
+   "target": "egG-sxw-13866",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "Gvk-sxw-58803",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "buttonColour",
+    "descriptor": "(Lcom/bitwig/graphics/Gvk;DLiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "button-colour-2",
+   "target": "egG-sxw-13866",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "Gvk-sxw-58803",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "buttonColour",
+    "descriptor": "(Lcom/bitwig/graphics/Gvk;DLiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "button-colour-3",
+   "target": "egG-sxw-13866",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "Gvk-sxw-58803",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "buttonColour",
+    "descriptor": "(Lcom/bitwig/graphics/Gvk;DLiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "knob-body",
+   "target": "dOI-sxw-62644",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "IbV-PDZ-59532",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "knob",
+    "descriptor": "(Lcom/bitwig/graphics/IbV;Lcom/bitwig/graphics/mew;DD)V",
+    "args": []
+   }
+  },
+  {
+   "id": "knob-ring",
+   "target": "dOI-sxw-62644",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "knobRing",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-filled",
+   "target": "dAe-PDZ-92716",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 3
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-gradient-1",
+   "target": "dAg-PDZ-92734",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-gradient-2",
+   "target": "dAg-PDZ-92734",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-line",
+   "target": "dAi-PDZ-92752",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-square",
+   "target": "dAd-PDZ-92707",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 3
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-plain",
+   "target": "dAh-PDZ-92743",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 2
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "grid-label",
+   "target": "yMk-sxw-70155",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "textPatch",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "cue-name",
+   "target": "brq-sxw-3431",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "mew-oUy-57151",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "textPatch",
+    "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "popup-opened",
+   "target": "dvT-PFc-4283",
+   "transform": "INSERT_BEFORE_FINAL_RETURN",
+   "bridge": {
+    "method": "opened",
+    "descriptor": "(LdvT;)V",
+    "args": [
+     "this"
+    ]
+   }
+  },
+  {
+   "id": "timeline-picture",
+   "target": "dqc-sxw-65725",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "rp2-getBoolValue-4075",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "timelinePicture",
+    "descriptor": "(Lrp2;)Z",
+    "args": []
+   }
+  },
+  {
+   "id": "window-canvas",
+   "target": "vTe-sxw-50042",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "beforeRepaint",
+    "descriptor": "(Lcom/bitwig/graphics/zvK;)V",
+    "args": [
+     "this"
+    ]
+   }
+  }
+ ],
+ "opens": [
+  "dws-a_-63342"
+ ],
+ "helper": {
+  "jar": "helper.jar",
+  "class": "io.github.badwor7h.glass.SeeThrough"
+ },
+ "requires": [
+  {
+   "id": "preferences-composition-framework",
+   "min_version": "1.0.0"
+  }
+ ],
+ "resources": {
+  "readme": {
+   "kind": "file",
+   "path": "README.md",
+   "media_type": "text/markdown"
+  }
+ },
+ "registrations": [
+  {
+   "id": "preferences",
+   "consumer": "preferences-composition-framework",
+   "descriptor": "preferences.properties",
+   "jar": "helper.jar"
+  }
+ ]
+}
