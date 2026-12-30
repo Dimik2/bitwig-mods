@@ -2,7 +2,7 @@
 
 Cut the silence out of audio clips in one go: clips are split around their silent parts and those parts are deleted. A chart of the selected audio shows what stays and what goes while you drag the threshold, and the settings start from what the audio itself measures.
 
-**Download:** [`audio-clip-strip-silence-1.0.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/audio-clip-strip-silence-1.0.0/audio-clip-strip-silence-1.0.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/audio-clip-strip-silence-1.0.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=audio-clip-strip-silence&expanded=true)
+**Download:** [`audio-clip-strip-silence-1.0.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/audio-clip-strip-silence-1.0.1/audio-clip-strip-silence-1.0.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/audio-clip-strip-silence-1.0.1) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=audio-clip-strip-silence&expanded=true)
 
 ![Dragging the threshold line in the chart: the parts that will be removed turn grey, and the text counts them](demo.gif)
 
@@ -34,4 +34,4 @@ It also works on audio in the Editor: only the part you right-click is stripped,
 
 ## Changelog
 
-- **1.0.0**: first release.
+- **1.0.1**: first release.

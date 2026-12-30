@@ -3,7 +3,7 @@
   "mod": {
     "id": "audio-clip-strip-silence",
     "name": "Audio Editor: Strip Silence",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "BADWOR7H",
     "description": "Splits arranger audio clips around their silent parts and deletes those parts. A chart of the selected audio shows what stays while you drag the threshold, and the settings start from what the audio measures. With fades and Close gaps, for clips or whole tracks. One Undo step.",
     "area": "Audio Editor",

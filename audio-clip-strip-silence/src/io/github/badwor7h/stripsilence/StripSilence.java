@@ -52,6 +52,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
@@ -189,7 +190,7 @@ final class StripSilence {
 
     /** A right-click on audio that isn't selected, in the Editor: the event under the cursor, and which part of it. */
     private static void underCursor(YLc area, List<DyF> events, Map<DyF, double[]> clicked) {
-        for (Object o : area.BBg()) if (o instanceof DyF a) events.add(a);
+        for (Object o : area.BBg()) if (o instanceof DyF a && !events.contains(a)) events.add(a);
         if (events.size() != 1) return;
         DyF e = events.get(0);
         long parts;
@@ -204,21 +205,33 @@ final class StripSilence {
 
     /** The editor model of the panel the selection is in; track headers have none, so then the arranger's. */
     private static Pws editor(bju view) {
-        List<Object> panels = new ArrayList<>();
-        if (view instanceof bjt owned) {
-            panels.add(owned.BBg());
-            if (owned.BBg() instanceof LVL section) panels.add(section.gG_()); // the panel it belongs to
-        }
-        if (timeline() != null) panels.add(timeline().BBg());
-        for (Object o : panels)
-            if (o instanceof Eoh panel && panel.gm_() != null && panel.gm_().lY_() != null) return panel.gm_(); // Bitwig's split needs its tempo map
-        return null;
+        Pws found = editor(() -> view instanceof bjt owned ? owned.BBg() : null);
+        // Only when that has none: asking the arranger's own area for the panel above it throws.
+        if (found == null) found = editor(() -> view instanceof bjt owned && owned.BBg() instanceof LVL section ? section.gG_() : null);
+        if (found == null) found = editor(() -> timeline() == null ? null : timeline().BBg());
+        return found;
     }
 
+    /** That panel's editor, or null when there's no such panel, or no editor that Bitwig's split can use. */
+    private static Pws editor(Supplier<Object> panel) {
+        try {
+            Pws editor = panel.get() instanceof Eoh p ? p.gm_() : null;
+            return editor != null && editor.lY_() != null ? editor : null; // the split needs its tempo map
+        } catch (RuntimeException e) {
+            return null; // Bitwig has none here
+        }
+    }
+
+    /** Only Bounce in Place needs it, so without one the rest still works. */
     private static Duo panel(bju view, boolean fromTracks) {
-        if (!fromTracks && view.unz() instanceof Duo d) return d; // the selection model is the panel itself
-        bju clips = timeline() == null ? null : timeline().lU_().MgQ();
-        return clips != null && clips.unz() instanceof Duo d ? d : null;
+        try {
+            if (!fromTracks && view.unz() instanceof Duo d) return d; // the selection model is the panel itself
+            bju clips = timeline() == null ? null : timeline().lU_().MgQ();
+            return clips != null && clips.unz() instanceof Duo d ? d : null;
+        } catch (RuntimeException e) {
+            Log.log("no panel for Bounce in Place", e);
+            return null;
+        }
     }
 
     // ---------------------------------------------------------------- where the clips are
@@ -394,7 +407,11 @@ final class StripSilence {
     private static void consolidate(Job job, List<DyF> kept, Pws editor) {
         double end = job.start();
         for (DyF d : kept) end = Math.max(end, d.oiY());
-        if (!kept.isEmpty() && job.lane().GGt() instanceof tRn events) events.Gef(job.start(), end, editor);
+        try {
+            if (!kept.isEmpty() && job.lane().GGt() instanceof tRn events) events.Gef(job.start(), end, editor);
+        } catch (RuntimeException e) {
+            Log.log("the parts stay separate clips", e); // the silence is removed all the same
+        }
     }
 
     // ---------------------------------------------------------------- Bounce in Place, for formats that can't be read here
