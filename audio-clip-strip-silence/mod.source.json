@@ -1,0 +1,83 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "audio-clip-strip-silence",
+    "name": "Audio Editor: Strip Silence",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Splits arranger audio clips around their silent parts and deletes those parts. A chart of the selected audio shows what stays while you drag the threshold, and the settings start from what the audio measures. With fades and Close gaps, for clips or whole tracks. One Undo step.",
+    "area": "Audio Editor",
+    "documentation": "readme",
+    "tags": [
+      "strip silence",
+      "silence",
+      "split",
+      "gate",
+      "audio"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv": {
+      "kind": "class",
+      "class": "dvv"
+    },
+    "dvv.init": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "<init>",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "icon": {
+      "kind": "file",
+      "path": "icons/strip-silence.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "opens": [
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init",
+    "dvv",
+    "dvv.init"
+  ]
+}

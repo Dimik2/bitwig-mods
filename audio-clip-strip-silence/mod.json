@@ -1,0 +1,155 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "audio-clip-strip-silence",
+    "name": "Audio Editor: Strip Silence",
+    "version": "1.0.0",
+    "author": "BADWOR7H",
+    "description": "Splits arranger audio clips around their silent parts and deletes those parts. A chart of the selected audio shows what stays while you drag the threshold, and the settings start from what the audio measures. With fades and Close gaps, for clips or whole tracks. One Undo step.",
+    "area": "Audio Editor",
+    "documentation": "readme",
+    "tags": [
+      "strip silence",
+      "silence",
+      "split",
+      "gate",
+      "audio"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.stripsilence.StripSilenceHooks"
+  },
+  "targets": {
+    "bjv.init": {
+      "kind": "method",
+      "owner": "bjv",
+      "name": "<init>",
+      "descriptor": "(Lbjw;)V"
+    },
+    "Arq.beI": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "beI",
+      "descriptor": "(ZLjava/lang/String;)V"
+    },
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "EmB.Gef": {
+      "kind": "field",
+      "owner": "EmB",
+      "name": "Gef",
+      "descriptor": "Ljava/util/Collection;"
+    },
+    "YLc.Tai": {
+      "kind": "method",
+      "owner": "YLc",
+      "name": "Tai",
+      "descriptor": "()Ljava/util/List;"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dvv.init": {
+      "kind": "method",
+      "owner": "dvv",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "strip-silence-capture-timeline-context",
+      "target": "bjv.init",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "captureTimelineContext",
+        "descriptor": "(Lbjv;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "strip-silence-bounce-ended",
+      "target": "Arq.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "bounceEnded",
+        "descriptor": "(LArq;Z)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "EmB.Gef",
+    "YLc.Tai",
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init",
+    "dtt.init",
+    "dvv.init",
+    "dwF.beI",
+    "dwF.init"
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "notifications-framework",
+      "min_version": "0.3.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "icon": {
+      "kind": "file",
+      "path": "icons/strip-silence.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}
