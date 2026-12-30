@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "rgb-color-picker",
+    "name": "Interface: RGB Color Picker",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Replaces the color palette of tracks, clips, scenes and cue markers with a picker for any color: one drag sets hue and lightness, a slim slider the saturation, and the hex code can be typed or pasted. One Undo step per drag.",
+    "area": "Interface",
+    "documentation": "readme",
+    "tags": ["interface", "color", "tracks", "clips", "palette"]
+  },
+  "built_against": { "bitwig_version": "6.1.7", "platform": "macos", "architecture": "universal" },
+  "resources": { "readme": { "kind": "file", "path": "README.md", "media_type": "text/markdown" } }
+}

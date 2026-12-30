@@ -1,0 +1,307 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "rgb-color-picker",
+    "name": "Interface: RGB Color Picker",
+    "version": "0.1.0",
+    "author": "BADWOR7H",
+    "description": "Replaces the color palette of tracks, clips, scenes and cue markers with a picker for any color: one drag sets hue and lightness, a slim slider the saturation, and the hex code can be typed or pasted. One Undo step per drag.",
+    "area": "Interface",
+    "documentation": "readme",
+    "tags": [
+      "interface",
+      "color",
+      "tracks",
+      "clips",
+      "palette"
+    ]
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.github.badwor7h.rgbcolorpicker.RgbColorPicker"
+  },
+  "targets": {
+    "cId.byf": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "byf",
+      "descriptor": "(Ljava/lang/String;)LdwF;"
+    },
+    "cId.unz": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "unz",
+      "descriptor": "(Ljava/lang/String;)LdwF;"
+    },
+    "cId.Gef": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "Gef",
+      "descriptor": "(LdMt;)V"
+    },
+    "dMt.Gef": {
+      "kind": "method",
+      "owner": "dMt",
+      "name": "Gef",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "cId.beI": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "beI",
+      "descriptor": "(LdMt;Ljava/io/File;ZZ)V"
+    },
+    "cId.beI-2": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V"
+    },
+    "cId.Anf": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "Anf",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "cId.beI-3": {
+      "kind": "method",
+      "owner": "cId",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "cIg.beI": {
+      "kind": "method",
+      "owner": "cIg",
+      "name": "beI",
+      "descriptor": "(I)V"
+    },
+    "JW.setValue": {
+      "kind": "method",
+      "owner": "JW",
+      "name": "setValue",
+      "descriptor": "(Ljava/lang/Object;)V"
+    },
+    "dMZ.qGB": {
+      "kind": "method",
+      "owner": "dMZ",
+      "name": "qGB",
+      "descriptor": "()V"
+    },
+    "dtl.beI": {
+      "kind": "method",
+      "owner": "dtl",
+      "name": "beI",
+      "descriptor": "(LeqR;)LepY;"
+    },
+    "dou.beI": {
+      "kind": "method",
+      "owner": "dou",
+      "name": "beI",
+      "descriptor": "(DD)Ldtj;"
+    },
+    "com.bitwig.flt.document.core.master.dEy": {
+      "kind": "class",
+      "class": "com/bitwig/flt/document/core/master/dEy"
+    },
+    "dtl": {
+      "kind": "class",
+      "class": "dtl"
+    },
+    "cId.Bqk": {
+      "kind": "field",
+      "owner": "cId",
+      "name": "Bqk",
+      "descriptor": "LJW;"
+    },
+    "cId.byf-2": {
+      "kind": "field",
+      "owner": "cId",
+      "name": "byf",
+      "descriptor": "LdYb;"
+    },
+    "dMZ.sCA": {
+      "kind": "field",
+      "owner": "dMZ",
+      "name": "sCA",
+      "descriptor": "Leey;"
+    },
+    "dtl.iMb": {
+      "kind": "field",
+      "owner": "dtl",
+      "name": "iMb",
+      "descriptor": "Z"
+    },
+    "com.bitwig.flt.document.core.master.dEy.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/dEy",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dtt.unz": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "unz",
+      "descriptor": "()V"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(Leqx;DDLeqw;I)Ldtt;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "swatches",
+      "target": "cId.byf",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cId.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "swatches",
+        "descriptor": "(LcId;Ljava/lang/String;)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "menu-item",
+      "target": "cId.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dMt.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "menuItem",
+        "descriptor": "(LdMt;Ljava/lang/String;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "palette-tick",
+      "target": "cId.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "cId.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "paletteTick",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "palette-chosen",
+      "target": "cId.Anf",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cId.beI-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "paletteChosen",
+        "descriptor": "(LcId;Ljava/lang/String;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "palette-imported",
+      "target": "cIg.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "JW.setValue",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "paletteImported",
+        "descriptor": "(LJW;Ljava/lang/Object;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "hex-editor",
+      "target": "dMZ.qGB",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "hexEditor",
+        "descriptor": "(LdMZ;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "menu-release",
+      "target": "dtl.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "menuRelease",
+        "descriptor": "(Ldtl;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "menu-under-release",
+      "target": "dtl.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dou.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "menuUnderRelease",
+        "descriptor": "(Ldou;DD)Ldtj;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "cId.Bqk",
+    "cId.byf-2",
+    "cId.unz",
+    "com.bitwig.flt.document.core.master.dEy",
+    "com.bitwig.flt.document.core.master.dEy.init",
+    "dMZ.sCA",
+    "dtl",
+    "dtl.iMb",
+    "dtt.init",
+    "dtt.unz",
+    "dwF.beI",
+    "dwF.init"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
