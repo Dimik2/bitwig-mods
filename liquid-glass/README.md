@@ -4,6 +4,10 @@ Turns Bitwig's solid grey interface into see-through glass on macOS: panels, lis
 
 **Download:** [`liquid-glass-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/liquid-glass-0.1.0/liquid-glass-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/liquid-glass-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=liquid-glass&expanded=true)
 
+![Bitwig Studio with the Liquid Glass mod: see-through panels, devices and a right-click menu](screenshot.png)
+
+*The rounded panel corners come from Framework: Interface, not from this mod.*
+
 ## A first minute
 
 1. Open **Settings > Mods > Liquid Glass**.
