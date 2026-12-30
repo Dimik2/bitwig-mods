@@ -4,6 +4,8 @@ Give tracks, clips, scenes and cue markers any color, not only the ones in Bitwi
 
 **Download:** [`rgb-color-picker-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/rgb-color-picker-0.1.0/rgb-color-picker-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/rgb-color-picker-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=rgb-color-picker&expanded=true)
 
+![Dragging in the picker recolors a clip, Option-drag changes the saturation, and a pasted hex code sets an exact color](demo.gif)
+
 Built for Bitwig Studio 6.1.7 on macOS. Needs no frameworks.
 
 ## How to use it
