@@ -10,7 +10,7 @@ import java.lang.reflect.Proxy;
 import java.util.Map;
 
 /**
- * Framework: Interface rounds panels with masks: it sees a panel's square fill, works out the curve, and when the panel is
+ * Framework: Interface rounds panels with masks: it (before 1.0) sees a panel's square fill, works out the curve, and when the panel is
  * done paints the area outside the curve in the solid colour behind it. Glass isn't filled through Bitwig, so the framework
  * wouldn't see it, and its solid colour would show on glass.
  *
@@ -41,8 +41,8 @@ final class PanelCorners {
          m.setAccessible(true);
          background = MethodHandles.lookup().unreflect(m);
          return true;
-      } catch (ClassNotFoundException e) {
-         return false;   // not installed
+      } catch (ClassNotFoundException | NoSuchFieldException e) {
+         return false;   // not installed, or 1.0 and later, which round panels the way Bitwig does: SeeThrough.corners()
       } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
          MacBackdrop.log("the panel framework's corners stay solid", e);
          return false;

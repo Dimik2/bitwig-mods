@@ -3,7 +3,7 @@
  "mod": {
   "id": "liquid-glass",
   "name": "Interface: Liquid Glass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "BADWOR7H",
   "description": "Turns Bitwig's grey interface into see-through glass on macOS: Liquid Glass, frosted blur or your wallpaper's tint behind the window, with separate opacity for panels, lists, devices, buttons and menus. macOS only.",
   "area": "Interface",
@@ -291,6 +291,42 @@
    "owner": "brq",
    "name": "sxw",
    "descriptor": "(Lcom/bitwig/graphics/mew;LNUv;DZZDDDD)V"
+  },
+  "ecx-PDZ-10237": {
+   "kind": "method",
+   "owner": "ecx",
+   "name": "PDZ",
+   "descriptor": "(LMQg;)V"
+  },
+  "egZ-sxw-50510": {
+   "kind": "method",
+   "owner": "egZ",
+   "name": "sxw",
+   "descriptor": "(Ljava/lang/String;)LegT;"
+  },
+  "egZ-cGX-9063": {
+   "kind": "method",
+   "owner": "egZ",
+   "name": "cGX",
+   "descriptor": "()LegT;"
+  },
+  "egZ-Mnm-9063": {
+   "kind": "method",
+   "owner": "egZ",
+   "name": "Mnm",
+   "descriptor": "()LegT;"
+  },
+  "dNR-PDZ-10043": {
+   "kind": "method",
+   "owner": "dNR",
+   "name": "PDZ",
+   "descriptor": "(LWtU;)V"
+  },
+  "dBm-z31-39473": {
+   "kind": "method",
+   "owner": "dBm",
+   "name": "z31",
+   "descriptor": "(Ljava/lang/String;)V"
   },
   "dvT-PFc-4283": {
    "kind": "method",
@@ -1008,13 +1044,43 @@
    }
   },
   {
+   "id": "outline-filled-1",
+   "target": "dAe-PDZ-92716",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-filled-2",
+   "target": "dAe-PDZ-92716",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
    "id": "outline-filled",
    "target": "dAe-PDZ-92716",
    "transform": "REPLACE_INVOKE",
    "match": {
     "opcode": "INVOKEVIRTUAL",
     "target": "egT-sxw-15208",
-    "occurrence": 3
+    "occurrence": 1
    },
    "bridge": {
     "method": "outline",
@@ -1068,13 +1134,43 @@
    }
   },
   {
+   "id": "outline-square-1",
+   "target": "dAd-PDZ-92707",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
+   "id": "outline-square-2",
+   "target": "dAd-PDZ-92707",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egT-sxw-15208",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "outline",
+    "descriptor": "(LegT;Ldws;)LiK;",
+    "args": []
+   }
+  },
+  {
    "id": "outline-square",
    "target": "dAd-PDZ-92707",
    "transform": "REPLACE_INVOKE",
    "match": {
     "opcode": "INVOKEVIRTUAL",
     "target": "egT-sxw-15208",
-    "occurrence": 3
+    "occurrence": 1
    },
    "bridge": {
     "method": "outline",
@@ -1124,6 +1220,120 @@
    "bridge": {
     "method": "textPatch",
     "descriptor": "(Lcom/bitwig/graphics/mew;LiK;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "notice-building",
+   "target": "ecx-PDZ-10237",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "building",
+    "descriptor": "(Ldws;)V",
+    "args": [
+     "this"
+    ]
+   }
+  },
+  {
+   "id": "notice-title",
+   "target": "ecx-PDZ-10237",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egZ-sxw-50510",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationTitle",
+    "descriptor": "(LegZ;Ljava/lang/String;)LegT;",
+    "args": []
+   }
+  },
+  {
+   "id": "notice-text",
+   "target": "ecx-PDZ-10237",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egZ-cGX-9063",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationText",
+    "descriptor": "(LegZ;)LegT;",
+    "args": []
+   }
+  },
+  {
+   "id": "notice-details",
+   "target": "ecx-PDZ-10237",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egZ-Mnm-9063",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationDetails",
+    "descriptor": "(LegZ;)LegT;",
+    "args": []
+   }
+  },
+  {
+   "id": "message-building",
+   "target": "dNR-PDZ-10043",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "building",
+    "descriptor": "(Ldws;)V",
+    "args": [
+     "this"
+    ]
+   }
+  },
+  {
+   "id": "message-title",
+   "target": "dNR-PDZ-10043",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egZ-sxw-50510",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationTitle",
+    "descriptor": "(LegZ;Ljava/lang/String;)LegT;",
+    "args": []
+   }
+  },
+  {
+   "id": "message-close",
+   "target": "dNR-PDZ-10043",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "dBm-z31-39473",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationClose",
+    "descriptor": "(LdBm;Ljava/lang/String;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "message-details",
+   "target": "dNR-PDZ-10043",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "egZ-Mnm-9063",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "notificationDetails",
+    "descriptor": "(LegZ;)LegT;",
     "args": []
    }
   },

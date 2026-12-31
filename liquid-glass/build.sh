@@ -6,6 +6,6 @@ A="--add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED --add-expo
 javac $A -nowarn -d build/tool tools/*.java
 javac -source 21 -target 21 -proc:none -nowarn --patch-module java.base=$KIT/ffm -cp $KIT/b21.jar:$KIT/pf13.jar:$KIT/bml.jar -d build/new src/*.java 2>&1 > build/javac.txt || { cat build/javac.txt; exit 1; }
 java $A -cp build/tool Relocate build/new
-(cd build/new && jar --create --file ../../dist/$I/helper.jar --date=2026-12-30T00:00:00Z .)
+(cd build/new && jar --create --file ../../dist/$I/helper.jar --date=2026-12-31T00:00:00Z .)
 cp README.md preferences.properties dist/$I/; python3 manifest.py $V dist/$I/mod.json
 chmod -R u+rwX,go+rX dist; rm -f $I-$V.zip; (cd dist && zip -qrX ../$I-$V.zip $I); ls -la $I-$V.zip; md5sum $I-$V.zip

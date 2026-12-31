@@ -49,7 +49,7 @@ public final class SeeThrough {
 
    /** What a surface is, for its opacity slider; in the order of GlassSettings.KINDS. AUTO: by its place and shade. */
    static final int AUTO = -1, BARS = 0, GREY = 1, BLACK = 2, WORKSPACE = 3, LANES = 4, DEVICES = 5, DASHBOARD = 6,
-      BUTTONS = 7, TOOLBAR_BUTTONS = 8, KNOBS = 9, OUTLINES = 10, MENUS = 11;
+      BUTTONS = 7, TOOLBAR_BUTTONS = 8, KNOBS = 9, OUTLINES = 10, MENUS = 11, CONTROL_OUTLINES = 12, NOTIFICATIONS = 13;
 
    private static iK glass(iK colour, dws widget) {
       return glass(colour, widget, AUTO);
@@ -80,6 +80,12 @@ public final class SeeThrough {
          return null;
       }
       float a = GlassSettings.alpha(kind);
+      if (kind == NOTIFICATIONS) {
+         // the clearer, the lighter its tint: so it doesn't get darker over a dark backdrop
+         a = Math.max(a, 0.01f);   // a fully clear fill could be skipped, and the toolbar would show under the text
+         float tint = Math.min(1, max / 255f / a) / max;
+         return new iK(r * tint, g * tint, b * tint, a);
+      }
       if (widget instanceof aZw && area != GlassSettings.DASHBOARD) {
          a *= GlassSettings.alpha(OUTLINES);   // of a panel's own colour only a rim shows, under its outline
       }
@@ -87,6 +93,9 @@ public final class SeeThrough {
    }
 
    private static int kind(dws widget, int area, int brightness) {
+      if (notification(widget.alq())) {
+         return NOTIFICATIONS;   // in the main window or in a popup
+      }
       if (area == GlassSettings.MENUS) {
          return MENUS;
       }
@@ -176,7 +185,7 @@ public final class SeeThrough {
       dws top = widget;
       for (dws w = widget; w != null; w = w.alq()) {
          browser |= w instanceof cHg || w instanceof cHk;
-         dashboard |= w instanceof aCg || w instanceof dtT;   // the Dashboard, which holds Settings; a dialog
+         dashboard |= w instanceof aCg || w instanceof dtT || notification(w);   // the Dashboard, which holds Settings; a dialog; a notification
          bars |= w instanceof aCX || w instanceof dLO || statusBar(w);
          inspector |= w instanceof aML || w instanceof aYS || w instanceof aZy;
          devices |= w instanceof HcT || w instanceof BgD || w instanceof BCN || w instanceof aZn;
@@ -237,7 +246,7 @@ public final class SeeThrough {
 
    /** The plain background: painted here; a fully clear colour goes back, for which Bitwig skips its own fill. */
    public static iK background(egT theme, dws widget) {
-      iK colour = theme.sxw(widget);
+      iK colour = notification(widget, theme.sxw(widget));
       iK glass = glass(colour, widget);
       mew canvas = NOW.get().canvas;
       painted(widget, colour);
@@ -279,8 +288,88 @@ public final class SeeThrough {
 
    /** colour() for a frame that fills its own shape. */
    public static void frameColour(mew canvas, iK colour) {
-      painted(NOW.get().widget, colour);
+      dws widget = NOW.get().widget;
+      colour = notification(widget, colour);
+      painted(widget, colour);
       colour(canvas, colour);
+   }
+
+   // ---- notifications ----
+
+   /** Bitwig's two kinds: a running task's or a plain message, and one with details or buttons, such as a missing audio device's. */
+   private static boolean notification(dws widget) {
+      return widget instanceof ecx || widget instanceof dNR;
+   }
+
+   private static final String NOTIFICATION = "Grey 5";
+
+   /**
+    * A widget's own colour, except for a notification's background: that is light, and see-through it would turn a middling grey
+    * no text can be read on. The list of running tasks is light too, a line between two of them; it would show at their corners.
+    */
+   private static iK notification(dws widget, iK own) {
+      if (widget == null || own.pHP()) {
+         return own;
+      }
+      dws parent = widget.alq();
+      boolean list = parent instanceof ecK;
+      return (list || notification(parent)) && darkNotifications(widget) ? list ? own.sxw(0f) : widget.iEL().sxw(NOTIFICATION).sxw(widget) : own;
+   }
+
+   /** Whether notifications take one of the theme's dark greys: not in a light theme. */
+   private static boolean darkNotifications(dws widget) {
+      return MacBackdrop.MAC && GlassSettings.on(GlassSettings.DASHBOARD)
+         && contrast(widget.iEL().sxw(NOTIFICATION).sxw(widget), widget.iEL().sxw("Light Text").sxw(widget)) >= 4.5;
+   }
+
+   private static dws built;
+   private static boolean dark;
+
+   /** A notification is about to be built. Its text, dark in Bitwig, is chosen then: light on the dark grey. */
+   public static void building(dws widget) {
+      built = widget;
+      dark = darkNotifications(widget);
+   }
+
+   /** Its title's teal or red, lightened until it can be read on the grey. */
+   public static egT notificationTitle(egZ theme, String name) {
+      egT own = theme.sxw(name);
+      if (!dark) {
+         return own;
+      }
+      iK grey = theme.sxw(NOTIFICATION).sxw(built), c = own.sxw(built), title = c;
+      for (float white = 0.05f; white < 1 && contrast(grey, title) < 3; white += 0.05f) {
+         title = new iK(mix(c.dKC(), 255, white), mix(c.beK(), 255, white), mix(c.z31(), 255, white), 1f);
+      }
+      return egT.PDZ(name + " on glass", title);
+   }
+
+   public static egT notificationText(egZ theme) {
+      return dark ? theme.sxw("Light Text") : theme.cGX();
+   }
+
+   public static egT notificationDetails(egZ theme) {
+      return dark ? theme.sxw("Light Text") : theme.Mnm();
+   }
+
+   /** The style of its close button, whose cross is black. */
+   public static void notificationClose(dBm button, String style) {
+      button.z31(dark ? "Close button" : style);
+   }
+
+   /** As WCAG defines it: 1 for the same colour, 21 for black on white. */
+   private static double contrast(iK a, iK b) {
+      double x = luminance(a) + 0.05, y = luminance(b) + 0.05;
+      return Math.max(x, y) / Math.min(x, y);
+   }
+
+   private static double luminance(iK c) {
+      return 0.2126 * linear(c.dKC()) + 0.7152 * linear(c.beK()) + 0.0722 * linear(c.z31());
+   }
+
+   private static double linear(int channel) {
+      double v = channel / 255.0;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
    }
 
    public static void shape(dAa shape, mew canvas, double x, double y, double w, double h) {
@@ -357,10 +446,25 @@ public final class SeeThrough {
 
    // ---- controls: thinner than Bitwig draws them, over the panel's glass ----
 
+   /** Whether the surface under a control is glass. On one that stays solid, such as a light notification, controls stay Bitwig's or the theme's. */
+   private static boolean onGlass(dws widget) {
+      return glassFrom(widget.alq());
+   }
+
+   private static boolean glassFrom(dws first) {
+      for (dws w = first; w != null; w = w.alq()) {
+         iK solid = PAINTED.get(w);
+         if (solid != null) {
+            return glass(solid, w) != null;
+         }
+      }
+      return true;
+   }
+
    /** The opacity of a control, or 1 where nothing is to change. */
    private static float control(dws widget, int kind) {
       int area = widget == null ? -1 : area(widget);
-      if (area < 0 || area == GlassSettings.MENUS || !GlassSettings.on(area)) {
+      if (area < 0 || area == GlassSettings.MENUS || !GlassSettings.on(area) || !onGlass(widget)) {
          return 1;
       }
       return GlassSettings.alpha(kind == BUTTONS && area == GlassSettings.BARS ? TOOLBAR_BUTTONS : kind);
@@ -411,22 +515,32 @@ public final class SeeThrough {
       canvas.oUy(a < 1 ? colour.sxw((float) Math.sqrt(a)) : colour);
    }
 
-   /** The line around a frame: a panel's gets the opacity set, all others stay Bitwig's. */
+   /**
+    * The line around a frame, in the colour the theme and the panel framework give it: only how see-through it is changes, and
+    * only on glass. Coloured lines mark what is selected or focused, so on controls they stay.
+    */
    public static iK outline(egT theme, dws widget) {
       iK colour = theme.sxw(widget);
-      boolean panel = widget instanceof aZw, tick = widget instanceof dAK;
-      if (!panel && !tick || colour.pHP()) {
+      if (colour.pHP()) {
          return colour;
       }
       int area = area(widget);
-      if (area < 0 || !GlassSettings.on(area)) {
+      if (area < 0 || area == GlassSettings.MENUS || !GlassSettings.on(area)) {
          return colour;
       }
-      if (panel) {
-         return colour.sxw(GlassSettings.alpha(OUTLINES));
+      // in dialogs, the frames that hold something: the Dashboard's own, and boxes within it. Buttons and dropdowns aren't of this class
+      if (widget instanceof aZw || area == GlassSettings.DASHBOARD && widget instanceof doR && !notification(widget.alq())) {
+         return glassFrom(widget) ? colour.sxw(GlassSettings.alpha(OUTLINES)) : colour;
       }
-      float light = 0.55f;   // a tick box that is off is nothing but this dark line
-      return new iK(mix(colour.dKC(), 255, light), mix(colour.beK(), 255, light), mix(colour.z31(), 255, light), 1f);
+      if (!onGlass(widget)) {
+         return colour;
+      }
+      if (widget instanceof dAK) {
+         float light = 0.55f;   // a tick box that is off is nothing but this dark line
+         return new iK(mix(colour.dKC(), 255, light), mix(colour.beK(), 255, light), mix(colour.z31(), 255, light), 1f);
+      }
+      int max = Math.max(colour.dKC(), Math.max(colour.beK(), colour.z31())), min = Math.min(colour.dKC(), Math.min(colour.beK(), colour.z31()));
+      return max - min <= 24 ? colour.sxw(GlassSettings.alpha(CONTROL_OUTLINES)) : colour;
    }
 
    /** The patch behind the beat grid's indicator ("1/16") or a cue marker's name, a see-through grey: it's left out on glass. */

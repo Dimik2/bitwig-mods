@@ -2,7 +2,7 @@
 
 Turns Bitwig's solid grey interface into see-through glass on macOS: panels, lists, devices, buttons, menus and tooltips, each as solid or as clear as you like. macOS only; on other systems it does nothing.
 
-**Download:** [`liquid-glass-0.1.0.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/liquid-glass-0.1.0/liquid-glass-0.1.0.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/liquid-glass-0.1.0) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=liquid-glass&expanded=true)
+**Download:** [`liquid-glass-0.1.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/liquid-glass-0.1.1/liquid-glass-0.1.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/liquid-glass-0.1.1) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=liquid-glass&expanded=true)
 
 ![Bitwig Studio with the Liquid Glass mod: see-through panels, devices and a right-click menu](screenshot.png)
 
@@ -21,8 +21,8 @@ Turns Bitwig's solid grey interface into see-through glass on macOS: panels, lis
 - **Opacity preset**
   - *Keep the darks*: lists, lanes and the workspace stay dark, bars and devices turn to glass.
   - *See through the darks*: the opposite, with the lighter panels letting a little through.
-- **Overall opacity** makes everything clearer or more solid at once and keeps the proportions of the sliders below it. Dialogs aren't affected, so Settings stays readable.
-- **Opacity sliders** for the toolbar and bottom bar, toolbar buttons, grey panels, black panels, workspace background, track lanes, devices, buttons, knobs, panel outlines, menus and tooltips, and dialogs.
+- **Overall opacity** makes everything clearer or more solid at once and keeps the proportions of the sliders below it. Dialogs, notifications and outlines aren't affected, so Settings stays readable.
+- **Opacity sliders** for the toolbar and bottom bar, toolbar buttons, grey panels, black panels, workspace background, track lanes, devices, buttons, knobs, menus and tooltips, notifications, dialogs, panel outlines and control outlines.
 - **See-through** switches turn the glass off for a whole area, such as the mixer or the browser.
 
 Blur, Luminance and Overall opacity are remembered separately for each backdrop.
@@ -44,5 +44,13 @@ Framework: Settings. Patchbay Launcher installs it for you.
 Inspired by dreirox's Liqwig Glass for Windows.
 
 ## Changelog
+
+**0.1.1**
+- Notifications turn to glass too, with light text and a **Notifications** slider of their own. Light themes keep theirs. The Dialogs switch turns this off.
+- New **Control outlines** slider for the lines around buttons, dropdowns, boxes and toolbar groups. Lines that mark a selection keep their colour and strength.
+- **Panel outlines** now also covers the frames of the Dashboard and dialogs.
+- Buttons in notifications could become unreadable with the Buttons slider low. Buttons, knobs, tick boxes and outlines now only change where the surface under them is glass, so light themes keep theirs.
+- *Keep the darks* has new default values.
+- Checked with Patchbay 1.0.0.
 
 **0.1.0** First release.

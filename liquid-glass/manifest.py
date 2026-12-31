@@ -47,10 +47,16 @@ knob=t('dOI','sxw',f'({D})V')
 hook('knob-body',knob,R,'knob',f'(Lcom/bitwig/graphics/IbV;{D}DD)V',call=t('com.bitwig.graphics.IbV','PDZ',f'({D}DD)V'),op=II)
 hook('knob-ring',knob,R,'knobRing',f'({D}LiK;)V',call=setc,op=II)
 OUT=f'({D}Ldws;DDDD{ES})V'
-for i,o,occ in(('filled','dAe',3),('gradient-1','dAg',1),('gradient-2','dAg',1),('line','dAi',1),('square','dAd',3),('plain','dAh',2)):
+for i,o,occ in(('filled-1','dAe',1),('filled-2','dAe',1),('filled','dAe',1),('gradient-1','dAg',1),('gradient-2','dAg',1),('line','dAi',1),('square-1','dAd',1),('square-2','dAd',1),('square','dAd',1),('plain','dAh',2)):
     hook('outline-'+i,t(o,'PDZ',OUT),R,'outline','(LegT;Ldws;)LiK;',call=theme,op=IV,occ=occ)
 hook('grid-label',t('com.bitwig.flt.widget.core.timeline.yMk','sxw',f'({D}Lcom/bitwig/base/geom/PPh;DD)V'),R,'textPatch',f'({D}LiK;)V',call=setc,op=II)
 hook('cue-name',t('brq','sxw',f'({D}LNUv;DZZDDDD)V'),R,'textPatch',f'({D}LiK;)V',call=setc,op=II)
+for i,o,d in(('notice','ecx','(LMQg;)V'),('message','dNR','(LWtU;)V')):
+    x=t(o,'PDZ',d); hook(i+'-building',x,'INSERT_AT_ENTRY','building','(Ldws;)V',['this'])
+    hook(i+'-title',x,R,'notificationTitle','(LegZ;Ljava/lang/String;)LegT;',call=t('egZ','sxw','(Ljava/lang/String;)LegT;'),op=IV)
+    if o=='ecx': hook(i+'-text',x,R,'notificationText','(LegZ;)LegT;',call=t('egZ','cGX','()LegT;'),op=IV)
+    else: hook(i+'-close',x,R,'notificationClose','(LdBm;Ljava/lang/String;)V',call=t('dBm','z31','(Ljava/lang/String;)V'),op=IV)
+    hook(i+'-details',x,R,'notificationDetails','(LegZ;)LegT;',call=t('egZ','Mnm','()LegT;'),op=IV)
 hook('popup-opened',t('dvT','PFc','()V'),'INSERT_BEFORE_FINAL_RETURN','opened','(LdvT;)V',['this'])
 hook('timeline-picture',t('dqc','sxw',f'({D}D)V'),R,'timelinePicture','(Lrp2;)Z',call=t('rp2','getBoolValue','()Z'),op=II)
 hook('window-canvas',t('com.bitwig.graphics.render_commands.vTe','sxw',f'(){D}'),'INSERT_AT_ENTRY','beforeRepaint','(Lcom/bitwig/graphics/zvK;)V',['this'])

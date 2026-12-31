@@ -35,20 +35,23 @@ public final class GlassSettings implements PreferenceProvider {
       new Kind("buttons", "Buttons", "Buttons and dropdowns in the panels. One that is on stays solid"),
       new Kind("toolbar_buttons", "Toolbar buttons", "Buttons in the toolbar and the bottom bar. One that is on stays solid"),
       new Kind("knobs", "Knobs", "Their bodies and idle rings"),
-      new Kind("panel_outlines", "Panel outlines", "The lines around whole panels, the focused one included. 100 is Bitwig's own"),
-      new Kind("menus", "Menus and tooltips", "Right-click menus, dropdown lists and tooltips. 100 is solid, below 30 the glass itself gets thinner")};
+      new Kind("panel_outlines", "Panel outlines", "The lines around whole panels, the Dashboard and dialogs. 100 is Bitwig's own"),
+      new Kind("menus", "Menus and tooltips", "Right-click menus, dropdown lists and tooltips. 100 is solid, below 30 the glass itself gets thinner"),
+      new Kind("control_outlines", "Control outlines", "The lines around buttons, dropdowns, boxes and toolbar groups. 100 is Bitwig's own, or your theme's"),
+      new Kind("notifications", "Notifications", "Messages and running tasks at the top right. 0 is the bare glass")};
    /** The order they are listed in. */
    private static final int[] LISTED = {SeeThrough.BARS, SeeThrough.TOOLBAR_BUTTONS, SeeThrough.GREY, SeeThrough.BLACK, SeeThrough.WORKSPACE,
-      SeeThrough.LANES, SeeThrough.DEVICES, SeeThrough.BUTTONS, SeeThrough.KNOBS, SeeThrough.OUTLINES, SeeThrough.MENUS, SeeThrough.DASHBOARD};
+      SeeThrough.LANES, SeeThrough.DEVICES, SeeThrough.BUTTONS, SeeThrough.KNOBS, SeeThrough.MENUS, SeeThrough.NOTIFICATIONS,
+      SeeThrough.DASHBOARD, SeeThrough.OUTLINES, SeeThrough.CONTROL_OUTLINES};
 
    /** Opacities that go together, in the order of KINDS. */
    private record Preset(String name, int... percent) {
    }
 
    private static final Preset[] PRESETS = {
-      //                                  bars grey black workspace lanes devices dialogs buttons toolbar knobs outlines menus
-      new Preset("Keep the darks",         0, 50, 80, 80, 90,  0, 75, 0, 25, 90, 20, 10),
-      new Preset("See through the darks", 50, 90, 30, 30,  0, 90, 75, 0, 50, 50, 30, 10)};
+      //                                  bars grey black workspace lanes devices dialogs buttons toolbar knobs outlines menus control outlines notifications
+      new Preset("Keep the darks",         0, 50, 80, 70, 90,  0, 75, 0, 25, 90, 20, 20,  40, 0),
+      new Preset("See through the darks", 50, 90, 30, 30,  0, 90, 75, 0, 50, 50, 30, 10, 100, 0)};
 
    private static volatile int backdrop = 2;   // MacBackdrop's modes: 1 to 4
    private static final float[] ALPHA = new float[KINDS.length];
@@ -100,8 +103,8 @@ public final class GlassSettings implements PreferenceProvider {
 
    private static float scaled(int kind) {
       float a = ALPHA[kind], o = overall;
-      if (kind == SeeThrough.DASHBOARD || kind == SeeThrough.OUTLINES) {
-         return a;   // Settings stays readable while the slider is moved; outlines are no surface
+      if (kind == SeeThrough.DASHBOARD || kind == SeeThrough.NOTIFICATIONS || kind == SeeThrough.OUTLINES || kind == SeeThrough.CONTROL_OUTLINES) {
+         return a;   // Settings and notifications stay readable while the slider is moved; outlines are no surface
       }
       return o < 0 ? a * (1 + o) : a + (1 - a) * o;
    }
