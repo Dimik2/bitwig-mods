@@ -3,7 +3,7 @@
  "mod": {
   "id": "liquid-glass",
   "name": "Interface: Liquid Glass",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "BADWOR7H",
   "description": "Turns Bitwig's grey interface into see-through glass on macOS: Liquid Glass, frosted blur or your wallpaper's tint behind the window, with separate opacity for panels, lists, devices, buttons and menus. macOS only.",
   "area": "Interface",
@@ -327,6 +327,30 @@
    "owner": "dBm",
    "name": "z31",
    "descriptor": "(Ljava/lang/String;)V"
+  },
+  "dws-sxw-65917": {
+   "kind": "method",
+   "owner": "dws",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;D)V"
+  },
+  "IbV-sxw-63603": {
+   "kind": "method",
+   "owner": "com.bitwig.graphics.IbV",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;DDD)V"
+  },
+  "dom-init-21688": {
+   "kind": "method",
+   "owner": "dom",
+   "name": "<init>",
+   "descriptor": "(Ldok;Ldws;J)V"
+  },
+  "dom-sxw-81409": {
+   "kind": "method",
+   "owner": "dom",
+   "name": "sxw",
+   "descriptor": "(Lcom/bitwig/graphics/mew;Lcom/bitwig/base/geom/PPh;)V"
   },
   "dvT-PFc-4283": {
    "kind": "method",
@@ -1338,6 +1362,105 @@
    }
   },
   {
+   "id": "fading",
+   "target": "dws-sxw-65917",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "dws-oUy-63342",
+    "occurrence": 2
+   },
+   "bridge": {
+    "method": "fading",
+    "descriptor": "(Ldws;Lcom/bitwig/graphics/mew;)V",
+    "args": []
+   }
+  },
+  {
+   "id": "fade",
+   "target": "dws-sxw-65917",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "IbV-sxw-63603",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "fade",
+    "descriptor": "(Lcom/bitwig/graphics/IbV;Lcom/bitwig/graphics/mew;DDD)V",
+    "args": []
+   }
+  },
+  {
+   "id": "snapshot",
+   "target": "dom-init-21688",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEVIRTUAL",
+    "target": "dws-sxw-65917",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "snapshot",
+    "descriptor": "(Ldws;Lcom/bitwig/graphics/mew;D)V",
+    "args": []
+   }
+  },
+  {
+   "id": "layer-made",
+   "target": "dom-init-21688",
+   "transform": "INSERT_BEFORE_FINAL_RETURN",
+   "bridge": {
+    "method": "layerMade",
+    "descriptor": "(Ldom;)V",
+    "args": [
+     "this"
+    ]
+   }
+  },
+  {
+   "id": "layer",
+   "target": "dom-sxw-81409",
+   "transform": "INSERT_AT_ENTRY",
+   "bridge": {
+    "method": "layer",
+    "descriptor": "(Ldom;)V",
+    "args": [
+     "this"
+    ]
+   }
+  },
+  {
+   "id": "layer-solid",
+   "target": "dom-sxw-81409",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "IbV-PDZ-59532",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "layerSolid",
+    "descriptor": "(Lcom/bitwig/graphics/IbV;Lcom/bitwig/graphics/mew;DD)V",
+    "args": []
+   }
+  },
+  {
+   "id": "layer-faded",
+   "target": "dom-sxw-81409",
+   "transform": "REPLACE_INVOKE",
+   "match": {
+    "opcode": "INVOKEINTERFACE",
+    "target": "IbV-sxw-63603",
+    "occurrence": 1
+   },
+   "bridge": {
+    "method": "layerFaded",
+    "descriptor": "(Lcom/bitwig/graphics/IbV;Lcom/bitwig/graphics/mew;DDD)V",
+    "args": []
+   }
+  },
+  {
    "id": "popup-opened",
    "target": "dvT-PFc-4283",
    "transform": "INSERT_BEFORE_FINAL_RETURN",
@@ -1378,7 +1501,8 @@
   }
  ],
  "opens": [
-  "dws-a_-63342"
+  "dws-a_-63342",
+  "dws-oUy-63342"
  ],
  "helper": {
   "jar": "helper.jar",

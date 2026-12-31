@@ -2,7 +2,7 @@ import json,sys
 V=sys.argv[1]; T={}; H=[]
 C='com.bitwig.graphics.mew'; D='Lcom/bitwig/graphics/mew;'; ES='Ljava/util/EnumSet;'
 def t(o,n,d,kind='method'):
-    k=f"{o.split('.')[-1]}-{n}-{sum(ord(c)*(i+7) for i,c in enumerate(o+d))%99991}"
+    k=f"{o.split('.')[-1]}-{n.strip('<>')}-{sum(ord(c)*(i+7) for i,c in enumerate(o+d))%99991}"
     T[k]={'kind':kind,'owner':o,'name':n,'descriptor':d}; return k
 def hook(i,target,how,method,desc,args=None,call=None,occ=1,op=None):
     h={'id':i,'target':target,'transform':how}
@@ -57,6 +57,15 @@ for i,o,d in(('notice','ecx','(LMQg;)V'),('message','dNR','(LWtU;)V')):
     if o=='ecx': hook(i+'-text',x,R,'notificationText','(LegZ;)LegT;',call=t('egZ','cGX','()LegT;'),op=IV)
     else: hook(i+'-close',x,R,'notificationClose','(LdBm;Ljava/lang/String;)V',call=t('dBm','z31','(Ljava/lang/String;)V'),op=IV)
     hook(i+'-details',x,R,'notificationDetails','(LegZ;)LegT;',call=t('egZ','Mnm','()LegT;'),op=IV)
+group=t('dws','sxw',f'({D}D)V'); whole=t('dws','oUy',f'({D})V')
+hook('fading',group,R,'fading',f'(Ldws;{D})V',call=whole,op=IV,occ=2)
+hook('fade',group,R,'fade',f'(Lcom/bitwig/graphics/IbV;{D}DDD)V',call=t('com.bitwig.graphics.IbV','sxw',f'({D}DDD)V'),op=II)
+made=t('dom','<init>','(Ldok;Ldws;J)V'); laid=t('dom','sxw',f'({D}Lcom/bitwig/base/geom/PPh;)V'); I='com.bitwig.graphics.IbV'
+hook('snapshot',made,R,'snapshot',f'(Ldws;{D}D)V',call=group,op=IV)
+hook('layer-made',made,'INSERT_BEFORE_FINAL_RETURN','layerMade','(Ldom;)V',['this'])
+hook('layer',laid,'INSERT_AT_ENTRY','layer','(Ldom;)V',['this'])
+hook('layer-solid',laid,R,'layerSolid',f'(Lcom/bitwig/graphics/IbV;{D}DD)V',call=t(I,'PDZ',f'({D}DD)V'),op=II)
+hook('layer-faded',laid,R,'layerFaded',f'(Lcom/bitwig/graphics/IbV;{D}DDD)V',call=t(I,'sxw',f'({D}DDD)V'),op=II)
 hook('popup-opened',t('dvT','PFc','()V'),'INSERT_BEFORE_FINAL_RETURN','opened','(LdvT;)V',['this'])
 hook('timeline-picture',t('dqc','sxw',f'({D}D)V'),R,'timelinePicture','(Lrp2;)Z',call=t('rp2','getBoolValue','()Z'),op=II)
 hook('window-canvas',t('com.bitwig.graphics.render_commands.vTe','sxw',f'(){D}'),'INSERT_AT_ENTRY','beforeRepaint','(Lcom/bitwig/graphics/zvK;)V',['this'])
@@ -64,7 +73,7 @@ m={'manifest_version':2,'mod':{'id':'liquid-glass','name':'Interface: Liquid Gla
  'description':"Turns Bitwig's grey interface into see-through glass on macOS: Liquid Glass, frosted blur or your wallpaper's tint behind the window, with separate opacity for panels, lists, devices, buttons and menus. macOS only.",
  'area':'Interface','documentation':'readme','tags':['glass','transparency','interface','look','macOS']},
  'built_against':{'bitwig_version':'6.1.10','platform':'macos','architecture':'universal'},
- 'targets':T,'hooks':H,'opens':[back],
+ 'targets':T,'hooks':H,'opens':[back,whole],
  'helper':{'jar':'helper.jar','class':'io.github.badwor7h.glass.SeeThrough'},
  'requires':[{'id':'preferences-composition-framework','min_version':'1.0.0'}],
  'resources':{'readme':{'kind':'file','path':'README.md','media_type':'text/markdown'}},

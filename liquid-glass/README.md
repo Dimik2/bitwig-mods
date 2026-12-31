@@ -2,7 +2,7 @@
 
 Turns Bitwig's solid grey interface into see-through glass on macOS: panels, lists, devices, buttons, menus and tooltips, each as solid or as clear as you like. macOS only; on other systems it does nothing.
 
-**Download:** [`liquid-glass-0.1.1.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/liquid-glass-0.1.1/liquid-glass-0.1.1.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/liquid-glass-0.1.1) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=liquid-glass&expanded=true)
+**Download:** [`liquid-glass-0.1.2.zip`](https://github.com/Dimik2/bitwig-mods/releases/download/liquid-glass-0.1.2/liquid-glass-0.1.2.zip) · [release notes](https://github.com/Dimik2/bitwig-mods/releases/tag/liquid-glass-0.1.2) · [all versions](https://github.com/Dimik2/bitwig-mods/releases?q=liquid-glass&expanded=true)
 
 ![Bitwig Studio with the Liquid Glass mod: see-through panels, devices and a right-click menu](screenshot.png)
 
@@ -44,6 +44,9 @@ Framework: Settings. Patchbay Launcher installs it for you.
 Inspired by dreirox's Liqwig Glass for Windows.
 
 ## Changelog
+
+**0.1.2**
+- The Dashboard, and everything else that fades in or out, now fades into its glass smoothly. Before, the glass appeared with a jump when the fade had ended.
 
 **0.1.1**
 - Notifications turn to glass too, with light text and a **Notifications** slider of their own. Light themes keep theirs. The Dialogs switch turns this off.

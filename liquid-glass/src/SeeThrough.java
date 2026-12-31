@@ -9,8 +9,12 @@ import com.bitwig.flt.widget.core.device.BgD;
 import com.bitwig.flt.widget.core.device.HcT;
 import com.bitwig.flt.widget.core.device.SOS;   // one device
 import com.bitwig.flt.widget.core.timeline.KQ1;   // the editor
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
@@ -30,13 +34,19 @@ public final class SeeThrough {
    private SeeThrough() {
    }
 
-   private static final vNx SOURCE = vNx.valueOf("SOURCE"), OVER = vNx.valueOf("OVER"), CLEAR = vNx.valueOf("CLEAR");
+   private static final vNx SOURCE = vNx.valueOf("SOURCE"), OVER = vNx.valueOf("OVER"), CLEAR = vNx.valueOf("CLEAR"), DEST_OUT = vNx.valueOf("DEST_OUT");
 
    /** What is being painted; Bitwig paints on one thread per window. */
    private static final class Now {
       mew canvas;
       dws widget;
       boolean source;
+      /** Of the glass that a shape is about to be filled with. */
+      float alpha;
+      /** Fading widgets being painted, the innermost first. */
+      final ArrayDeque<Fading> fading = new ArrayDeque<>();
+      /** The glass of the picture just taken, and of the one being laid over the window. */
+      List<Glass> snapshot, layer;
       /** The last answer of area(): it is asked for several times while a widget is painted. */
       dws areaOf;
       int area;
@@ -255,6 +265,7 @@ public final class SeeThrough {
       }
       PPh all = canvas.ny_();
       fill(canvas, all.upb(), all.FUU(), all.cyM(), all.t3(), glass);
+      faded(widget, null, glass.t3());
       PanelCorners.filled(canvas, all, colour);
       return colour.sxw(0f);
    }
@@ -264,6 +275,7 @@ public final class SeeThrough {
       iK glass = glass(colour, NOW.get().widget);
       mode(canvas, glass != null);
       canvas.oUy(glass != null ? glass : colour);
+      NOW.get().alpha = glass != null ? glass.t3() : 1;
    }
 
    /** As above, where the colour goes into a gradient first. */
@@ -373,6 +385,9 @@ public final class SeeThrough {
    }
 
    public static void shape(dAa shape, mew canvas, double x, double y, double w, double h) {
+      if (NOW.get().source) {
+         faded(NOW.get().widget, shape, NOW.get().alpha);
+      }
       shape.PDZ(canvas, x, y, w, h);
       mode(canvas, false);
    }
@@ -559,6 +574,109 @@ public final class SeeThrough {
    /** Bitwig keeps pictures of timelines, whose blending over glass would double it: drawn directly instead. */
    public static boolean timelinePicture(rp2 setting) {
       return !MacBackdrop.MAC && setting.getBoolValue();
+   }
+
+   // ---- fading ----
+
+   /** A widget's glass: its rectangle in the widget that fades, or its shape there. */
+   private record Glass(dws widget, dAa shape, float alpha, PPh at) {
+   }
+
+   /** A widget that is painted into a picture, and the glass in it. */
+   private record Fading(dws root, List<Glass> glass) {
+   }
+
+   /** The glass in the pictures that Bitwig keeps while it animates them. */
+   private static final Map<dom, List<Glass>> LAYERS = Collections.synchronizedMap(new WeakHashMap<>());
+
+   private static void faded(dws widget, dAa shape, float alpha) {
+      Fading f = NOW.get().fading.peek();
+      if (f == null || alpha >= 1) {
+         return;
+      }
+      for (dws w = widget; w != null; w = w.alq()) {
+         for (Glass outer : f.glass) {
+            if (outer.widget == w) {
+               return;   // it lies on glass that is counted already
+            }
+         }
+      }
+      f.glass.add(new Glass(widget, shape, alpha, epF.sxw(widget, f.root)));
+   }
+
+   /** Bitwig fades some widgets by painting them into a picture for every frame. */
+   public static void fading(dws widget, mew picture) {
+      NOW.get().fading.push(new Fading(widget, new ArrayList<>()));
+      widget.oUy(picture);
+   }
+
+   public static void fade(IbV picture, mew canvas, double x, double y, double fade) {
+      Fading f = NOW.get().fading.poll();
+      if (f != null) {
+         clear(f.glass, canvas, fade);
+      }
+      picture.sxw(canvas, x, y, fade);
+   }
+
+   /** Of others, such as the opening Dashboard, it takes one picture and animates that. */
+   public static void snapshot(dws widget, mew picture, double opacity) {
+      Now now = NOW.get();
+      Fading f = new Fading(widget, new ArrayList<>());
+      now.fading.push(f);
+      try {
+         widget.sxw(picture, opacity);
+      } finally {
+         now.fading.remove(f);
+         now.snapshot = f.glass;
+      }
+   }
+
+   public static void layerMade(dom layer) {
+      Now now = NOW.get();
+      if (now.snapshot != null && !now.snapshot.isEmpty()) {
+         LAYERS.put(layer, now.snapshot);
+      }
+      now.snapshot = null;
+   }
+
+   /** A kept picture is about to be laid over the window. */
+   public static void layer(dom layer) {
+      NOW.get().layer = LAYERS.get(layer);
+   }
+
+   public static void layerSolid(IbV picture, mew canvas, double x, double y) {
+      clear(NOW.get().layer, canvas, 1);
+      picture.PDZ(canvas, x, y);
+   }
+
+   public static void layerFaded(IbV picture, mew canvas, double x, double y, double fade) {
+      clear(NOW.get().layer, canvas, fade);
+      picture.sxw(canvas, x, y, fade);
+   }
+
+   /**
+    * Laid over the window, glass in a picture would show the interface below it, until the widget is painted directly and what is
+    * behind the window appears with a jump. So what is below the glass goes in step with the fade: by
+    * 1 - (1 - fade) / (1 - alpha * fade), as the picture itself hides alpha * fade of it.
+    */
+   private static void clear(List<Glass> glass, mew canvas, double fade) {
+      if (glass == null) {
+         return;
+      }
+      for (Glass g : glass) {
+         canvas.Dmn();
+         canvas.sxw(DEST_OUT);
+         canvas.oUy(new iK(0f, 0f, 0f, (float) (1 - (1 - fade) / (1 - g.alpha * fade))));
+         if (g.shape != null) {
+            g.shape.PDZ(canvas, g.at.upb(), g.at.FUU(), g.at.cyM(), g.at.t3());
+         } else {
+            canvas.Ac();
+            canvas.PDZ(g.at.upb(), g.at.FUU(), g.at.cyM(), g.at.t3());
+            canvas.Nr();
+            canvas.Ac();
+         }
+         canvas.Jib();
+      }
    }
 
    // ---- the window ----
